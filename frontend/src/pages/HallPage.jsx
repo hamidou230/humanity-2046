@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { useParams } from 'react-router-dom'
+import { useProgress } from '../app/ProgressContext'
 import { findHall } from '../data/halls'
 import { useI18n } from '../i18n/I18nContext'
 import { Button } from '../components/common/Button'
@@ -12,6 +14,12 @@ export default function HallPage() {
   const { hallId } = useParams()
   const { t } = useI18n()
   const hall = findHall(hallId)
+  const { markHallVisited } = useProgress()
+
+  useEffect(() => {
+    if (hall) markHallVisited(hall.id)
+  }, [hall, markHallVisited])
+
   if (!hall) return <NotFoundPage />
 
   return (

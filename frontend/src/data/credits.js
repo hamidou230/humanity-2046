@@ -9,6 +9,9 @@ export const CREDITS = {
     { name: 'Orbitron', author: 'Matt McInerney', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Orbitron' },
     { name: 'IBM Plex Sans Arabic', author: 'IBM', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic' },
   ],
+  data: [
+    { name: 'Natural Earth — 1:110m land (holographic Earth)', license: 'Public domain', url: 'https://www.naturalearthdata.com/about/terms-of-use/' },
+  ],
   libraries: [
     { name: 'React', license: 'MIT', url: 'https://react.dev' },
     { name: 'Vite', license: 'MIT', url: 'https://vite.dev' },
@@ -17,7 +20,7 @@ export const CREDITS = {
     { name: 'GSAP', license: 'GSAP Standard License (free)', url: 'https://gsap.com/licensing/' },
     { name: 'Framer Motion', license: 'MIT', url: 'https://motion.dev' },
     { name: 'Three.js', license: 'MIT', url: 'https://threejs.org' },
-    { name: 'React Three Fiber / Drei', license: 'MIT', url: 'https://pmnd.rs' },
+    { name: 'React Three Fiber / Drei / Postprocessing', license: 'MIT', url: 'https://pmnd.rs' },
     { name: 'Lucide', license: 'ISC', url: 'https://lucide.dev' },
   ],
 }

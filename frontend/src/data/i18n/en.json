@@ -33,12 +33,30 @@
     "checking": "checking…"
   },
   "halls": {
-    "ai": { "name": "Artificial Intelligence", "tagline": "The awakening of thinking machines" },
-    "space": { "name": "Space Exploration", "tagline": "Beyond our sky" },
-    "green": { "name": "Green Planet", "tagline": "Repairing our common home" },
-    "medical": { "name": "Medical Revolution", "tagline": "A new way to heal" },
-    "robotics": { "name": "Robotics & Automation", "tagline": "Machines by our side" },
-    "civilization": { "name": "Future Civilization", "tagline": "Cities and societies of tomorrow" }
+    "ai": {
+      "name": "Artificial Intelligence",
+      "tagline": "The awakening of thinking machines"
+    },
+    "space": {
+      "name": "Space Exploration",
+      "tagline": "Beyond our sky"
+    },
+    "green": {
+      "name": "Green Planet",
+      "tagline": "Repairing our common home"
+    },
+    "medical": {
+      "name": "Medical Revolution",
+      "tagline": "A new way to heal"
+    },
+    "robotics": {
+      "name": "Robotics & Automation",
+      "tagline": "Machines by our side"
+    },
+    "civilization": {
+      "name": "Future Civilization",
+      "tagline": "Cities and societies of tomorrow"
+    }
   },
   "content": {
     "historical": "Documented history",
@@ -60,6 +78,21 @@
     "creditsFonts": "Fonts",
     "creditsLibraries": "Libraries",
     "notFoundTitle": "Unknown time coordinates",
-    "notFoundLead": "This page does not exist in any year."
+    "notFoundLead": "This page does not exist in any year.",
+    "creditsData": "Data and maps"
+  },
+  "lobby": {
+    "progress": "Halls explored {count}/{total}",
+    "visited": "explored",
+    "pressE": "or press",
+    "close": "Close",
+    "directAccess": "Direct access to the halls",
+    "view2d": "View without 3D",
+    "view3d": "Explore the lobby in 3D",
+    "hintDesktop": "WASD or arrows to walk · drag to look · Shift to run",
+    "hintTouch": "Joystick to walk · drag to look",
+    "joystick": "Movement joystick",
+    "loading": "Opening the lobby",
+    "fallback3d": "3D could not start on this device: here is direct access to the six halls."
   }
 }
