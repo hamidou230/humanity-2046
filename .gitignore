@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Environment files: secrets never go to Git (only the .env.example templates do)
+.env
+.env.*
+!.env.example
+
+# SQLite databases (phase 5) live outside Git
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
