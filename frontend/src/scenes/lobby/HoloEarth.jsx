@@ -106,12 +106,12 @@ export function HoloEarth({ reducedMotion, lowPower }) {
       {/* Pedestal with neon rims */}
       <mesh position={[0, 0.3, 0]}>
         <cylinderGeometry args={[PEDESTAL_RADIUS * 0.8, PEDESTAL_RADIUS * 0.9, 0.6, 64]} />
-        <meshStandardMaterial color="#1a2a5c" roughness={0.35} metalness={0.7} />
+        <meshStandardMaterial color="#101a3d" roughness={0.3} metalness={0.85} />
       </mesh>
       {/* Light band around the pedestal */}
       <mesh position={[0, 0.12, 0]}>
         <cylinderGeometry args={[PEDESTAL_RADIUS * 0.885, PEDESTAL_RADIUS * 0.885, 0.04, 64, 1, true]} />
-        <meshBasicMaterial color={neon('#2ee6ff', 2.5)} toneMapped={false} />
+        <meshBasicMaterial color={neon('#e9b949', 1.8)} toneMapped={false} />
       </mesh>
       {[PEDESTAL_RADIUS * 0.8 - 0.15, PEDESTAL_RADIUS * 0.8 - 0.45].map((r, i) => (
         <mesh key={r} position={[0, 0.615, 0]} rotation-x={-Math.PI / 2}>

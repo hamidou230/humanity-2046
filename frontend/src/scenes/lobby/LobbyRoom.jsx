@@ -1,113 +1,140 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { Grid, MeshReflectorMaterial, Sparkles, Stars } from '@react-three/drei'
+import { MeshReflectorMaterial, Sparkles, Stars } from '@react-three/drei'
 import { BackSide, Object3D } from 'three'
 import { neon } from '../core/neon'
-import { DOORS, ROOM_RADIUS, WALL_HEIGHT } from './layout'
+import { NebulaSky } from '../core/NebulaSky'
+import { GlassDome } from './GlassDome'
+import { DOORS, ROOM_RADIUS, TIMELINE_RADIUS, WALL_HEIGHT } from './layout'
 
-const RIB_COUNT = 36
-const DOOR_CLEARANCE = 0.14 // rad: no wall rib in front of a door
+const PILASTER_COUNT = 30
+const DOOR_CLEARANCE = 0.2 // rad: no pilaster in front of a door
+const INLAY_RADII = [TIMELINE_RADIUS + 1.1, 9.5, ROOM_RADIUS - 0.7]
+const RADIAL_LINES = 24
+const GOLD = '#e9b949'
 
-function NeonRing({ radius, y, color, intensity = 2.5, thickness = 0.035 }) {
+function GoldRing({ radius, width = 0.03, intensity = 1.1 }) {
   return (
-    <mesh position={[0, y, 0]} rotation-x={Math.PI / 2}>
-      <torusGeometry args={[radius, thickness, 6, 192]} />
-      <meshBasicMaterial color={neon(color, intensity)} toneMapped={false} />
+    <mesh rotation-x={-Math.PI / 2} position={[0, 0.015, 0]}>
+      <ringGeometry args={[radius - width, radius, 192]} />
+      <meshBasicMaterial color={neon(GOLD, intensity)} toneMapped={false} />
     </mesh>
   )
 }
 
+/** Floor inlays: thin gold radial lines between the inner and middle rings. */
+function RadialInlays() {
+  const lines = useRef(null)
+  const inner = INLAY_RADII[0]
+  const outer = INLAY_RADII[1]
+  useLayoutEffect(() => {
+    const dummy = new Object3D()
+    for (let i = 0; i < RADIAL_LINES; i += 1) {
+      const angle = (i / RADIAL_LINES) * Math.PI * 2
+      const r = (inner + outer) / 2
+      dummy.position.set(Math.sin(angle) * r, 0.014, Math.cos(angle) * r)
+      dummy.rotation.set(-Math.PI / 2, 0, angle)
+      dummy.updateMatrix()
+      lines.current.setMatrixAt(i, dummy.matrix)
+    }
+    lines.current.instanceMatrix.needsUpdate = true
+  }, [inner, outer])
+  return (
+    <instancedMesh ref={lines} args={[undefined, undefined, RADIAL_LINES]}>
+      <planeGeometry args={[0.02, outer - inner]} />
+      <meshBasicMaterial color={neon(GOLD, 0.45)} toneMapped={false} />
+    </instancedMesh>
+  )
+}
+
 /**
- * Rotunda: reflective floor (desktop), wall with light ribs and neon bands,
- * open ceiling onto the stars, floating particles.
+ * "Cosmic observatory" rotunda: polished black glass floor with gold inlays,
+ * a low dark wall with pilasters and a gold cornice, a glass dome opening
+ * onto a nebula sky, and slow golden dust.
  */
 export function LobbyRoom({ reducedMotion, lowPower }) {
-  const ribs = useRef(null)
+  const pilasters = useRef(null)
 
-  const ribAngles = useMemo(() => {
+  const pilasterAngles = useMemo(() => {
     const angles = []
-    for (let i = 0; i < RIB_COUNT; i += 1) {
-      const angle = (i / RIB_COUNT) * Math.PI * 2
+    for (let i = 0; i < PILASTER_COUNT; i += 1) {
+      const angle = ((i + 0.5) / PILASTER_COUNT) * Math.PI * 2
       const nearDoor = DOORS.some((door) => Math.abs(Math.atan2(Math.sin(angle - door.angle), Math.cos(angle - door.angle))) < DOOR_CLEARANCE)
       if (!nearDoor) angles.push(angle)
     }
     return angles
   }, [])
 
-  // Instanced mesh: all ribs in a single draw call.
   useLayoutEffect(() => {
     const dummy = new Object3D()
-    ribAngles.forEach((angle, i) => {
-      dummy.position.set(Math.sin(angle) * (ROOM_RADIUS + 0.15), WALL_HEIGHT / 2, Math.cos(angle) * (ROOM_RADIUS + 0.15))
+    pilasterAngles.forEach((angle, i) => {
+      dummy.position.set(Math.sin(angle) * (ROOM_RADIUS + 0.1), WALL_HEIGHT / 2, Math.cos(angle) * (ROOM_RADIUS + 0.1))
       dummy.rotation.set(0, angle, 0)
       dummy.updateMatrix()
-      ribs.current.setMatrixAt(i, dummy.matrix)
+      pilasters.current.setMatrixAt(i, dummy.matrix)
     })
-    ribs.current.instanceMatrix.needsUpdate = true
-  }, [ribAngles])
+    pilasters.current.instanceMatrix.needsUpdate = true
+  }, [pilasterAngles])
 
   return (
     <group>
-      {/* Floor: real reflections on desktop, glossy material on low-power devices */}
+      <NebulaSky reducedMotion={reducedMotion} />
+      <Stars radius={70} depth={30} count={lowPower ? 1500 : 3500} factor={3} fade speed={reducedMotion ? 0 : 0.2} />
+
+      {/* Floor: polished black glass (real reflections on desktop) */}
       <mesh rotation-x={-Math.PI / 2}>
-        <circleGeometry args={[ROOM_RADIUS + 0.6, 96]} />
+        <circleGeometry args={[ROOM_RADIUS + 0.6, 128]} />
         {lowPower ? (
-          <meshStandardMaterial color="#050913" roughness={0.3} metalness={0.7} />
+          <meshStandardMaterial color="#04060d" roughness={0.18} metalness={0.85} />
         ) : (
           <MeshReflectorMaterial
             resolution={512}
-            blur={[400, 120]}
-            mixBlur={1}
-            mixStrength={18}
-            mixContrast={1}
-            roughness={0.9}
-            depthScale={1.1}
+            blur={[200, 60]}
+            mixBlur={0.8}
+            mixStrength={28}
+            mixContrast={1.1}
+            roughness={0.55}
+            depthScale={1}
             minDepthThreshold={0.4}
             maxDepthThreshold={1.4}
-            color="#050913"
-            metalness={0.6}
+            color="#03050b"
+            metalness={0.7}
           />
         )}
       </mesh>
-      <Grid
-        position={[0, 0.012, 0]}
-        args={[ROOM_RADIUS * 2, ROOM_RADIUS * 2]}
-        cellSize={1}
-        cellThickness={0.4}
-        cellColor="#0f1b3d"
-        sectionSize={4}
-        sectionThickness={0.8}
-        sectionColor="#155a74"
-        fadeDistance={30}
-        fadeStrength={1.6}
-      />
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 0]}>
-        <ringGeometry args={[ROOM_RADIUS - 0.1, ROOM_RADIUS, 192]} />
-        <meshBasicMaterial color={neon('#2ee6ff', 2.2)} toneMapped={false} />
-      </mesh>
+      {INLAY_RADII.map((radius) => (
+        <GoldRing key={radius} radius={radius} />
+      ))}
+      <RadialInlays />
 
-      {/* Wall */}
+      {/* Low wall with pilasters and a gold cornice */}
       <mesh position={[0, WALL_HEIGHT / 2, 0]}>
-        <cylinderGeometry args={[ROOM_RADIUS + 0.4, ROOM_RADIUS + 0.4, WALL_HEIGHT, 96, 1, true]} />
-        <meshStandardMaterial color="#0a1230" roughness={0.7} metalness={0.4} side={BackSide} />
+        <cylinderGeometry args={[ROOM_RADIUS + 0.4, ROOM_RADIUS + 0.4, WALL_HEIGHT, 128, 1, true]} />
+        <meshStandardMaterial color="#0b1433" roughness={0.6} metalness={0.5} side={BackSide} />
       </mesh>
-      <instancedMesh ref={ribs} args={[undefined, undefined, ribAngles.length]}>
-        <boxGeometry args={[0.05, WALL_HEIGHT, 0.05]} />
-        <meshBasicMaterial color="#123c55" toneMapped={false} />
+      <instancedMesh ref={pilasters} args={[undefined, undefined, pilasterAngles.length]}>
+        <boxGeometry args={[0.55, WALL_HEIGHT, 0.3]} />
+        <meshStandardMaterial color="#121e45" roughness={0.45} metalness={0.7} />
       </instancedMesh>
-      <NeonRing radius={ROOM_RADIUS + 0.12} y={0.55} color="#2ee6ff" intensity={1.6} thickness={0.02} />
+      <mesh position={[0, WALL_HEIGHT, 0]} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[ROOM_RADIUS + 0.2, 0.09, 8, 192]} />
+        <meshStandardMaterial color={GOLD} emissive={GOLD} emissiveIntensity={0.6} roughness={0.3} metalness={1} />
+      </mesh>
+      {/* Soft cyan light line at the foot of the wall */}
+      <mesh position={[0, 0.25, 0]} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[ROOM_RADIUS - 0.05, 0.015, 6, 192]} />
+        <meshBasicMaterial color={neon('#2ee6ff', 1.4)} toneMapped={false} />
+      </mesh>
 
-      {/* Ceiling rim, open onto space */}
-      <NeonRing radius={ROOM_RADIUS + 0.25} y={WALL_HEIGHT} color="#8b5cf6" intensity={3} thickness={0.07} />
-      <Stars radius={70} depth={30} count={lowPower ? 1500 : 3000} factor={3.5} fade speed={reducedMotion ? 0 : 0.3} />
+      <GlassDome />
 
       <Sparkles
-        count={lowPower ? 40 : 110}
-        scale={[ROOM_RADIUS * 1.6, 7, ROOM_RADIUS * 1.6]}
-        position={[0, 3.8, 0]}
-        size={2.4}
-        speed={reducedMotion ? 0 : 0.2}
-        color={neon('#2ee6ff', 2)}
-        opacity={0.7}
+        count={lowPower ? 35 : 80}
+        scale={[ROOM_RADIUS * 1.6, 8, ROOM_RADIUS * 1.6]}
+        position={[0, 4, 0]}
+        size={2}
+        speed={reducedMotion ? 0 : 0.15}
+        color={neon(GOLD, 1.6)}
+        opacity={0.6}
       />
     </group>
   )

@@ -7,7 +7,7 @@ import { HALLS } from '../../data/halls'
  * θ = 0 looking at the centre, Hall 01 at the front-left, then clockwise.
  */
 export const ROOM_RADIUS = 16
-export const WALL_HEIGHT = 9
+export const WALL_HEIGHT = 7
 export const PEDESTAL_RADIUS = 2.6
 export const TIMELINE_RADIUS = 3.6
 export const TIMELINE_YEARS = [2006, 2016, 2026, 2036, 2046]

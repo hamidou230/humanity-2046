@@ -50,7 +50,7 @@ export function LobbyScene({
       onCreated={onCreated}
       aria-hidden="true"
     >
-      <fog attach="fog" args={['#04060d', 14, 46]} />
+      <fog attach="fog" args={['#04060d', 20, 60]} />
       <ambientLight intensity={0.35} />
       <hemisphereLight args={['#2ee6ff', '#04060d', 0.35]} />
 
@@ -89,7 +89,7 @@ export function LobbyScene({
         onEnterComplete={onEnterComplete}
       />
 
-      <SceneEffects lowPower={lowPower} mobile={mobile} />
+      <SceneEffects lowPower={lowPower} mobile={mobile} bloomIntensity={0.85} />
     </Canvas>
   )
 }
