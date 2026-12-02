@@ -177,8 +177,9 @@ export default function LobbyExperience() {
       </AnimatePresence>
       </div>
 
+      {/* Joystick always on the right, whatever the language (physical "right", not "end"). */}
       {touch && (
-        <div className="pointer-events-none absolute bottom-20 start-5">
+        <div className="pointer-events-none absolute bottom-20 right-5">
           <TouchJoystick input={input} label={t('lobby.joystick')} />
         </div>
       )}
