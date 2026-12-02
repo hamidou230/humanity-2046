@@ -35,6 +35,13 @@
 }
 
 @layer base {
+  /* Letter-spacing breaks the joining of Arabic letters: never apply it in RTL. */
+  [dir='rtl'] *,
+  [dir='rtl'] *::before,
+  [dir='rtl'] *::after {
+    letter-spacing: 0 !important;
+  }
+
   html {
     background: var(--color-void);
     color: var(--color-ink);

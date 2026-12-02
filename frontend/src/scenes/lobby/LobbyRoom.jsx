@@ -4,7 +4,7 @@ import { BackSide, Object3D } from 'three'
 import { neon } from '../core/neon'
 import { DOORS, ROOM_RADIUS, WALL_HEIGHT } from './layout'
 
-const RIB_COUNT = 72
+const RIB_COUNT = 36
 const DOOR_CLEARANCE = 0.14 // rad: no wall rib in front of a door
 
 function NeonRing({ radius, y, color, intensity = 2.5, thickness = 0.035 }) {
@@ -92,10 +92,9 @@ export function LobbyRoom({ reducedMotion, lowPower }) {
       </mesh>
       <instancedMesh ref={ribs} args={[undefined, undefined, ribAngles.length]}>
         <boxGeometry args={[0.05, WALL_HEIGHT, 0.05]} />
-        <meshBasicMaterial color={neon('#1fa6c9', 1.1)} toneMapped={false} />
+        <meshBasicMaterial color="#123c55" toneMapped={false} />
       </instancedMesh>
       <NeonRing radius={ROOM_RADIUS + 0.12} y={0.55} color="#2ee6ff" intensity={1.6} thickness={0.02} />
-      <NeonRing radius={ROOM_RADIUS + 0.12} y={6.4} color="#8b5cf6" intensity={1.8} thickness={0.025} />
 
       {/* Ceiling rim, open onto space */}
       <NeonRing radius={ROOM_RADIUS + 0.25} y={WALL_HEIGHT} color="#8b5cf6" intensity={3} thickness={0.07} />

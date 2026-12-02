@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { AdditiveBlending, BackSide, Color, DoubleSide } from 'three'
 import { neon } from '../core/neon'
 import { useLandPoints } from '../core/useLandPoints'
@@ -12,6 +12,7 @@ const GLOBE_Y = 3.7
 const dotsVertex = /* glsl */ `
   uniform float uTime;
   uniform float uSize;
+  uniform float uPixelRatio;
   attribute float aSeed;
   varying float vGlow;
   void main() {
@@ -19,7 +20,8 @@ const dotsVertex = /* glsl */ `
     float twinkle = 0.65 + 0.35 * sin(uTime * 2.0 + aSeed * 40.0);
     float scan = smoothstep(0.12, 0.0, abs(position.y - (mod(uTime * 0.9, 5.0) - 2.5)));
     vGlow = twinkle + scan * 1.8;
-    gl_PointSize = uSize * (1.0 + scan * 0.6) / -mvPosition.z;
+    // gl_PointSize is in device pixels: scale by the pixel ratio (Retina screens).
+    gl_PointSize = uSize * uPixelRatio * (1.0 + scan * 0.6) / -mvPosition.z;
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -79,11 +81,18 @@ function OrbitRing({ radius, tilt, color, speed, satelliteSize, reducedMotion })
 export function HoloEarth({ reducedMotion, lowPower }) {
   const globe = useRef(null)
   const land = useLandPoints(lowPower ? 14000 : 26000, GLOBE_RADIUS)
+  const pixelRatio = useThree((state) => state.viewport.dpr)
 
   const dotUniforms = useMemo(
-    () => ({ uTime: { value: 0 }, uSize: { value: lowPower ? 34 : 30 }, uColor: { value: neon('#2ee6ff', 1.6) } }),
+    () => ({
+      uTime: { value: 0 },
+      uSize: { value: lowPower ? 40 : 34 },
+      uPixelRatio: { value: 1 },
+      uColor: { value: neon('#2ee6ff', 1.8) },
+    }),
     [lowPower],
   )
+  dotUniforms.uPixelRatio.value = pixelRatio
   const atmosphereUniforms = useMemo(() => ({ uColor: { value: new Color('#4fd8ff') } }), [])
 
   useFrame((_, delta) => {
@@ -96,10 +105,15 @@ export function HoloEarth({ reducedMotion, lowPower }) {
     <group>
       {/* Pedestal with neon rims */}
       <mesh position={[0, 0.3, 0]}>
-        <cylinderGeometry args={[PEDESTAL_RADIUS, PEDESTAL_RADIUS + 0.25, 0.6, 64]} />
-        <meshStandardMaterial color="#0b1430" roughness={0.25} metalness={0.9} />
+        <cylinderGeometry args={[PEDESTAL_RADIUS * 0.8, PEDESTAL_RADIUS * 0.9, 0.6, 64]} />
+        <meshStandardMaterial color="#1a2a5c" roughness={0.35} metalness={0.7} />
       </mesh>
-      {[PEDESTAL_RADIUS - 0.2, PEDESTAL_RADIUS - 0.55].map((r, i) => (
+      {/* Light band around the pedestal */}
+      <mesh position={[0, 0.12, 0]}>
+        <cylinderGeometry args={[PEDESTAL_RADIUS * 0.885, PEDESTAL_RADIUS * 0.885, 0.04, 64, 1, true]} />
+        <meshBasicMaterial color={neon('#2ee6ff', 2.5)} toneMapped={false} />
+      </mesh>
+      {[PEDESTAL_RADIUS * 0.8 - 0.15, PEDESTAL_RADIUS * 0.8 - 0.45].map((r, i) => (
         <mesh key={r} position={[0, 0.615, 0]} rotation-x={-Math.PI / 2}>
           <ringGeometry args={[r - 0.04, r, 128]} />
           <meshBasicMaterial color={neon(i ? '#8b5cf6' : '#2ee6ff', 3)} toneMapped={false} />
@@ -108,16 +122,16 @@ export function HoloEarth({ reducedMotion, lowPower }) {
 
       {/* Projection beam */}
       <mesh position={[0, 1.75, 0]}>
-        <cylinderGeometry args={[1.6, PEDESTAL_RADIUS - 0.6, 2.3, 64, 1, true]} />
+        <cylinderGeometry args={[1.6, PEDESTAL_RADIUS * 0.8 - 0.4, 2.3, 64, 1, true]} />
         <meshBasicMaterial color="#2ee6ff" transparent opacity={0.05} side={DoubleSide} depthWrite={false} blending={AdditiveBlending} />
       </mesh>
 
       <group position={[0, GLOBE_Y, 0]}>
         <group ref={globe} rotation-z={0.41 /* Earth's axial tilt */}>
-          {/* Dark core: hides the back of the globe so the continents read clearly */}
+          {/* Opaque dark core: hides the back of the globe and whatever is behind it */}
           <mesh>
             <sphereGeometry args={[GLOBE_RADIUS * 0.985, 64, 48]} />
-            <meshBasicMaterial color="#03101f" transparent opacity={0.92} />
+            <meshBasicMaterial color="#04142a" />
           </mesh>
           {land && land.positions.length > 0 && (
             <points>

@@ -9,7 +9,7 @@ import { HALLS } from '../../data/halls'
 export const ROOM_RADIUS = 16
 export const WALL_HEIGHT = 9
 export const PEDESTAL_RADIUS = 2.6
-export const TIMELINE_RADIUS = 5.4
+export const TIMELINE_RADIUS = 3.6
 export const TIMELINE_YEARS = [2006, 2016, 2026, 2036, 2046]
 
 const DOOR_RADIUS = ROOM_RADIUS - 0.25
@@ -29,7 +29,7 @@ export const DOORS = HALLS.map((hall, index) => {
 
 export const LOBBY_BOUNDS = {
   radius: ROOM_RADIUS - 0.4,
-  obstacles: [{ x: 0, z: 0, radius: PEDESTAL_RADIUS + 0.2 }],
+  obstacles: [{ x: 0, z: 0, radius: TIMELINE_RADIUS + 0.3 }],
 }
 
 export const DEFAULT_SPAWN = { x: 0, z: 11, yaw: 0 }

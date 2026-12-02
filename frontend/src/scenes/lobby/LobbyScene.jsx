@@ -33,6 +33,7 @@ export function LobbyScene({
   visitedHalls,
   reducedMotion,
   lowPower,
+  mobile,
   onNearChange,
   onEnterDoor,
   onHoverHall,
@@ -44,7 +45,7 @@ export function LobbyScene({
   return (
     <Canvas
       camera={CAMERA}
-      dpr={lowPower ? DPR_LOW : DPR_DESKTOP}
+      dpr={lowPower || mobile ? DPR_LOW : DPR_DESKTOP}
       gl={lowPower ? GL_LOW : GL_DESKTOP}
       onCreated={onCreated}
       aria-hidden="true"
@@ -53,8 +54,9 @@ export function LobbyScene({
       <ambientLight intensity={0.35} />
       <hemisphereLight args={['#2ee6ff', '#04060d', 0.35]} />
 
-      <LobbyRoom reducedMotion={reducedMotion} lowPower={lowPower} />
-      <HoloEarth reducedMotion={reducedMotion} lowPower={lowPower} />
+      {/* Phones: no real-time reflections (too costly), everything else on. */}
+      <LobbyRoom reducedMotion={reducedMotion} lowPower={lowPower || mobile} />
+      <HoloEarth reducedMotion={reducedMotion} lowPower={lowPower || mobile} />
       <TimelineRing onSelectYear={onSelectYear} />
 
       {DOORS.map((door) => (
@@ -87,7 +89,7 @@ export function LobbyScene({
         onEnterComplete={onEnterComplete}
       />
 
-      <SceneEffects lowPower={lowPower} />
+      <SceneEffects lowPower={lowPower} mobile={mobile} />
     </Canvas>
   )
 }

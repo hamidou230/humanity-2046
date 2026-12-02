@@ -18,6 +18,18 @@ const WARP_FOV = 100
 const INTRO_DURATION = 2.6 // s, arrival glide
 const ENTER_DURATION = 1.1 // s, dive into a door
 
+/**
+ * Field of view adapted to the screen shape: on a portrait phone a fixed
+ * vertical FOV shows a very narrow slice of the room, so we keep the
+ * horizontal FOV around 80° instead.
+ */
+function fovFor(baseFov, aspect) {
+  if (aspect >= 1) return baseFov
+  const horizontal = (80 * Math.PI) / 180
+  const vertical = (2 * Math.atan(Math.tan(horizontal / 2) / aspect) * 180) / Math.PI
+  return Math.min(vertical, 105) * (baseFov / BASE_FOV)
+}
+
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const easeInCubic = (t) => t * t * t
 // Frame-rate independent exponential smoothing factor.
@@ -49,6 +61,7 @@ export function FirstPersonRig({
   onEnterComplete,
 }) {
   const camera = useThree((state) => state.camera)
+  const aspect = useThree((state) => state.size.width / state.size.height)
   const state = useRef(null)
   if (state.current === null) {
     state.current = {
@@ -173,7 +186,7 @@ export function FirstPersonRig({
     camera.rotation.set(pitch, s.yaw, 0)
 
     // ── Field-of-view zoom towards the focused element (EF-03) ────────
-    const targetFov = focused ? FOCUS_FOV : BASE_FOV
+    const targetFov = fovFor(focused ? FOCUS_FOV : BASE_FOV, aspect)
     if (Math.abs(camera.fov - targetFov) > 0.05) {
       camera.fov = reducedMotion ? targetFov : camera.fov + (targetFov - camera.fov) * smoothing(4, delta)
       camera.updateProjectionMatrix()

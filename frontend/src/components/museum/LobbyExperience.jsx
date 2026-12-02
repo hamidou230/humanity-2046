@@ -31,7 +31,8 @@ export default function LobbyExperience() {
   const input = useMemo(() => createInputState(), [])
   const surfaceRef = useRef(null)
   const touch = useMemo(() => isTouchDevice(), [])
-  const lowPower = useMemo(() => touch || (navigator.hardwareConcurrency ?? 8) <= 4, [touch])
+  // Only very small CPUs lose the effects; phones get a lighter version (see LobbyScene).
+  const lowPower = useMemo(() => (navigator.hardwareConcurrency ?? 8) <= 2, [])
   // Fixed at mount: when coming back from a hall, start in front of its door.
   const [spawn] = useState(() => (lastHallId ? spawnInFrontOf(lastHallId) : DEFAULT_SPAWN))
 
@@ -101,6 +102,7 @@ export default function LobbyExperience() {
           visitedHalls={visitedHalls}
           reducedMotion={reducedMotion}
           lowPower={lowPower}
+          mobile={touch}
           onNearChange={handleNearChange}
           onEnterDoor={enterHall}
           onHoverHall={setHoveredHallId}
