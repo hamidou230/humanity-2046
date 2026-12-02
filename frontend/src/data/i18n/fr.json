@@ -81,7 +81,8 @@
     "creditsLibraries": "Bibliothèques",
     "notFoundTitle": "Coordonnées temporelles inconnues",
     "notFoundLead": "Cette page n'existe dans aucune année.",
-    "creditsData": "Données et cartes"
+    "creditsData": "Données et cartes",
+    "creditsSources": "Sources des objets exposés"
   },
   "lobby": {
     "progress": "Salles explorées {count}/{total}",
@@ -96,5 +97,77 @@
     "joystick": "Joystick de déplacement",
     "loading": "Ouverture du hall",
     "fallback3d": "La 3D n'a pas pu démarrer sur cet appareil : voici l'accès direct aux six salles."
+  },
+  "artifact": {
+    "date": "Date",
+    "team": "Inventeur / équipe",
+    "description": "Description",
+    "problem": "Problème résolu",
+    "impact": "Impact",
+    "compare": "Avant / après",
+    "before": "Avant",
+    "after": "Après",
+    "source": "Source",
+    "open": "Voir la fiche",
+    "close": "Fermer la fiche",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "reset": "Recentrer",
+    "viewerHint": "Glisse pour faire tourner · molette ou pincement pour zoomer",
+    "fictionNotice": "Cet objet n'existe pas. C'est une projection imaginée par l'équipe VIKINGS, pas une prédiction.",
+    "noViewer": "L'aperçu 3D n'est pas disponible sur cet appareil.",
+    "exhibits": "Objets exposés"
+  },
+  "hall": {
+    "loading": "Ouverture de la salle…",
+    "hintDesktop": "ZQSD / flèches pour marcher · glisser pour regarder · approche-toi d'un objet",
+    "hintTouch": "Joystick pour marcher · glisser pour regarder · touche un objet",
+    "exit": "Retour au hall",
+    "exitPortal": "HALL PRINCIPAL",
+    "nearHint": "Ouvrir la fiche",
+    "fallback3d": "La 3D n'a pas pu démarrer : voici les objets de la salle.",
+    "list": "Liste des objets"
+  },
+  "artifacts": {
+    "alphago": {
+      "name": "AlphaGo bat Lee Sedol",
+      "date": "9–15 mars 2016, Séoul",
+      "team": "DeepMind (Google), équipe dirigée par Demis Hassabis et David Silver",
+      "description": "Le programme AlphaGo affronte Lee Sedol, l'un des meilleurs joueurs de go au monde, en cinq parties. Il gagne 4 parties à 1. Son 37e coup de la deuxième partie, qu'aucun expert n'attendait, est resté célèbre.",
+      "problem": "Le go compte plus de positions possibles que d'atomes dans l'univers observable : impossible de tout calculer. Il fallait une machine capable d'une forme d'« intuition ».",
+      "impact": "AlphaGo associe réseaux de neurones et apprentissage par renforcement (il s'entraîne en jouant contre lui-même). La même équipe a ensuite créé AlphaFold, qui prédit la forme 3D des protéines.",
+      "before": "1997 — Deep Blue (IBM) bat Garry Kasparov aux échecs, surtout grâce à sa puissance de calcul.",
+      "after": "2016 — AlphaGo gagne au go en apprenant à partir de millions de positions et de parties jouées contre lui-même."
+    },
+    "transformer": {
+      "name": "L'architecture Transformer",
+      "date": "12 juin 2017 (article « Attention Is All You Need »)",
+      "team": "Ashish Vaswani et 7 co-auteurs, Google Brain et Google Research",
+      "description": "Un article scientifique propose une nouvelle façon de traiter le langage : le mécanisme d'« attention ». La machine regarde tous les mots d'une phrase en même temps et repère lesquels sont liés entre eux.",
+      "problem": "Les modèles précédents (réseaux récurrents) lisaient le texte mot par mot : ils étaient lents à entraîner et oubliaient le début des longues phrases.",
+      "impact": "Le Transformer est la base de presque tous les grands modèles de langage actuels (le « T » de GPT veut dire Transformer) et des traducteurs automatiques modernes.",
+      "before": "Avant 2017 — Les réseaux récurrents lisent la phrase un mot après l'autre.",
+      "after": "2017 — Le Transformer lit toute la phrase d'un coup et calcule les liens entre tous les mots."
+    },
+    "chatgpt": {
+      "name": "Lancement de ChatGPT",
+      "date": "30 novembre 2022",
+      "team": "OpenAI",
+      "description": "OpenAI ouvre au public un assistant conversationnel gratuit. On lui écrit en langage courant ; il répond, explique, résume, traduit ou aide à écrire du code.",
+      "problem": "Utiliser l'intelligence artificielle demandait des compétences techniques. ChatGPT la rend accessible à tout le monde par une simple conversation.",
+      "impact": "Plus d'un million de personnes l'essaient en cinq jours. L'IA générative entre à l'école, au travail et dans le débat public, avec de nouvelles questions : erreurs, droits d'auteur, triche.",
+      "before": "1966 — ELIZA (Joseph Weizenbaum, MIT) imite un psychothérapeute avec des règles écrites à la main.",
+      "after": "2022 — ChatGPT génère ses réponses grâce à un grand modèle de langage entraîné sur d'immenses quantités de textes."
+    },
+    "babel": {
+      "name": "Babel, le traducteur universel",
+      "date": "2038 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Une oreillette légère traduit en temps réel toutes les langues, même les plus rares, en gardant le ton et l'émotion de la voix de chacun.",
+      "problem": "Plus de 7 000 langues sont parlées dans le monde : la barrière de la langue isole encore des millions de personnes.",
+      "impact": "Imaginé : voyager, étudier ou se soigner partout sans interprète, et sauver des langues menacées en les rendant utiles au quotidien.",
+      "before": "2006 — Lancement de Google Traduction, qui traduit du texte écrit.",
+      "after": "2038 (imaginé) — Babel traduit la voix en direct, dans l'oreille, sans décalage."
+    }
   }
 }

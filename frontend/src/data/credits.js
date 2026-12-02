@@ -2,7 +2,16 @@
  * Credits page data (cahier des charges §9.2). Every asset added to the
  * project MUST be listed here with its licence and source.
  */
+import { ARTIFACTS } from './artifacts'
+
+/** Sources of the historical objects exhibited in the halls (§9.3). */
+const SOURCES = Object.values(ARTIFACTS)
+  .flat()
+  .filter((artifact) => artifact.source)
+  .map((artifact) => ({ name: artifact.source.label, license: String(artifact.year), url: artifact.source.url }))
+
 export const CREDITS = {
+  sources: SOURCES,
   fonts: [
     { name: 'Space Grotesk', author: 'Florian Karsten', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Space+Grotesk' },
     { name: 'Inter', author: 'Rasmus Andersson', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Inter' },
