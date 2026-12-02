@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { BackSide } from 'three'
 
@@ -68,12 +68,14 @@ const fragmentShader = /* glsl */ `
 `
 
 export function NebulaSky({ reducedMotion, radius = 150 }) {
+  const mesh = useRef(null)
   const uniforms = useMemo(() => ({ uTime: { value: 0 } }), [])
   useFrame((_, delta) => {
-    if (!reducedMotion) uniforms.uTime.value += delta
+    // R3F copies each uniform into the material: always update the material's own uniforms.
+    if (!reducedMotion) mesh.current.material.uniforms.uTime.value += delta
   })
   return (
-    <mesh renderOrder={-10}>
+    <mesh ref={mesh} renderOrder={-10}>
       <sphereGeometry args={[radius, 48, 32]} />
       <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} side={BackSide} depthWrite={false} />
     </mesh>

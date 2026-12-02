@@ -8,13 +8,15 @@
   "intro": {
     "enter": "ENTER THE MUSEUM",
     "skip": "Passer l'introduction",
-    "pending": "La séquence cinématographique du Portail temporel arrive en phase 3."
+    "countdown": "Saut temporel dans",
+    "replay": "Revoir l'introduction"
   },
   "nav": {
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "lobby": "Retour au hall",
+    "portal": "Revoir le portail temporel",
     "halls": "Les six salles",
     "timeMachine": "Time Machine",
     "futureLab": "Future Lab",
