@@ -1,6 +1,6 @@
 import { Canvas } from '@react-three/fiber'
-import { AdaptiveDpr } from '@react-three/drei'
 import { FirstPersonRig } from '../core/FirstPersonRig'
+import { SceneEffects } from '../core/SceneEffects'
 import { HallDoor } from './HallDoor'
 import { HoloEarth } from './HoloEarth'
 import { LobbyRoom } from './LobbyRoom'
@@ -8,6 +8,16 @@ import { TimelineRing } from './TimelineRing'
 import { DOORS, LOBBY_BOUNDS } from './layout'
 
 const DOOR_POINTS = DOORS.map((door) => ({ x: door.x, z: door.z }))
+
+// Canvas settings are module constants on purpose: new objects on every React
+// render make R3F re-apply them (canvas resize = blank frame / flicker).
+const CAMERA = { fov: 68, near: 0.1, far: 200 }
+const DPR_DESKTOP = [1, 1.75]
+const DPR_LOW = [1, 1.25]
+// Desktop: antialiasing is done by the post-processing pass (multisampling).
+const GL_DESKTOP = { antialias: false, powerPreference: 'high-performance' }
+const GL_LOW = { antialias: true, powerPreference: 'high-performance' }
+const onCreated = ({ gl }) => gl.setClearColor('#04060d')
 
 /**
  * The walkable Museum Lobby (EF-02). Pure 3D: all UI (panels, buttons) lives
@@ -28,22 +38,23 @@ export function LobbyScene({
   onHoverHall,
   onSelectHall,
   onSelectYear,
+  enterTarget,
+  onEnterComplete,
 }) {
   return (
     <Canvas
-      camera={{ fov: 70, near: 0.1, far: 200, position: [spawn.x, 1.7, spawn.z] }}
-      dpr={lowPower ? [1, 1.25] : [1, 1.75]}
-      gl={{ antialias: !lowPower, powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => gl.setClearColor('#04060d')}
+      camera={CAMERA}
+      dpr={lowPower ? DPR_LOW : DPR_DESKTOP}
+      gl={lowPower ? GL_LOW : GL_DESKTOP}
+      onCreated={onCreated}
       aria-hidden="true"
     >
       <fog attach="fog" args={['#04060d', 14, 46]} />
       <ambientLight intensity={0.35} />
       <hemisphereLight args={['#2ee6ff', '#04060d', 0.35]} />
-      <AdaptiveDpr pixelated={false} />
 
       <LobbyRoom reducedMotion={reducedMotion} lowPower={lowPower} />
-      <HoloEarth reducedMotion={reducedMotion} />
+      <HoloEarth reducedMotion={reducedMotion} lowPower={lowPower} />
       <TimelineRing onSelectYear={onSelectYear} />
 
       {DOORS.map((door) => (
@@ -72,7 +83,11 @@ export function LobbyScene({
         onTrigger={(index) => onEnterDoor(DOORS[index].hall.id)}
         focused={Boolean(focusedHallId)}
         reducedMotion={reducedMotion}
+        enterTarget={enterTarget}
+        onEnterComplete={onEnterComplete}
       />
+
+      <SceneEffects lowPower={lowPower} />
     </Canvas>
   )
 }

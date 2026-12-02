@@ -78,7 +78,8 @@
     "creditsFonts": "Fonts",
     "creditsLibraries": "Libraries",
     "notFoundTitle": "Unknown time coordinates",
-    "notFoundLead": "This page does not exist in any year."
+    "notFoundLead": "This page does not exist in any year.",
+    "creditsData": "Data and maps"
   },
   "lobby": {
     "progress": "Halls explored {count}/{total}",

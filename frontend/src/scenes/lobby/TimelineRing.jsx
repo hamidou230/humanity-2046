@@ -1,6 +1,7 @@
 import { Billboard } from '@react-three/drei'
 import { CanvasLabel } from '../core/CanvasLabel'
 import { labelFont } from '../core/fonts'
+import { neon } from '../core/neon'
 import { TIMELINE_RADIUS, TIMELINE_YEARS } from './layout'
 
 const CURRENT_YEAR = 2026
@@ -16,7 +17,7 @@ export function TimelineRing({ onSelectYear }) {
     <group>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.025, 0]}>
         <ringGeometry args={[TIMELINE_RADIUS - 0.04, TIMELINE_RADIUS + 0.04, 128]} />
-        <meshBasicMaterial color="#e9b949" transparent opacity={0.7} toneMapped={false} />
+        <meshBasicMaterial color={neon('#e9b949', 1.8)} toneMapped={false} />
       </mesh>
 
       {TIMELINE_YEARS.map((year, index) => {
@@ -38,11 +39,11 @@ export function TimelineRing({ onSelectYear }) {
           >
             <mesh position={[0, 0.35, 0]}>
               <cylinderGeometry args={[0.05, 0.05, 0.7, 12]} />
-              <meshBasicMaterial color={color} toneMapped={false} />
+              <meshBasicMaterial color={neon(color, 1.6)} toneMapped={false} />
             </mesh>
             <mesh position={[0, 0.72, 0]}>
               <sphereGeometry args={[0.08, 16, 16]} />
-              <meshBasicMaterial color={color} toneMapped={false} />
+              <meshBasicMaterial color={neon(color, 4)} toneMapped={false} />
             </mesh>
             {/* Billboard: the year always faces the visitor, from any angle. */}
             <Billboard position={[0, 1.05, 0]}>

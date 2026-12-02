@@ -78,7 +78,8 @@
     "creditsFonts": "الخطوط",
     "creditsLibraries": "المكتبات البرمجية",
     "notFoundTitle": "إحداثيات زمنية مجهولة",
-    "notFoundLead": "هذه الصفحة غير موجودة في أي سنة."
+    "notFoundLead": "هذه الصفحة غير موجودة في أي سنة.",
+    "creditsData": "البيانات والخرائط"
   },
   "lobby": {
     "progress": "القاعات المستكشفة {count}/{total}",

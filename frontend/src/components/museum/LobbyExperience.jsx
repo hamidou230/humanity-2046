@@ -9,7 +9,7 @@ import { useI18n } from '../../i18n/I18nContext'
 import { createInputState } from '../../scenes/core/input'
 import { useInputListeners } from '../../scenes/core/useInputListeners'
 import { LobbyScene } from '../../scenes/lobby/LobbyScene'
-import { DEFAULT_SPAWN, spawnInFrontOf } from '../../scenes/lobby/layout'
+import { DEFAULT_SPAWN, DOORS, spawnInFrontOf } from '../../scenes/lobby/layout'
 import { isTouchDevice } from '../../utils/webgl'
 import { DURATION } from '../../animations/tokens'
 import { TouchJoystick } from '../interactive/TouchJoystick'
@@ -40,19 +40,22 @@ export default function LobbyExperience() {
   const [selectedHallId, setSelectedHallId] = useState(null)
   const [directoryOpen, setDirectoryOpen] = useState(false)
   const [showHint, setShowHint] = useState(true)
-  const leaving = useRef(false)
+  // Set when the visitor enters a hall: the camera dives into that door, then we navigate.
+  const [entering, setEntering] = useState(null)
 
-  const focusedHallId = selectedHallId ?? hoveredHallId ?? nearHallId
+  const focusedHallId = entering?.hallId ?? selectedHallId ?? hoveredHallId ?? nearHallId
   const focusedHall = focusedHallId ? findHall(focusedHallId) : null
 
-  const enterHall = useCallback(
-    (hallId) => {
-      if (leaving.current || !hallId) return
-      leaving.current = true
-      navigate(`/hall/${hallId}`)
-    },
-    [navigate],
-  )
+  const enterHall = useCallback((hallId) => {
+    const door = DOORS.find((d) => d.hall.id === hallId)
+    if (!door) return
+    // Aim slightly beyond the door surface so the camera passes through it.
+    setEntering((current) => current ?? { hallId, accent: door.hall.accent, target: { x: door.x * 1.06, z: door.z * 1.06 } })
+  }, [])
+
+  const finishEntering = useCallback(() => {
+    if (entering) navigate(`/hall/${entering.hallId}`)
+  }, [entering, navigate])
 
   const onAction = useCallback(() => enterHall(focusedHallId), [enterHall, focusedHallId])
   useInputListeners(input, surfaceRef, onAction)
@@ -103,14 +106,29 @@ export default function LobbyExperience() {
           onHoverHall={setHoveredHallId}
           onSelectHall={setSelectedHallId}
           onSelectYear={(year) => navigate(`/time-machine?year=${year}`)}
+          enterTarget={entering?.target ?? null}
+          onEnterComplete={finishEntering}
         />
       </div>
 
       {/* Vignette for depth and legibility of the HUD */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgb(4_6_13/0.75))]" />
 
+      {/* Flash in the hall's colour at the end of the dive into the door */}
+      <AnimatePresence>
+        {entering && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30"
+            style={{ background: `radial-gradient(circle at center, ${entering.accent} 0%, ${entering.accent}88 35%, #04060d 80%)` }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { delay: reducedMotion ? 0 : 0.55, duration: reducedMotion ? 0.01 : 0.5, ease: 'easeIn' } }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-16 flex flex-wrap items-start justify-between gap-3 px-4 sm:top-24 sm:px-8">
+      <div className={`pointer-events-none absolute inset-x-0 top-16 transition-opacity duration-300 ${entering ? 'opacity-0' : ''} flex flex-wrap items-start justify-between gap-3 px-4 sm:top-24 sm:px-8`}>
         <ProgressIndicator className="pointer-events-auto" />
         <div className="pointer-events-auto flex gap-2">
           <Button variant="ghost" size="sm" onClick={() => setDirectoryOpen(true)} className="glass">
@@ -128,7 +146,7 @@ export default function LobbyExperience() {
 
       <div className="pointer-events-none absolute inset-x-0 top-32 flex justify-center px-4 sm:top-auto sm:bottom-10">
         <AnimatePresence mode="wait">
-          {focusedHall && (
+          {focusedHall && !entering && (
             <HallFocusPanel
               key={focusedHall.id}
               hall={focusedHall}

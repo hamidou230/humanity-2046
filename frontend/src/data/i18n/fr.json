@@ -78,7 +78,8 @@
     "creditsFonts": "Polices",
     "creditsLibraries": "Bibliothèques",
     "notFoundTitle": "Coordonnées temporelles inconnues",
-    "notFoundLead": "Cette page n'existe dans aucune année."
+    "notFoundLead": "Cette page n'existe dans aucune année.",
+    "creditsData": "Données et cartes"
   },
   "lobby": {
     "progress": "Salles explorées {count}/{total}",

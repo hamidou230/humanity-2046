@@ -1,116 +1,167 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, Color, DoubleSide } from 'three'
+import { AdditiveBlending, BackSide, Color, DoubleSide } from 'three'
+import { neon } from '../core/neon'
+import { useLandPoints } from '../core/useLandPoints'
 import { PEDESTAL_RADIUS } from './layout'
 
-/*
- * Holographic Earth (EF-02): a light shader — latitude/longitude grid,
- * fresnel rim glow and moving scan lines. No texture to download.
- */
-const vertexShader = /* glsl */ `
-  varying vec2 vUv;
-  varying vec3 vNormalView;
-  varying vec3 vViewDir;
-  varying float vHeight;
-  void main() {
-    vUv = uv;
-    vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
-    vNormalView = normalize(normalMatrix * normal);
-    vViewDir = normalize(-viewPosition.xyz);
-    vHeight = position.y;
-    gl_Position = projectionMatrix * viewPosition;
-  }
-`
+const GLOBE_RADIUS = 2
+const GLOBE_Y = 3.7
 
-const fragmentShader = /* glsl */ `
+/* Continents as glowing dots that twinkle and pulse with a scan line. */
+const dotsVertex = /* glsl */ `
   uniform float uTime;
-  uniform vec3 uColor;
-  uniform vec3 uRim;
-  varying vec2 vUv;
-  varying vec3 vNormalView;
-  varying vec3 vViewDir;
-  varying float vHeight;
-
-  float gridLine(float coord, float count, float width) {
-    float f = abs(fract(coord * count) - 0.5);
-    return smoothstep(width, 0.0, 0.5 - f);
-  }
-
+  uniform float uSize;
+  attribute float aSeed;
+  varying float vGlow;
   void main() {
-    float meridians = gridLine(vUv.x, 24.0, 0.04);
-    float parallels = gridLine(vUv.y, 12.0, 0.04);
-    float grid = max(meridians, parallels);
-    float fresnel = pow(1.0 - abs(dot(vNormalView, vViewDir)), 2.2);
-    float scan = smoothstep(0.92, 1.0, sin(vHeight * 9.0 - uTime * 1.6)) * 0.6;
-
-    vec3 color = uColor * (grid * 0.9 + scan) + uRim * fresnel * 1.3;
-    float alpha = clamp(grid * 0.55 + fresnel * 0.9 + scan * 0.4 + 0.04, 0.0, 1.0);
-    gl_FragColor = vec4(color, alpha);
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    float twinkle = 0.65 + 0.35 * sin(uTime * 2.0 + aSeed * 40.0);
+    float scan = smoothstep(0.12, 0.0, abs(position.y - (mod(uTime * 0.9, 5.0) - 2.5)));
+    vGlow = twinkle + scan * 1.8;
+    gl_PointSize = uSize * (1.0 + scan * 0.6) / -mvPosition.z;
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`
+const dotsFragment = /* glsl */ `
+  uniform vec3 uColor;
+  varying float vGlow;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float alpha = smoothstep(0.5, 0.1, d);
+    gl_FragColor = vec4(uColor * vGlow, alpha);
   }
 `
 
-export function HoloEarth({ reducedMotion }) {
-  const globe = useRef(null)
-  const ringA = useRef(null)
-  const ringB = useRef(null)
+/* Fresnel atmosphere halo around the globe. */
+const atmosphereVertex = /* glsl */ `
+  varying vec3 vNormal;
+  varying vec3 vView;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalize(normalMatrix * normal);
+    vView = normalize(-mv.xyz);
+    gl_Position = projectionMatrix * mv;
+  }
+`
+const atmosphereFragment = /* glsl */ `
+  uniform vec3 uColor;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  void main() {
+    float rim = pow(1.0 - abs(dot(vNormal, vView)), 3.0);
+    gl_FragColor = vec4(uColor * rim * 1.6, rim);
+  }
+`
 
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uColor: { value: new Color('#2ee6ff') },
-      uRim: { value: new Color('#8b5cf6') },
-    }),
-    [],
+function OrbitRing({ radius, tilt, color, speed, satelliteSize, reducedMotion }) {
+  const group = useRef(null)
+  useFrame((_, delta) => {
+    if (!reducedMotion) group.current.rotation.y += delta * speed
+  })
+  return (
+    <group rotation={tilt}>
+      <group ref={group}>
+        <mesh rotation-x={Math.PI / 2}>
+          <torusGeometry args={[radius, 0.008, 6, 160]} />
+          <meshBasicMaterial color={neon(color, 1.4)} transparent opacity={0.55} toneMapped={false} />
+        </mesh>
+        <mesh position={[radius, 0, 0]}>
+          <sphereGeometry args={[satelliteSize, 16, 16]} />
+          <meshBasicMaterial color={neon(color, 4)} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
   )
+}
+
+/** Holographic Earth (EF-02): dotted continents, atmosphere glow, orbiting satellites. */
+export function HoloEarth({ reducedMotion, lowPower }) {
+  const globe = useRef(null)
+  const land = useLandPoints(lowPower ? 14000 : 26000, GLOBE_RADIUS)
+
+  const dotUniforms = useMemo(
+    () => ({ uTime: { value: 0 }, uSize: { value: lowPower ? 34 : 30 }, uColor: { value: neon('#2ee6ff', 1.6) } }),
+    [lowPower],
+  )
+  const atmosphereUniforms = useMemo(() => ({ uColor: { value: new Color('#4fd8ff') } }), [])
 
   useFrame((_, delta) => {
     if (reducedMotion) return
-    uniforms.uTime.value += delta
-    globe.current.rotation.y += delta * 0.12
-    ringA.current.rotation.z += delta * 0.25
-    ringB.current.rotation.z -= delta * 0.18
+    dotUniforms.uTime.value += delta
+    globe.current.rotation.y += delta * 0.08
   })
 
   return (
     <group>
-      {/* Pedestal */}
+      {/* Pedestal with neon rims */}
       <mesh position={[0, 0.3, 0]}>
-        <cylinderGeometry args={[PEDESTAL_RADIUS, PEDESTAL_RADIUS + 0.2, 0.6, 64]} />
-        <meshStandardMaterial color="#0b1430" roughness={0.4} metalness={0.8} />
+        <cylinderGeometry args={[PEDESTAL_RADIUS, PEDESTAL_RADIUS + 0.25, 0.6, 64]} />
+        <meshStandardMaterial color="#0b1430" roughness={0.25} metalness={0.9} />
       </mesh>
-      <mesh position={[0, 0.61, 0]} rotation-x={-Math.PI / 2}>
-        <ringGeometry args={[PEDESTAL_RADIUS - 0.25, PEDESTAL_RADIUS - 0.12, 96]} />
-        <meshBasicMaterial color="#2ee6ff" toneMapped={false} />
-      </mesh>
+      {[PEDESTAL_RADIUS - 0.2, PEDESTAL_RADIUS - 0.55].map((r, i) => (
+        <mesh key={r} position={[0, 0.615, 0]} rotation-x={-Math.PI / 2}>
+          <ringGeometry args={[r - 0.04, r, 128]} />
+          <meshBasicMaterial color={neon(i ? '#8b5cf6' : '#2ee6ff', 3)} toneMapped={false} />
+        </mesh>
+      ))}
 
       {/* Projection beam */}
-      <mesh position={[0, 1.6, 0]}>
-        <cylinderGeometry args={[2.1, PEDESTAL_RADIUS - 0.3, 2, 48, 1, true]} />
-        <meshBasicMaterial color="#2ee6ff" transparent opacity={0.06} side={DoubleSide} depthWrite={false} blending={AdditiveBlending} />
+      <mesh position={[0, 1.75, 0]}>
+        <cylinderGeometry args={[1.6, PEDESTAL_RADIUS - 0.6, 2.3, 64, 1, true]} />
+        <meshBasicMaterial color="#2ee6ff" transparent opacity={0.05} side={DoubleSide} depthWrite={false} blending={AdditiveBlending} />
       </mesh>
 
-      <group position={[0, 3.6, 0]}>
-        <mesh ref={globe} rotation-z={0.41 /* Earth's axial tilt */}>
-          <sphereGeometry args={[2, 64, 48]} />
+      <group position={[0, GLOBE_Y, 0]}>
+        <group ref={globe} rotation-z={0.41 /* Earth's axial tilt */}>
+          {/* Dark core: hides the back of the globe so the continents read clearly */}
+          <mesh>
+            <sphereGeometry args={[GLOBE_RADIUS * 0.985, 64, 48]} />
+            <meshBasicMaterial color="#03101f" transparent opacity={0.92} />
+          </mesh>
+          {land && land.positions.length > 0 && (
+            <points>
+              <bufferGeometry>
+                <bufferAttribute attach="attributes-position" args={[land.positions, 3]} />
+                <bufferAttribute attach="attributes-aSeed" args={[land.seeds, 1]} />
+              </bufferGeometry>
+              <shaderMaterial
+                vertexShader={dotsVertex}
+                fragmentShader={dotsFragment}
+                uniforms={dotUniforms}
+                transparent
+                depthWrite={false}
+                blending={AdditiveBlending}
+                toneMapped={false}
+              />
+            </points>
+          )}
+          {/* Latitude rings */}
+          {[-0.5, 0, 0.5].map((lat) => (
+            <mesh key={lat} position-y={Math.sin(lat) * GLOBE_RADIUS * 1.01} rotation-x={Math.PI / 2}>
+              <torusGeometry args={[Math.cos(lat) * GLOBE_RADIUS * 1.01, 0.004, 4, 128]} />
+              <meshBasicMaterial color={neon('#2ee6ff', 1.2)} transparent opacity={lat === 0 ? 0.6 : 0.25} toneMapped={false} />
+            </mesh>
+          ))}
+        </group>
+
+        <mesh scale={1.14}>
+          <sphereGeometry args={[GLOBE_RADIUS, 64, 48]} />
           <shaderMaterial
-            vertexShader={vertexShader}
-            fragmentShader={fragmentShader}
-            uniforms={uniforms}
+            vertexShader={atmosphereVertex}
+            fragmentShader={atmosphereFragment}
+            uniforms={atmosphereUniforms}
             transparent
             depthWrite={false}
             blending={AdditiveBlending}
-            side={DoubleSide}
+            side={BackSide}
+            toneMapped={false}
           />
         </mesh>
-        <mesh ref={ringA} rotation-x={Math.PI / 2.3}>
-          <torusGeometry args={[2.7, 0.015, 8, 128]} />
-          <meshBasicMaterial color="#2ee6ff" transparent opacity={0.7} toneMapped={false} />
-        </mesh>
-        <mesh ref={ringB} rotation-x={Math.PI / 1.8} rotation-y={0.5}>
-          <torusGeometry args={[3.1, 0.01, 8, 128]} />
-          <meshBasicMaterial color="#e9b949" transparent opacity={0.55} toneMapped={false} />
-        </mesh>
-        <pointLight color="#2ee6ff" intensity={18} distance={14} decay={1.6} />
+
+        <OrbitRing radius={2.75} tilt={[0.35, 0, 0.2]} color="#2ee6ff" speed={0.35} satelliteSize={0.05} reducedMotion={reducedMotion} />
+        <OrbitRing radius={3.2} tilt={[-0.5, 0.4, -0.3]} color="#e9b949" speed={-0.22} satelliteSize={0.06} reducedMotion={reducedMotion} />
+        <pointLight color="#2ee6ff" intensity={22} distance={16} decay={1.6} />
       </group>
     </group>
   )

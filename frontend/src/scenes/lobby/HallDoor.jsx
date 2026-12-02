@@ -1,14 +1,19 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Color } from 'three'
+import { Color, MeshBasicMaterial } from 'three'
 import { CanvasLabel } from '../core/CanvasLabel'
 import { labelFont } from '../core/fonts'
+import { neon } from '../core/neon'
 
 const WIDTH = 2.8
 const HEIGHT = 4.4
-const POST = 0.22
+const POST = 0.34
+const DEPTH = 0.5
 
-/* Swirling portal surface, tinted with the hall's accent colour. */
+/*
+ * Portal surface: an energy tunnel — rectangular rings flowing towards a
+ * bright vanishing point, with glowing edges. Tinted with the hall colour.
+ */
 const portalVertex = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -23,35 +28,45 @@ const portalFragment = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vec2 p = vUv - 0.5;
-    p.x *= 0.64;
-    float r = length(p);
-    float a = atan(p.y, p.x);
-    float swirl = 0.5 + 0.5 * sin(a * 3.0 + r * 18.0 - uTime * 1.8);
-    float core = smoothstep(0.55, 0.0, r);
-    float scan = 0.5 + 0.5 * sin(vUv.y * 60.0 + uTime * 3.0);
-    vec3 color = uColor * (0.25 + swirl * 0.55 * core + scan * 0.08) * uIntensity;
-    color += vec3(1.0) * pow(core, 4.0) * 0.25 * uIntensity;
-    gl_FragColor = vec4(color, 0.92);
+    p.x *= ${(WIDTH / HEIGHT).toFixed(3)};
+    // Rectangular distance from the centre: 0 at the vanishing point.
+    float d = max(abs(p.x) * 1.55, abs(p.y));
+    float depth = 1.0 / (d + 0.06);
+    float rings = smoothstep(0.86, 1.0, fract(depth * 0.35 - uTime * 0.55));
+    float core = smoothstep(0.22, 0.0, d);
+    float edge = smoothstep(0.42, 0.5, d);
+    float sparkle = 0.5 + 0.5 * sin(vUv.y * 90.0 - uTime * 4.0);
+
+    vec3 base = uColor * 0.10;
+    vec3 color = base
+      + uColor * rings * (0.35 + d) * 1.4
+      + uColor * edge * 1.6
+      + mix(uColor, vec3(1.0), 0.6) * core * 1.8
+      + uColor * sparkle * 0.04;
+    gl_FragColor = vec4(color * uIntensity, 1.0);
   }
 `
 
 /**
- * One hall entrance in the lobby wall: glowing frame in the hall's colour,
- * animated portal, number + name. Lights up when hovered or focused (EF-03).
+ * One hall entrance in the lobby wall: dark metal frame with neon strips in
+ * the hall colour, energy tunnel, number + name. Lights up when focused (EF-03).
  */
 export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotion, onHover, onSelect }) {
   const { hall } = door
-  const frameMaterial = useRef(null)
   const uniforms = useMemo(
     () => ({ uTime: { value: 0 }, uIntensity: { value: 1 }, uColor: { value: new Color(hall.accent) } }),
     [hall.accent],
   )
+  // One shared material for all neon strips, so its brightness can be animated.
+  const stripMaterial = useMemo(() => new MeshBasicMaterial({ color: neon(hall.accent, 2.2), toneMapped: false }), [hall.accent])
+  useEffect(() => () => stripMaterial.dispose(), [stripMaterial])
 
   useFrame((_, delta) => {
     if (!reducedMotion) uniforms.uTime.value += delta
-    const target = focused ? 1.9 : 1
-    uniforms.uIntensity.value += (target - uniforms.uIntensity.value) * Math.min(1, delta * 6)
-    if (frameMaterial.current) frameMaterial.current.emissiveIntensity = uniforms.uIntensity.value * 1.4
+    const target = focused ? 1.7 : 1
+    uniforms.uIntensity.value += (target - uniforms.uIntensity.value) * Math.min(1, delta * 5)
+    // Neon strips brighten with the focus (2.2 → 4.5).
+    stripMaterial.color.set(hall.accent).multiplyScalar(2.2 + (uniforms.uIntensity.value - 1) * 3.3)
   })
 
   // R3F gives `delta` = pixels moved between press and release: ignore drags (looking around).
@@ -71,53 +86,55 @@ export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotio
         onPointerOut={() => onHover(null)}
         onClick={handleClick}
       >
-        {/* Frame */}
+        {/* Metal frame */}
         {[-1, 1].map((side) => (
           <mesh key={side} position={[side * (WIDTH / 2 + POST / 2), HEIGHT / 2, 0]}>
-            <boxGeometry args={[POST, HEIGHT, POST]} />
-            <meshStandardMaterial ref={side === -1 ? frameMaterial : undefined} color="#0b1430" emissive={hall.accent} emissiveIntensity={1.4} />
+            <boxGeometry args={[POST, HEIGHT + 0.02, DEPTH]} />
+            <meshStandardMaterial color="#0d1633" roughness={0.3} metalness={0.9} />
           </mesh>
         ))}
         <mesh position={[0, HEIGHT + POST / 2, 0]}>
-          <boxGeometry args={[WIDTH + POST * 2, POST, POST]} />
-          <meshStandardMaterial color="#0b1430" emissive={hall.accent} emissiveIntensity={1.4} />
+          <boxGeometry args={[WIDTH + POST * 2, POST, DEPTH]} />
+          <meshStandardMaterial color="#0d1633" roughness={0.3} metalness={0.9} />
         </mesh>
 
-        {/* Portal surface */}
-        <mesh position={[0, HEIGHT / 2, -0.02]}>
+        {/* Neon strips on the inner edge of the frame */}
+        {[-1, 1].map((side) => (
+          <mesh key={`s${side}`} material={stripMaterial} position={[side * (WIDTH / 2 + 0.02), HEIGHT / 2, DEPTH / 2 + 0.01]}>
+            <boxGeometry args={[0.05, HEIGHT, 0.02]} />
+          </mesh>
+        ))}
+        <mesh material={stripMaterial} position={[0, HEIGHT + 0.02, DEPTH / 2 + 0.01]}>
+          <boxGeometry args={[WIDTH + 0.09, 0.05, 0.02]} />
+        </mesh>
+        {/* Threshold */}
+        <mesh material={stripMaterial} position={[0, 0.02, DEPTH / 2 + 0.2]} rotation-x={-Math.PI / 2}>
+          <planeGeometry args={[WIDTH + POST * 2, 0.06]} />
+        </mesh>
+
+        {/* Energy tunnel */}
+        <mesh position={[0, HEIGHT / 2, -0.05]}>
           <planeGeometry args={[WIDTH, HEIGHT]} />
-          <shaderMaterial vertexShader={portalVertex} fragmentShader={portalFragment} uniforms={uniforms} transparent toneMapped={false} />
+          <shaderMaterial vertexShader={portalVertex} fragmentShader={portalFragment} uniforms={uniforms} toneMapped={false} />
         </mesh>
       </group>
 
       {/* Labels above the door */}
-      <CanvasLabel
-        text={`HALL ${hall.number}`}
-        font={labelFont('tech')}
-        color={hall.accent}
-        height={0.34}
-        glow={18}
-        position={[0, HEIGHT + 0.7, 0.05]}
-      />
-      <CanvasLabel
-        text={name}
-        font={labelFont('display', lang)}
-        dir={dir}
-        height={0.6}
-        position={[0, HEIGHT + 1.45, 0.05]}
-      />
+      <CanvasLabel text={`HALL ${hall.number}`} font={labelFont('tech')} color={hall.accent} height={0.32} glow={20} position={[0, HEIGHT + 0.75, 0.3]} />
+      <CanvasLabel text={name} font={labelFont('display', lang)} dir={dir} height={0.58} position={[0, HEIGHT + 1.45, 0.3]} />
       {visited && (
-        <mesh position={[0, HEIGHT + 2.3, 0.05]}>
-          <circleGeometry args={[0.1, 24]} />
-          <meshBasicMaterial color="#e9b949" toneMapped={false} />
+        <mesh position={[0, HEIGHT + 2.2, 0.3]}>
+          <circleGeometry args={[0.09, 24]} />
+          <meshBasicMaterial color={neon('#e9b949', 3)} toneMapped={false} />
         </mesh>
       )}
 
       {/* Light spill on the floor */}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 1.4]}>
-        <planeGeometry args={[WIDTH + 0.6, 2.8]} />
-        <meshBasicMaterial color={hall.accent} transparent opacity={focused ? 0.22 : 0.09} depthWrite={false} toneMapped={false} />
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.03, 1.6]}>
+        <planeGeometry args={[WIDTH + 0.4, 3.2]} />
+        <meshBasicMaterial color={hall.accent} transparent opacity={focused ? 0.2 : 0.07} depthWrite={false} toneMapped={false} />
       </mesh>
+      <pointLight position={[0, 2.2, 1.2]} color={hall.accent} intensity={focused ? 10 : 4} distance={7} decay={1.8} />
     </group>
   )
 }

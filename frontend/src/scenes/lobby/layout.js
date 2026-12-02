@@ -38,6 +38,6 @@ export const DEFAULT_SPAWN = { x: 0, z: 11, yaw: 0 }
 export function spawnInFrontOf(hallId) {
   const door = DOORS.find((d) => d.hall.id === hallId)
   if (!door) return DEFAULT_SPAWN
-  const r = ROOM_RADIUS - 4
+  const r = ROOM_RADIUS - 5 // leaves room for the arrival glide behind the visitor
   return { x: Math.sin(door.angle) * r, z: Math.cos(door.angle) * r, yaw: door.angle }
 }
