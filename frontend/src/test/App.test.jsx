@@ -44,3 +44,30 @@ describe('App routing', () => {
     expect(await screen.findByText('ERROR 404')).toBeInTheDocument()
   })
 })
+
+describe('Hall 01 — Artificial Intelligence (2D mode, no WebGL in tests)', () => {
+  it('lists the four exhibits, three historical and one imagined', async () => {
+    renderAt('/hall/ai')
+    for (const name of [/AlphaGo/, /Transformer/, /ChatGPT/, /Babel/]) {
+      expect(await screen.findByRole('button', { name })).toBeInTheDocument()
+    }
+  })
+
+  it('opens a historical card with its facts and source', async () => {
+    renderAt('/hall/ai')
+    fireEvent.click(await screen.findByRole('button', { name: /AlphaGo/ }))
+    const card = await screen.findByRole('dialog')
+    expect(card).toHaveTextContent(/Lee Sedol/)
+    expect(card).toHaveTextContent(/2016/)
+    expect(screen.getByRole('link', { name: /DeepMind/ })).toHaveAttribute('href', 'https://deepmind.google/research/breakthroughs/alphago/')
+  })
+
+  it('clearly labels the imagined object as fiction, without a source', async () => {
+    renderAt('/hall/ai')
+    fireEvent.click(await screen.findByRole('button', { name: /Babel/ }))
+    const card = await screen.findByRole('dialog')
+    expect(card).toHaveTextContent(/Projection imaginée|Imagined projection/)
+    expect(card).toHaveTextContent(/does not exist|n'existe pas/)
+    expect(card.querySelector('a[href^="http"]')).toBeNull()
+  })
+})

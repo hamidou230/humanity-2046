@@ -81,7 +81,8 @@
     "creditsLibraries": "Libraries",
     "notFoundTitle": "Unknown time coordinates",
     "notFoundLead": "This page does not exist in any year.",
-    "creditsData": "Data and maps"
+    "creditsData": "Data and maps",
+    "creditsSources": "Sources of the exhibited objects"
   },
   "lobby": {
     "progress": "Halls explored {count}/{total}",
@@ -96,5 +97,77 @@
     "joystick": "Movement joystick",
     "loading": "Opening the lobby",
     "fallback3d": "3D could not start on this device: here is direct access to the six halls."
+  },
+  "artifact": {
+    "date": "Date",
+    "team": "Inventor / team",
+    "description": "Description",
+    "problem": "Problem solved",
+    "impact": "Impact",
+    "compare": "Before / after",
+    "before": "Before",
+    "after": "After",
+    "source": "Source",
+    "open": "Open the card",
+    "close": "Close the card",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view",
+    "viewerHint": "Drag to rotate · scroll or pinch to zoom",
+    "fictionNotice": "This object does not exist. It is a projection imagined by team VIKINGS, not a prediction.",
+    "noViewer": "The 3D preview is not available on this device.",
+    "exhibits": "Exhibits"
+  },
+  "hall": {
+    "loading": "Opening the hall…",
+    "hintDesktop": "WASD / arrows to walk · drag to look · walk up to an object",
+    "hintTouch": "Joystick to walk · drag to look · tap an object",
+    "exit": "Back to the lobby",
+    "exitPortal": "MAIN LOBBY",
+    "nearHint": "Open the card",
+    "fallback3d": "The 3D view could not start: here are the objects of this hall.",
+    "list": "List of objects"
+  },
+  "artifacts": {
+    "alphago": {
+      "name": "AlphaGo beats Lee Sedol",
+      "date": "9–15 March 2016, Seoul",
+      "team": "DeepMind (Google), team led by Demis Hassabis and David Silver",
+      "description": "The AlphaGo program plays five games against Lee Sedol, one of the best Go players in the world, and wins 4 games to 1. Its 37th move in game two, which no expert expected, became famous.",
+      "problem": "Go has more possible positions than there are atoms in the observable universe: computing everything is impossible. It needed a machine capable of a kind of \"intuition\".",
+      "impact": "AlphaGo combines neural networks and reinforcement learning (it trains by playing against itself). The same team later built AlphaFold, which predicts the 3D shape of proteins.",
+      "before": "1997 — Deep Blue (IBM) beats Garry Kasparov at chess, mostly through raw computing power.",
+      "after": "2016 — AlphaGo wins at Go by learning from millions of positions and from games played against itself."
+    },
+    "transformer": {
+      "name": "The Transformer architecture",
+      "date": "12 June 2017 (paper \"Attention Is All You Need\")",
+      "team": "Ashish Vaswani and 7 co-authors, Google Brain and Google Research",
+      "description": "A research paper proposes a new way to process language: the \"attention\" mechanism. The machine looks at every word of a sentence at once and finds which ones are related.",
+      "problem": "Earlier models (recurrent networks) read text word by word: they were slow to train and forgot the beginning of long sentences.",
+      "impact": "The Transformer is the basis of almost every large language model today (the \"T\" in GPT stands for Transformer) and of modern machine translation.",
+      "before": "Before 2017 — Recurrent networks read a sentence one word after another.",
+      "after": "2017 — The Transformer reads the whole sentence at once and computes the links between all the words."
+    },
+    "chatgpt": {
+      "name": "ChatGPT is launched",
+      "date": "30 November 2022",
+      "team": "OpenAI",
+      "description": "OpenAI opens a free conversational assistant to the public. You write to it in everyday language; it answers, explains, summarises, translates or helps write code.",
+      "problem": "Using artificial intelligence required technical skills. ChatGPT makes it available to everyone through a simple conversation.",
+      "impact": "More than one million people try it within five days. Generative AI enters schools, workplaces and public debate, with new questions: mistakes, copyright, cheating.",
+      "before": "1966 — ELIZA (Joseph Weizenbaum, MIT) imitates a psychotherapist with hand-written rules.",
+      "after": "2022 — ChatGPT generates its answers with a large language model trained on huge amounts of text."
+    },
+    "babel": {
+      "name": "Babel, the universal translator",
+      "date": "2038 (projection)",
+      "team": "Projection imagined by team VIKINGS",
+      "description": "A light earpiece translates every language in real time, even the rarest ones, keeping the tone and emotion of each person's voice.",
+      "problem": "More than 7,000 languages are spoken in the world: the language barrier still isolates millions of people.",
+      "impact": "Imagined: travel, study or get medical care anywhere without an interpreter, and save endangered languages by making them useful every day.",
+      "before": "2006 — Google Translate is launched and translates written text.",
+      "after": "2038 (imagined) — Babel translates speech live, in your ear, with no delay."
+    }
   }
 }
