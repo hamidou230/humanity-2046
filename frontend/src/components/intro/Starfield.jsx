@@ -8,11 +8,11 @@ function createStar() {
 }
 
 /**
- * Full-screen 2D-canvas starfield flying towards the viewer. `speed` is a
- * mutable object ({ value }) so a GSAP timeline can drive it without React
+ * Full-screen 2D-canvas starfield flying towards the viewer. `state` is a
+ * mutable object ({ speed }) so a GSAP timeline can drive it without React
  * renders: ~0.3 = drifting, 6+ = warp with light streaks.
  */
-export function Starfield({ speed, reducedMotion }) {
+export function Starfield({ state, reducedMotion }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function Starfield({ speed, reducedMotion }) {
     }
 
     const draw = () => {
-      const v = reducedMotion ? 0 : speed.value
+      const v = reducedMotion ? 0 : state.speed
       ctx.fillStyle = v > 3 ? 'rgba(4, 6, 13, 0.35)' : '#04060d'
       ctx.fillRect(0, 0, width, height)
 
@@ -89,7 +89,7 @@ export function Starfield({ speed, reducedMotion }) {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', onResize)
     }
-  }, [speed, reducedMotion])
+  }, [state, reducedMotion])
 
   return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 }

@@ -13,6 +13,7 @@ export class ErrorBoundary extends Component {
 
   componentDidCatch(error) {
     console.error('[HUMANITY 2046] scene error, switching to fallback:', error)
+    this.props.onError?.(error)
   }
 
   render() {

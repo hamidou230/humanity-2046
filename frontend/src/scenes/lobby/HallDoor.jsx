@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Color, MeshBasicMaterial } from 'three'
 import { CanvasLabel } from '../core/CanvasLabel'
@@ -56,6 +56,7 @@ export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotio
   // Phones: bigger labels, readable from across the room on a small screen.
   const labelScale = mobile ? 1.6 : 1
   const { hall } = door
+  const portal = useRef(null)
   const uniforms = useMemo(
     () => ({ uTime: { value: 0 }, uIntensity: { value: 1 }, uColor: { value: new Color(hall.accent) } }),
     [hall.accent],
@@ -65,10 +66,12 @@ export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotio
   useEffect(() => () => lineMaterial.dispose(), [lineMaterial])
 
   useFrame((_, delta) => {
-    if (!reducedMotion) uniforms.uTime.value += delta
+    // R3F copies each uniform into the material: always update the material's own uniforms.
+    const u = portal.current.material.uniforms
+    if (!reducedMotion) u.uTime.value += delta
     const target = focused ? 1.6 : 1
-    uniforms.uIntensity.value += (target - uniforms.uIntensity.value) * Math.min(1, delta * 5)
-    lineMaterial.color.set(hall.accent).multiplyScalar(1.8 + (uniforms.uIntensity.value - 1) * 4)
+    u.uIntensity.value += (target - u.uIntensity.value) * Math.min(1, delta * 5)
+    lineMaterial.color.set(hall.accent).multiplyScalar(1.8 + (u.uIntensity.value - 1) * 4)
   })
 
   // R3F gives `delta` = pixels moved between press and release: ignore drags (looking around).
@@ -120,7 +123,7 @@ export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotio
         </mesh>
 
         {/* Portal */}
-        <mesh position={[0, HEIGHT / 2, -0.02]}>
+        <mesh ref={portal} position={[0, HEIGHT / 2, -0.02]}>
           <planeGeometry args={[WIDTH, HEIGHT]} />
           <shaderMaterial vertexShader={portalVertex} fragmentShader={portalFragment} uniforms={uniforms} toneMapped={false} />
         </mesh>
