@@ -1,0 +1,54 @@
+# Render Blueprint — HUMANITY 2046 production environment
+#
+# On render.com: New → Blueprint → select this repository. Render creates both
+# services below and redeploys them automatically on every push to `main`.
+#
+# If Render gives the services different URLs (name already taken), update
+# CORS_ORIGINS and VITE_API_URL in the Render dashboard accordingly.
+# See docs/DEPLOIEMENT.md.
+
+services:
+  # Backend: Node.js + Express API
+  - type: web
+    name: humanity-2046-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGINS
+        value: https://humanity-2046.onrender.com
+    # Phase 5: SQLite needs a persistent disk (paid plan) — data on the
+    # free plan is wiped at every restart. Decision pending.
+
+  # Frontend: static React build served from Render's CDN
+  - type: web
+    name: humanity-2046
+    runtime: static
+    rootDir: frontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_URL
+        value: https://humanity-2046-api.onrender.com
+    # Single-page app: every URL serves index.html, React Router does the rest.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
