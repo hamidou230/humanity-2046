@@ -1,0 +1,29 @@
+import { lazy } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { MuseumLayout } from './layouts/MuseumLayout'
+import IntroPage from './pages/IntroPage'
+
+// Every page after the intro is loaded on demand (lazy loading — §7).
+const LobbyPage = lazy(() => import('./pages/LobbyPage'))
+const HallPage = lazy(() => import('./pages/HallPage'))
+const PlannedModulePage = lazy(() => import('./pages/PlannedModulePage'))
+const CreditsPage = lazy(() => import('./pages/CreditsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<IntroPage />} />
+      <Route element={<MuseumLayout />}>
+        <Route path="/lobby" element={<LobbyPage />} />
+        <Route path="/hall/:hallId" element={<HallPage />} />
+        <Route path="/time-machine" element={<PlannedModulePage titleKey="nav.timeMachine" leadKey="pages.timeMachineLead" />} />
+        <Route path="/lab" element={<PlannedModulePage titleKey="nav.futureLab" leadKey="pages.futureLabLead" />} />
+        <Route path="/legacy" element={<PlannedModulePage titleKey="nav.legacy" leadKey="pages.legacyLead" />} />
+        <Route path="/passport" element={<PlannedModulePage titleKey="nav.passport" leadKey="pages.passportLead" />} />
+        <Route path="/credits" element={<CreditsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}

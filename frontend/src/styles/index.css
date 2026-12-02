@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/*
+ * HUMANITY 2046 — design tokens (cahier des charges §3).
+ * Every colour / font used in the app comes from here.
+ *   night  : bleu nuit   – main environment
+ *   void   : noir profond – background & depth
+ *   neon   : cyan électrique – interactive elements & light
+ *   plasma : violet – technology & AI
+ *   relic  : doré – historical achievements
+ *   ink    : blanc – text
+ */
+@theme {
+  --color-void: #04060d;
+  --color-night: #0b1430;
+  --color-night-soft: #14214a;
+  --color-neon: #2ee6ff;
+  --color-plasma: #8b5cf6;
+  --color-relic: #e9b949;
+  --color-ink: #f4f7ff;
+  --color-ink-dim: #a9b4d6;
+
+  --font-display: 'Space Grotesk Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-tech: 'Orbitron Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --ease-portal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arabic: Latin display fonts have no Arabic glyphs, so the Arabic font leads. */
+[dir='rtl'] {
+  --font-display: 'IBM Plex Sans Arabic', 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, sans-serif;
+  --font-tech: 'IBM Plex Sans Arabic', 'Orbitron Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgb(46 230 255 / 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, rgb(139 92 246 / 0.12), transparent 60%),
+      var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(46 230 255 / 0.35);
+  }
+}
+
+@layer components {
+  /* Translucent holographic panel — use sparingly (§3.3). */
+  .glass {
+    background: linear-gradient(160deg, rgb(20 33 74 / 0.55), rgb(4 6 13 / 0.55));
+    border: 1px solid rgb(46 230 255 / 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 18px rgb(46 230 255 / 0.55);
+  }
+}
+
+/* Reduced motion: honoured from the OS setting AND from the in-app toggle. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

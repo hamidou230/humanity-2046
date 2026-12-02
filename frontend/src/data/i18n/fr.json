@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "HUMANITY 2046",
+    "subtitle": "The Museum of Tomorrow",
+    "slogan": "Discover the past. Experience the future. Preserve humanity's legacy.",
+    "team": "Équipe VIKINGS — La Nuit de l'Info 2026"
+  },
+  "intro": {
+    "enter": "ENTER THE MUSEUM",
+    "skip": "Passer l'introduction",
+    "pending": "La séquence cinématographique du Portail temporel arrive en phase 3."
+  },
+  "nav": {
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "lobby": "Retour au hall",
+    "halls": "Les six salles",
+    "timeMachine": "Time Machine",
+    "futureLab": "Future Lab",
+    "legacy": "Hall of Legacy",
+    "passport": "Museum Passport",
+    "credits": "Crédits",
+    "language": "Langue",
+    "reduceMotion": "Réduire les animations",
+    "fullMotion": "Activer les animations",
+    "skipToContent": "Aller au contenu"
+  },
+  "status": {
+    "server": "Serveur des contributions",
+    "online": "en ligne",
+    "offline": "indisponible",
+    "checking": "vérification…"
+  },
+  "halls": {
+    "ai": { "name": "Artificial Intelligence", "tagline": "L'éveil des machines qui pensent" },
+    "space": { "name": "Space Exploration", "tagline": "Au-delà de notre ciel" },
+    "green": { "name": "Green Planet", "tagline": "Réparer notre maison commune" },
+    "medical": { "name": "Medical Revolution", "tagline": "Soigner autrement" },
+    "robotics": { "name": "Robotics & Automation", "tagline": "Des machines à nos côtés" },
+    "civilization": { "name": "Future Civilization", "tagline": "Les villes et sociétés de demain" }
+  },
+  "content": {
+    "historical": "Historique documenté",
+    "verifiable": "Évolution vérifiable",
+    "fiction": "Projection imaginée"
+  },
+  "pages": {
+    "lobbyTitle": "Le Hall du musée",
+    "lobbyLead": "Choisissez une salle. Le hall en 3D, où l'on marche librement, arrive en phase 3 ; ce menu restera disponible comme accès direct.",
+    "hallLead": "Salle {number}",
+    "explore": "Explorer",
+    "underConstruction": "Cette salle est en cours de construction (phase 3).",
+    "timeMachineLead": "Voyagez entre 2006, 2016, 2026, 2036 et 2046. Module prévu en phase 4.",
+    "futureLabLead": "Proposez l'invention qui changera 2046. Module prévu en phase 6.",
+    "legacyLead": "Laissez un message aux générations futures. Module prévu en phase 6.",
+    "passportLead": "Votre progression, vos badges et votre certificat d'explorateur. Module prévu en phase 6.",
+    "creditsTitle": "Crédits et sources",
+    "creditsLead": "Toutes les ressources utilisées sont libres de droits ; leur licence est indiquée ici.",
+    "creditsFonts": "Polices",
+    "creditsLibraries": "Bibliothèques",
+    "notFoundTitle": "Coordonnées temporelles inconnues",
+    "notFoundLead": "Cette page n'existe dans aucune année."
+  }
+}
