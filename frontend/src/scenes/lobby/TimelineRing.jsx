@@ -1,0 +1,56 @@
+import { Billboard } from '@react-three/drei'
+import { CanvasLabel } from '../core/CanvasLabel'
+import { labelFont } from '../core/fonts'
+import { TIMELINE_RADIUS, TIMELINE_YEARS } from './layout'
+
+const CURRENT_YEAR = 2026
+
+/**
+ * The 2006–2046 timeline (EF-02): a ring of light on the floor around the
+ * Earth, with one standing marker per decade. Past years in gold (documented
+ * history), future years in violet (projections), "now" in cyan.
+ * Clicking a year opens the Time Machine on that year.
+ */
+export function TimelineRing({ onSelectYear }) {
+  return (
+    <group>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0.025, 0]}>
+        <ringGeometry args={[TIMELINE_RADIUS - 0.04, TIMELINE_RADIUS + 0.04, 128]} />
+        <meshBasicMaterial color="#e9b949" transparent opacity={0.7} toneMapped={false} />
+      </mesh>
+
+      {TIMELINE_YEARS.map((year, index) => {
+        // Spread the five years over the front half-circle, facing the visitor's start point.
+        const angle = (-60 + index * 30) * (Math.PI / 180)
+        const x = Math.sin(angle) * TIMELINE_RADIUS
+        const z = Math.cos(angle) * TIMELINE_RADIUS
+        const color = year < CURRENT_YEAR ? '#e9b949' : year === CURRENT_YEAR ? '#2ee6ff' : '#8b5cf6'
+        return (
+          <group
+            key={year}
+            position={[x, 0, z]}
+            rotation-y={angle}
+            onClick={(event) => {
+              if (event.delta > 6) return
+              event.stopPropagation()
+              onSelectYear(year)
+            }}
+          >
+            <mesh position={[0, 0.35, 0]}>
+              <cylinderGeometry args={[0.05, 0.05, 0.7, 12]} />
+              <meshBasicMaterial color={color} toneMapped={false} />
+            </mesh>
+            <mesh position={[0, 0.72, 0]}>
+              <sphereGeometry args={[0.08, 16, 16]} />
+              <meshBasicMaterial color={color} toneMapped={false} />
+            </mesh>
+            {/* Billboard: the year always faces the visitor, from any angle. */}
+            <Billboard position={[0, 1.05, 0]}>
+              <CanvasLabel text={String(year)} font={labelFont('tech')} color={color} height={0.24} glow={14} />
+            </Billboard>
+          </group>
+        )
+      })}
+    </group>
+  )
+}

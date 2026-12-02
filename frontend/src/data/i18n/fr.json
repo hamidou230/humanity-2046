@@ -33,12 +33,30 @@
     "checking": "vérification…"
   },
   "halls": {
-    "ai": { "name": "Artificial Intelligence", "tagline": "L'éveil des machines qui pensent" },
-    "space": { "name": "Space Exploration", "tagline": "Au-delà de notre ciel" },
-    "green": { "name": "Green Planet", "tagline": "Réparer notre maison commune" },
-    "medical": { "name": "Medical Revolution", "tagline": "Soigner autrement" },
-    "robotics": { "name": "Robotics & Automation", "tagline": "Des machines à nos côtés" },
-    "civilization": { "name": "Future Civilization", "tagline": "Les villes et sociétés de demain" }
+    "ai": {
+      "name": "Artificial Intelligence",
+      "tagline": "L'éveil des machines qui pensent"
+    },
+    "space": {
+      "name": "Space Exploration",
+      "tagline": "Au-delà de notre ciel"
+    },
+    "green": {
+      "name": "Green Planet",
+      "tagline": "Réparer notre maison commune"
+    },
+    "medical": {
+      "name": "Medical Revolution",
+      "tagline": "Soigner autrement"
+    },
+    "robotics": {
+      "name": "Robotics & Automation",
+      "tagline": "Des machines à nos côtés"
+    },
+    "civilization": {
+      "name": "Future Civilization",
+      "tagline": "Les villes et sociétés de demain"
+    }
   },
   "content": {
     "historical": "Historique documenté",
@@ -61,5 +79,19 @@
     "creditsLibraries": "Bibliothèques",
     "notFoundTitle": "Coordonnées temporelles inconnues",
     "notFoundLead": "Cette page n'existe dans aucune année."
+  },
+  "lobby": {
+    "progress": "Salles explorées {count}/{total}",
+    "visited": "explorée",
+    "pressE": "ou appuyez sur",
+    "close": "Fermer",
+    "directAccess": "Accès direct aux salles",
+    "view2d": "Vue sans 3D",
+    "view3d": "Explorer le hall en 3D",
+    "hintDesktop": "ZQSD ou flèches pour marcher · glisser pour regarder · Maj pour courir",
+    "hintTouch": "Joystick pour marcher · glisser pour regarder",
+    "joystick": "Joystick de déplacement",
+    "loading": "Ouverture du hall",
+    "fallback3d": "La 3D n'a pas pu démarrer sur cet appareil : voici l'accès direct aux six salles."
   }
 }
