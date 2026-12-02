@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { useLocation } from 'react-router-dom'
 import { ArrowRight, RotateCcw, SkipForward } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { useSettings } from '../app/SettingsContext'
@@ -22,6 +23,8 @@ const COUNTDOWN = ['3', '2', '1']
 export default function IntroPage() {
   const { t } = useI18n()
   const { reducedMotion } = useSettings()
+  // Opened from the menu's "Time Portal" link: play it even if already seen.
+  const replayRequested = Boolean(useLocation().state?.replay)
   const root = useRef(null)
   const countdownNumber = useRef(null)
   const timeline = useRef(null)
@@ -40,7 +43,7 @@ export default function IntroPage() {
   }, [finish])
 
   useLayoutEffect(() => {
-    const autoSkip = reducedMotion || (run === 0 && readStorage(SEEN_KEY) === '1')
+    const autoSkip = reducedMotion || (run === 0 && !replayRequested && readStorage(SEEN_KEY) === '1')
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root)
       const [stars, countdown, year, flash, portal, logo, details] = [
@@ -108,7 +111,7 @@ export default function IntroPage() {
       timeline.current = null
       ctx.revert()
     }
-  }, [run, reducedMotion, speed, finish])
+  }, [run, reducedMotion, replayRequested, speed, finish])
 
   // Escape skips the introduction.
   useEffect(() => {

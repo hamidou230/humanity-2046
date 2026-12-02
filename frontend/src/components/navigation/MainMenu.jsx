@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { NavLink } from 'react-router-dom'
-import { BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, X } from 'lucide-react'
+import { BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, Orbit, X } from 'lucide-react'
 import { HALLS } from '../../data/halls'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
@@ -71,6 +71,11 @@ export function MainMenu({ open, onClose }) {
             <NavLink to="/lobby" onClick={onClose} className={linkClass}>
               <Home size={18} aria-hidden="true" />
               <span className="font-display">{t('nav.lobby')}</span>
+            </NavLink>
+            {/* `replay` state: the Time Portal plays again even if already seen. */}
+            <NavLink to="/" state={{ replay: true }} onClick={onClose} className={linkClass} end>
+              <Orbit size={18} aria-hidden="true" />
+              <span className="font-display">{t('nav.portal')}</span>
             </NavLink>
 
             <section>
