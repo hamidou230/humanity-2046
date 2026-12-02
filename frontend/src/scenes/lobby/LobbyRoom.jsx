@@ -84,7 +84,7 @@ export function LobbyRoom({ reducedMotion, lowPower }) {
       <mesh rotation-x={-Math.PI / 2}>
         <circleGeometry args={[ROOM_RADIUS + 0.6, 128]} />
         {lowPower ? (
-          <meshStandardMaterial color="#04060d" roughness={0.18} metalness={0.85} />
+          <meshStandardMaterial color="#05081a" roughness={0.6} metalness={0.6} />
         ) : (
           <MeshReflectorMaterial
             resolution={512}
@@ -109,11 +109,11 @@ export function LobbyRoom({ reducedMotion, lowPower }) {
       {/* Low wall with pilasters and a gold cornice */}
       <mesh position={[0, WALL_HEIGHT / 2, 0]}>
         <cylinderGeometry args={[ROOM_RADIUS + 0.4, ROOM_RADIUS + 0.4, WALL_HEIGHT, 128, 1, true]} />
-        <meshStandardMaterial color="#0b1433" roughness={0.6} metalness={0.5} side={BackSide} />
+        <meshStandardMaterial color="#1a2a5c" emissive="#0d1838" emissiveIntensity={0.6} roughness={0.7} metalness={0.3} side={BackSide} />
       </mesh>
       <instancedMesh ref={pilasters} args={[undefined, undefined, pilasterAngles.length]}>
         <boxGeometry args={[0.55, WALL_HEIGHT, 0.3]} />
-        <meshStandardMaterial color="#121e45" roughness={0.45} metalness={0.7} />
+        <meshStandardMaterial color="#24366e" emissive="#101c40" emissiveIntensity={0.5} roughness={0.5} metalness={0.5} />
       </instancedMesh>
       <mesh position={[0, WALL_HEIGHT, 0]} rotation-x={Math.PI / 2}>
         <torusGeometry args={[ROOM_RADIUS + 0.2, 0.09, 8, 192]} />

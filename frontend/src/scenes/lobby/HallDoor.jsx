@@ -52,7 +52,9 @@ const portalFragment = /* glsl */ `
  * One hall entrance: arch with a polished gold frame, an inner light line in
  * the hall colour and a glowing portal. Lights up when focused (EF-03).
  */
-export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotion, onHover, onSelect }) {
+export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotion, mobile, onHover, onSelect }) {
+  // Phones: bigger labels, readable from across the room on a small screen.
+  const labelScale = mobile ? 1.6 : 1
   const { hall } = door
   const uniforms = useMemo(
     () => ({ uTime: { value: 0 }, uIntensity: { value: 1 }, uColor: { value: new Color(hall.accent) } }),
@@ -125,10 +127,12 @@ export function HallDoor({ door, name, lang, dir, focused, visited, reducedMotio
       </group>
 
       {/* Labels on the wall above the arch */}
-      <CanvasLabel text={`HALL ${hall.number}`} font={labelFont('tech')} color={GOLD} height={0.26} glow={12} position={[0, HEIGHT + 0.55, 0.25]} />
-      <CanvasLabel text={name} font={labelFont('display', lang)} dir={dir} height={0.48} position={[0, HEIGHT + 1.15, 0.25]} />
+      <group position={[0, HEIGHT + 0.35, 0.25]} scale={labelScale}>
+        <CanvasLabel text={`HALL ${hall.number}`} font={labelFont('tech')} color={GOLD} height={0.26} glow={12} position={[0, 0.2, 0]} />
+        <CanvasLabel text={name} font={labelFont('display', lang)} dir={dir} height={0.48} position={[0, 0.75, 0]} />
+      </group>
       {visited && (
-        <mesh position={[0, HEIGHT + 1.75, 0.25]}>
+        <mesh position={[0, HEIGHT + 0.35 + 1.35 * labelScale, 0.25]}>
           <circleGeometry args={[0.07, 24]} />
           <meshBasicMaterial color={neon(hall.accent, 3)} toneMapped={false} />
         </mesh>

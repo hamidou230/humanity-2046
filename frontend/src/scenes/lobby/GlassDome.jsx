@@ -37,9 +37,11 @@ const fragmentShader = /* glsl */ `
     // uv.y: 1 at the apex, 0.5 at the base for an upper hemisphere.
     float h = (vUv.y - 0.5) * 2.0;
     if (h > 0.86) discard; // oculus
-    float meridians = line(vUv.x, 32.0, 0.03) * smoothstep(0.86, 0.6, h);
-    float parallels = line(h, 5.0, 0.025);
-    float lines = max(meridians, parallels);
+    // Fine, sparse lines that fade towards the top: a light frame, not a cage.
+    float fade = smoothstep(0.86, 0.2, h);
+    float meridians = line(vUv.x, 16.0, 0.012) * fade;
+    float parallels = line(h, 3.0, 0.01) * fade;
+    float lines = max(meridians, parallels) * 0.45;
     float rim = pow(1.0 - abs(dot(vNormal, vView)), 2.0);
     float oculus = smoothstep(0.8, 0.86, h);
     vec3 color = uLine * lines + uGlass * rim * 0.25 + uLine * oculus * 1.5;

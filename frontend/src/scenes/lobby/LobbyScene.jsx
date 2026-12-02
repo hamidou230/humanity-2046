@@ -69,6 +69,7 @@ export function LobbyScene({
           focused={focusedHallId === door.hall.id}
           visited={visitedHalls.includes(door.hall.id)}
           reducedMotion={reducedMotion}
+          mobile={mobile}
           onHover={onHoverHall}
           onSelect={onSelectHall}
         />

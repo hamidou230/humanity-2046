@@ -21,13 +21,14 @@ const ENTER_DURATION = 1.1 // s, dive into a door
 /**
  * Field of view adapted to the screen shape: on a portrait phone a fixed
  * vertical FOV shows a very narrow slice of the room, so we keep the
- * horizontal FOV around 80° instead.
+ * horizontal FOV around 72° instead (capped so
+ * the floor and dome do not fill the screen).
  */
 function fovFor(baseFov, aspect) {
   if (aspect >= 1) return baseFov
-  const horizontal = (80 * Math.PI) / 180
+  const horizontal = (72 * Math.PI) / 180
   const vertical = (2 * Math.atan(Math.tan(horizontal / 2) / aspect) * 180) / Math.PI
-  return Math.min(vertical, 105) * (baseFov / BASE_FOV)
+  return Math.min(vertical, 96) * (baseFov / BASE_FOV)
 }
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
