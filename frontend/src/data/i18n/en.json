@@ -8,7 +8,8 @@
   "intro": {
     "enter": "ENTER THE MUSEUM",
     "skip": "Skip the introduction",
-    "pending": "The cinematic Time Portal sequence arrives in phase 3."
+    "countdown": "Time jump in",
+    "replay": "Replay the introduction"
   },
   "nav": {
     "menu": "Menu",

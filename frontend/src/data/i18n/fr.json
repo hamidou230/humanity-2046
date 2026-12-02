@@ -8,7 +8,8 @@
   "intro": {
     "enter": "ENTER THE MUSEUM",
     "skip": "Passer l'introduction",
-    "pending": "La séquence cinématographique du Portail temporel arrive en phase 3."
+    "countdown": "Saut temporel dans",
+    "replay": "Revoir l'introduction"
   },
   "nav": {
     "menu": "Menu",

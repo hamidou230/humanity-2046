@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from '../App'
@@ -16,9 +16,17 @@ function renderAt(path) {
 }
 
 describe('App routing', () => {
-  it('shows the Time Portal entry button', () => {
+  it('lets the visitor skip the Time Portal, then shows the entry button', () => {
     renderAt('/')
+    expect(screen.queryByRole('link', { name: /ENTER THE MUSEUM/i })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Skip the introduction|Passer l'introduction/i }))
     expect(screen.getByRole('link', { name: /ENTER THE MUSEUM/i })).toHaveAttribute('href', '/lobby')
+  })
+
+  it('skips the Time Portal automatically on a later visit', () => {
+    renderAt('/')
+    expect(screen.getByRole('link', { name: /ENTER THE MUSEUM/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Replay the introduction|Revoir l'introduction/i })).toBeInTheDocument()
   })
 
   it('lists the six halls in the lobby', async () => {
