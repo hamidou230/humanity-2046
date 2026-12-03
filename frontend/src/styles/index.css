@@ -119,6 +119,11 @@
       linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
     background-size: 100% 100%, 28px 28px, 28px 28px;
   }
+
+  /* Imagined content (Time Machine 2036 / 2046): faint hologram scan lines. */
+  .holo-stripes {
+    background-image: repeating-linear-gradient(0deg, rgb(181 140 255 / 0.06) 0 1px, transparent 1px 4px);
+  }
 }
 
 @keyframes card-frame-spin {
