@@ -26,7 +26,8 @@
     "language": "Language",
     "reduceMotion": "Reduce motion",
     "fullMotion": "Enable animations",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "memory": "Memory mission"
   },
   "status": {
     "server": "Contributions server",
@@ -676,7 +677,8 @@
       "halls": "What are the halls?",
       "hallIntro": "What is in this hall?",
       "artifact": "Tell me about: {name}",
-      "timeMachine": "How does the Time Machine work?"
+      "timeMachine": "How does the Time Machine work?",
+      "mission": "Help me with the mission"
     },
     "a": {
       "where": "I suggest the {hall} hall: {tagline}.",
@@ -690,15 +692,83 @@
       "hallIntro": "This hall exhibits {count} objects, one of them imagined. In the centre: {centerpiece}. {hint}",
       "artifact": "{name} — {date}. {description} Its impact: {impact}",
       "timeMachine": "Pick 2006, 2016, 2026, 2036 or 2046: the city and the four cards change with the year. Past years have sources; 2036 and 2046 are imagined projections.",
-      "hallIntroSimple": "This hall exhibits {count} objects, one of them imagined. {tagline}. Walk around and approach each display case."
+      "hallIntroSimple": "This hall exhibits {count} objects, one of them imagined. {tagline}. Walk around and approach each display case.",
+      "missionNotStarted": "The memory crisis has not started yet. When it breaks out, one object per hall will fragment: I will help you restore them.",
+      "missionLeft": "{count} memory(ies) still to save: {list}. Start with the {hall} hall. In each challenge, tap \"NOVA’s help\" if you get stuck.",
+      "missionDone": "All six memories are saved, well done! The museum owes you its memory."
     },
     "actions": {
       "goHall": "Go to the {hall} hall",
       "goTimeMachine": "Open the Time Machine",
-      "goLobby": "Back to the lobby"
+      "goLobby": "Back to the lobby",
+      "goMission": "See the mission"
     },
     "voiceOn": "Voice on — tap to mute",
     "voiceOff": "Voice off — tap to hear NOVA",
     "voiceUnavailable": "No voice available for this language on this device"
+  },
+  "memory": {
+    "slogan": "SAVE HUMANITY'S MEMORIES BEFORE THEY DISAPPEAR",
+    "title": "Memory mission",
+    "lead": "Humanity's memories are fragmenting. Restore them before they disappear.",
+    "notStarted": "The crisis has not started yet: it breaks out during your visit… or right now, if you are ready.",
+    "startNow": "Start the mission",
+    "alertTitle": "MEMORY ALERT",
+    "alertText": "{count} of humanity's memories are fragmenting!",
+    "seeMission": "See the mission",
+    "dismissAlert": "Close the alert",
+    "progress": "{saved} / {total} memories saved",
+    "integrity": "Integrity {value}%",
+    "corrupted": "Corrupted memory",
+    "savedLabel": "Memory saved",
+    "restore": "Restore this memory",
+    "goHall": "Go to the hall",
+    "cardNotice": "This memory is fragmenting. The text stays readable, but it must be restored.",
+    "successTitle": "Mission accomplished!",
+    "successText": "You saved all six of humanity's memories. The museum is intact thanks to you.",
+    "replay": "Play the mission again",
+    "challengeTypes": {
+      "order": "Chronological order",
+      "quiz": "Question",
+      "sequence": "Light sequence"
+    },
+    "challenge": {
+      "title": "Restore: {name}",
+      "close": "Close the challenge",
+      "help": "NOVA’s help",
+      "showSolution": "Show me the solution",
+      "restored": "Memory restored!",
+      "restoredText": "Well done! \"{name}\" is whole again.",
+      "done": "Continue the visit",
+      "noLimit": "No limit: you can make mistakes and try again as many times as you like.",
+      "order": {
+        "intro": "Tap the objects of the hall, from the oldest to the most recent.",
+        "wrong": "Not yet: that is not the oldest of the remaining objects.",
+        "hint": "Hint: the oldest remaining object is \"{name}\".",
+        "solution": "Here is the order: {list}. Tap them in this order."
+      },
+      "quiz": {
+        "intro": "Which problem did \"{name}\" help solve?",
+        "wrong": "No: this problem belongs to another object of the museum.",
+        "hint": "Hint: I remove a wrong answer.",
+        "hintNone": "Only two answers are left: your turn!",
+        "solution": "The right answer is framed. Tap it."
+      },
+      "sequence": {
+        "intro": "Watch the sequence of lights, then repeat it.",
+        "watch": "Watch the sequence",
+        "watching": "Watch…",
+        "yourTurn": "Your turn! ({step} / {total})",
+        "wrong": "Missed! Watch the sequence again.",
+        "hint": "I replay it slowly: {list}.",
+        "solution": "I guide you: tap the light that shines.",
+        "colors": {
+          "cyan": "cyan",
+          "violet": "violet",
+          "gold": "gold",
+          "green": "green"
+        }
+      }
+    }
   }
 }

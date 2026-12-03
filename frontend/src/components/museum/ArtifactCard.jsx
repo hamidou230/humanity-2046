@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'framer-motion'
-import { CalendarDays, ExternalLink, RotateCcw, ScrollText, Sparkles, Target, TrendingUp, Users, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { AlertTriangle, CalendarDays, CheckCircle2, ExternalLink, RotateCcw, ScrollText, Sparkles, Target, TrendingUp, Users, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { useMemoryCrisis } from '../../app/MemoryCrisisContext'
 import { useSettings } from '../../app/SettingsContext'
+import { findMemory } from '../../data/memoryCrisis'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
 import { isTouchDevice } from '../../utils/webgl'
@@ -10,6 +12,8 @@ import { Button } from '../common/Button'
 import { ContentBadge } from '../common/ContentBadge'
 import { ErrorBoundary } from '../common/ErrorBoundary'
 import { Loader } from '../common/Loader'
+import { ChallengeDialog } from '../memory/ChallengeDialog'
+import { IntegrityBar } from '../memory/IntegrityBar'
 
 const ArtifactViewer = lazy(() => import('./ArtifactViewer'))
 
@@ -100,12 +104,19 @@ export function ArtifactCard({ artifact, accent, onClose }) {
   const fiction = artifact.type === 'fiction'
   const key = `artifacts.${artifact.id}`
   const rtl = dir === 'rtl'
+  // Memory Crisis (EF-10): a corrupted memory fragments; it can be restored from here.
+  const crisis = useMemoryCrisis()
+  const memory = findMemory(artifact.id)
+  const corrupted = crisis.isCorrupted(artifact.id)
+  const integrity = crisis.integrity(artifact.id)
+  const [challengeOpen, setChallengeOpen] = useState(false)
 
   useEffect(() => {
-    const onKey = (event) => event.key === 'Escape' && onClose()
+    // While a challenge is open, Escape closes the challenge only.
+    const onKey = (event) => event.key === 'Escape' && !challengeOpen && onClose()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, challengeOpen])
 
   // Portal: above every layer of the page (top bar, 3D hall, language switcher).
   return createPortal(
@@ -126,7 +137,10 @@ export function ArtifactCard({ artifact, accent, onClose }) {
         {...cardMotion}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="card-frame-inner relative grid overflow-hidden md:grid-cols-[1.1fr_1fr]">
+        <div
+          className={`card-frame-inner relative grid overflow-hidden md:grid-cols-[1.1fr_1fr] ${corrupted ? 'memory-glitch' : ''}`}
+          style={corrupted ? { '--glitch': (100 - integrity) / 75 } : undefined}
+        >
           {/* Scan line sweeping once over the card as it switches on */}
           <motion.div
             aria-hidden="true"
@@ -192,7 +206,7 @@ export function ArtifactCard({ artifact, accent, onClose }) {
               </p>
               <motion.h2
                 id="artifact-title"
-                className="mt-3 font-display text-2xl font-semibold sm:text-3xl"
+                className={`mt-3 font-display text-2xl font-semibold sm:text-3xl ${corrupted ? 'memory-glitch-title' : ''}`}
                 initial={{ clipPath: rtl ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
                 animate={{ clipPath: 'inset(0 0% 0 0%)', transition: { delay: UNFOLD + 0.1, duration: 0.7, ease: EASE.portal } }}
               >
@@ -206,6 +220,28 @@ export function ArtifactCard({ artifact, accent, onClose }) {
                 animate={{ scaleX: 1, transition: { delay: UNFOLD + 0.2, duration: 0.8, ease: EASE.portal } }}
               />
             </motion.div>
+
+            {memory && corrupted && (
+              <motion.div variants={itemMotion} className="rounded-xl border border-amber-400/50 bg-amber-400/10 p-3">
+                <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  {t('memory.corrupted')}
+                </p>
+                <p className="mt-1 text-xs text-ink-dim">{t('memory.cardNotice')}</p>
+                <div className="mt-2">
+                  <IntegrityBar value={integrity} label={t('memory.integrity', { value: integrity })} />
+                </div>
+                <button type="button" onClick={() => setChallengeOpen(true)} className="mt-3 rounded-full bg-amber-300/20 px-4 py-1.5 text-sm text-amber-100 transition hover:bg-amber-300/30">
+                  {t('memory.restore')}
+                </button>
+              </motion.div>
+            )}
+            {memory && crisis.isSaved(artifact.id) && (
+              <motion.p variants={itemMotion} className="flex items-center gap-2 text-sm text-emerald-300">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                {t('memory.savedLabel')}
+              </motion.p>
+            )}
 
             {fiction && (
               <motion.p variants={itemMotion} className="relative flex gap-2 overflow-hidden rounded-xl border border-plasma/50 bg-plasma/10 p-3 text-sm text-ink">
@@ -289,6 +325,7 @@ export function ArtifactCard({ artifact, accent, onClose }) {
           </motion.div>
         </div>
       </motion.article>
+      <AnimatePresence>{challengeOpen && <ChallengeDialog memory={memory} onClose={() => setChallengeOpen(false)} />}</AnimatePresence>
     </motion.div>,
     document.body,
   )
