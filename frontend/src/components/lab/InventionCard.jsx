@@ -49,7 +49,7 @@ export function InventionCard({ invention, liked = false, reported = false, onLi
       )}
 
       <p className="mt-auto pt-1 text-xs text-ink-dim">
-        {t('lab.by', { author: invention.author || t('lab.anonymous') })}
+        {t('lab.by', { author: '\u2068' + (invention.author || t('lab.anonymous')) + '\u2069' })}
         {date && ` · ${date}`}
       </p>
 

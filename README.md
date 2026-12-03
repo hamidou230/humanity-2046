@@ -81,9 +81,12 @@ humanity-2046/
 | Méthode | Endpoint | Rôle | Statut |
 |---|---|---|---|
 | GET | `/api/health` | État du serveur | ✅ Phase 2 |
-| GET / POST | `/api/inventions` | Future Lab | Phase 5 |
-| GET / POST | `/api/messages` | Hall of Legacy | Phase 5 |
-| POST | `/api/certificates`, GET `/api/certificates/:id` | Certificat | Phase 6 |
+| GET / POST | `/api/inventions` (`?sort=recent\|popular`) | Future Lab | ✅ |
+| POST | `/api/inventions/:id/like`, `/api/inventions/:id/report` | J'apprécie / Signaler | ✅ |
+| GET / POST | `/api/messages` | Hall of Legacy | ✅ |
+| POST | `/api/messages/:id/report` | Signaler un message | ✅ |
+
+Le certificat est dessiné dans le navigateur (aucune donnée envoyée au serveur). Une contribution signalée 3 fois est masquée.
 
 Toutes les erreurs ont la même forme : `{ "error": { "code": "...", "message": "..." } }`.
 

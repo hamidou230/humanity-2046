@@ -274,6 +274,23 @@
 }
 
 /* Reduced motion: honoured from the OS setting AND from the in-app toggle. */
+/* Hall of Legacy: the digital wall and its floating notes */
+.legacy-wall {
+  background:
+    radial-gradient(circle at 20% 0%, rgb(46 230 255 / 0.08), transparent 55%),
+    radial-gradient(circle at 90% 100%, rgb(181 140 255 / 0.1), transparent 50%),
+    linear-gradient(rgb(46 230 255 / 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(46 230 255 / 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    rgb(4 6 13 / 0.6);
+}
+.legacy-float {
+  animation: legacy-float 7s ease-in-out infinite;
+}
+@keyframes legacy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion='full']) *,
   html:not([data-motion='full']) *::before,

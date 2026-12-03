@@ -26,6 +26,16 @@ const SCHEMA = [
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
   )`,
   'CREATE INDEX IF NOT EXISTS inventions_visible ON inventions (hidden, created_at)',
+  `CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL DEFAULT 'message',
+    content TEXT NOT NULL,
+    author_alias TEXT,
+    reports INTEGER NOT NULL DEFAULT 0,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+  )`,
+  'CREATE INDEX IF NOT EXISTS messages_visible ON messages (hidden, id)',
 ]
 
 /** Creates the tables if they do not exist yet (safe to run at every start). */
