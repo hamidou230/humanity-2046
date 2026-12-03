@@ -114,6 +114,7 @@
     "zoomOut": "Zoom out",
     "reset": "Reset view",
     "viewerHint": "Drag to rotate · scroll or pinch to zoom",
+    "viewerLive": "Holographic preview",
     "fictionNotice": "This object does not exist. It is a projection imagined by team VIKINGS, not a prediction.",
     "noViewer": "The 3D preview is not available on this device.",
     "exhibits": "Exhibits"
@@ -126,7 +127,11 @@
     "exitPortal": "MAIN LOBBY",
     "nearHint": "Open the card",
     "fallback3d": "The 3D view could not start: here are the objects of this hall.",
-    "list": "List of objects"
+    "list": "List of objects",
+    "interactive": "Interactive experience",
+    "discover": "Explore",
+    "previous": "Previous",
+    "next": "Next"
   },
   "artifacts": {
     "alphago": {
@@ -168,6 +173,361 @@
       "impact": "Imagined: travel, study or get medical care anywhere without an interpreter, and save endangered languages by making them useful every day.",
       "before": "2006 — Google Translate is launched and translates written text.",
       "after": "2038 (imagined) — Babel translates speech live, in your ear, with no delay."
+    },
+    "curiosity": {
+      "name": "Curiosity rover",
+      "date": "5 August 2012 (Pacific time) — landing in Gale crater",
+      "team": "NASA / Jet Propulsion Laboratory (JPL)",
+      "description": "A car-sized mobile laboratory (nearly 900 kg), gently lowered onto Mars by a \"sky crane\" hanging from cables.",
+      "problem": "Finding out whether Mars could once have hosted life meant analysing its rocks on site.",
+      "impact": "Curiosity showed that Gale crater once held a lake with conditions suitable for microbial life. It has since driven more than 30 km.",
+      "before": "1997 — Sojourner, the first Mars rover, weighs barely 11 kg.",
+      "after": "2021 — Perseverance collects samples meant to return to Earth one day."
+    },
+    "blackhole": {
+      "name": "First image of a black hole (M87*)",
+      "date": "10 April 2019",
+      "team": "Event Horizon Telescope Collaboration (over 200 researchers)",
+      "description": "Eight radio telescopes around the planet, synchronised into an Earth-sized virtual telescope, imaged the shadow of the black hole at the heart of galaxy M87.",
+      "problem": "A black hole emits no light: none had ever been seen, only inferred.",
+      "impact": "A visual confirmation of the predictions of Einstein's general relativity, and a feat of worldwide cooperation.",
+      "before": "1915 — Einstein publishes general relativity, which predicts black holes.",
+      "after": "2022 — First image of Sagittarius A*, the black hole at the centre of our galaxy."
+    },
+    "webb": {
+      "name": "James Webb Space Telescope",
+      "date": "Launched 25 December 2021; first images 12 July 2022",
+      "team": "NASA, ESA (European Space Agency) and CSA (Canadian Space Agency)",
+      "description": "A 6.5 m golden mirror made of 18 hexagonal segments, shielded from the Sun by a tennis-court-sized sunshield, 1.5 million km from Earth.",
+      "problem": "Seeing the very first galaxies: their light, stretched by the expansion of the Universe, reaches us in the infrared.",
+      "impact": "It observes galaxies born a few hundred million years after the Big Bang and analyses the atmospheres of planets around other stars.",
+      "before": "1990 — Launch of the Hubble Space Telescope (2.4 m mirror).",
+      "after": "2022 — First images, including the deep field of galaxy cluster SMACS 0723."
+    },
+    "selene": {
+      "name": "Selene, lunar habitat",
+      "date": "2042 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "Domes 3D-printed from the Moon's own dust (regolith), where twelve astronauts live and work permanently.",
+      "problem": "Living far from Earth for good: radiation, extreme cold, and every piece of equipment brought by rocket.",
+      "impact": "Imagined: a permanent science base and a stopover towards Mars, making its own oxygen and water from the ice at the lunar poles.",
+      "before": "1969 — Apollo 11: first steps on the Moon, a moonwalk of about 2.5 hours.",
+      "after": "2042 (imagined) — Selene welcomes its first crew for a one-year mission."
+    },
+    "oceancleanup": {
+      "name": "The Ocean Cleanup",
+      "date": "Founded in 2013",
+      "team": "Non-profit organisation founded by Boyan Slat (Netherlands)",
+      "description": "U-shaped floating barriers, slowly towed by two ships, gather plastic at the surface; fixed barriers, the Interceptors, catch it in rivers.",
+      "problem": "Plastic waste piles up in the great ocean gyres, such as the Great Pacific Garbage Patch.",
+      "impact": "The organisation has already removed several million kilos of trash and aims to remove 90% of floating ocean plastic.",
+      "before": "1997 — Charles Moore reveals the scale of the Great Pacific Garbage Patch.",
+      "after": "2021 — System 002, the second-generation barrier, goes into service."
+    },
+    "parisagreement": {
+      "name": "Paris Climate Agreement",
+      "date": "Adopted 12 December 2015 (COP21)",
+      "team": "196 parties (195 countries and the European Union), under the UNFCCC (United Nations)",
+      "description": "The first universal climate agreement: each country sets its own commitments to cut its greenhouse gas emissions.",
+      "problem": "Global warming caused by greenhouse gases threatens ecosystems and human societies.",
+      "impact": "A shared goal: keep warming well below 2 °C, aiming for 1.5 °C. Commitments are reviewed every 5 years.",
+      "before": "1997 — Kyoto Protocol: only industrialised countries had to cut their emissions.",
+      "after": "2016 — The agreement enters into force on 4 November."
+    },
+    "hywind": {
+      "name": "Hywind Scotland",
+      "date": "Commissioned 18 October 2017",
+      "team": "Equinor (formerly Statoil), with Masdar",
+      "description": "The world's first floating wind farm: 5 turbines of 6 MW on floating structures moored to the seabed off Scotland.",
+      "problem": "Conventional offshore turbines are fixed to the seabed: impossible where the sea is deep, yet that is where winds are strongest and steadiest.",
+      "impact": "It opens wind power to deep waters, which line most of the world's coasts; its performance has beaten expectations.",
+      "before": "1991 — Vindeby (Denmark): the first offshore wind farm, fixed to the seabed.",
+      "after": "2023 — Hywind Tampen (Norway), the largest floating farm, powers oil platforms."
+    },
+    "sylva": {
+      "name": "Sylva, reforestation robot",
+      "date": "2034 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "A six-legged robot that analyses the soil, plants seeds of local species in nutrient pods and comes back to water the seedlings.",
+      "problem": "Forests disappear faster than they are replanted, especially on steep, burnt or hard-to-reach land.",
+      "impact": "Imagined: teams of Sylva robots, guided by ecologists, replant diverse forests where people can hardly go.",
+      "before": "1977 — Wangari Maathai founds the Green Belt Movement: tens of millions of trees planted by hand in Kenya.",
+      "after": "2034 (imagined) — The first Sylva robots reforest hills ravaged by wildfires."
+    },
+    "crispr": {
+      "name": "CRISPR-Cas9, the genetic scissors",
+      "date": "Discovered in 2012; Nobel Prize in Chemistry 2020",
+      "team": "Emmanuelle Charpentier and Jennifer Doudna",
+      "description": "A tool borrowed from bacteria's immune system: a guide molecule finds a precise DNA sequence, and the Cas9 protein cuts it so it can be changed.",
+      "problem": "Editing DNA was slow, expensive and imprecise.",
+      "impact": "A revolution in laboratories worldwide, from disease research to agriculture.",
+      "before": "2003 — The human genome is fully sequenced: we can read DNA, but not yet easily correct it.",
+      "after": "2023 — Casgevy, the first CRISPR-based treatment, is approved for sickle cell disease."
+    },
+    "mrna": {
+      "name": "First mRNA COVID-19 vaccine",
+      "date": "11 December 2020 (FDA emergency use authorization)",
+      "team": "Pfizer and BioNTech",
+      "description": "Instead of injecting a weakened virus, cells receive a \"recipe\", messenger RNA, to make a viral protein and train the immune system.",
+      "problem": "The COVID-19 pandemic called for an effective vaccine in record time.",
+      "impact": "Developed in under a year, it paved the way for mRNA vaccines against other diseases.",
+      "before": "1796 — Edward Jenner performs the first vaccination, against smallpox.",
+      "after": "2023 — Nobel Prize in Medicine for Katalin Karikó and Drew Weissman, mRNA pioneers."
+    },
+    "rtss": {
+      "name": "RTS,S malaria vaccine",
+      "date": "Recommended by WHO on 6 October 2021",
+      "team": "GSK, with the NGO PATH and the World Health Organization",
+      "description": "The first vaccine against malaria, a disease spread by mosquitoes; it targets the Plasmodium falciparum parasite.",
+      "problem": "Malaria kills hundreds of thousands of people each year, mostly African children under 5.",
+      "impact": "After a pilot programme in Ghana, Kenya and Malawi reaching over 800,000 children, WHO recommends its use in at-risk regions.",
+      "before": "1897 — Ronald Ross shows that malaria is spread by mosquitoes.",
+      "after": "2023 — WHO recommends a second malaria vaccine, R21/Matrix-M."
+    },
+    "asclepios": {
+      "name": "Asclepios, personal medical assistant",
+      "date": "2036 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "An AI that looks after everyone's health through a wristband and discreet sensors: it spots weak signals and alerts the doctor.",
+      "problem": "Many diseases are detected too late, and doctors are scarce in many regions.",
+      "impact": "Imagined: everyday prevention and home monitoring of chronic illness. The decision always stays with the doctor and the patient.",
+      "before": "2018 — The FDA authorises the first AI system able to detect a diabetes-related eye disease on its own.",
+      "after": "2036 (imagined) — Asclepios supports patients at home, in touch with their doctor."
+    },
+    "kiva": {
+      "name": "Kiva warehouse robots",
+      "date": "Acquired by Amazon in March 2012",
+      "team": "Kiva Systems, bought by Amazon for 775 million dollars",
+      "description": "Small orange robots slide under shelves and carry them to the pickers: the shelves come to the people.",
+      "problem": "In giant warehouses, workers walked kilometres every day to fetch items.",
+      "impact": "Renamed Amazon Robotics, these robots now number in the hundreds of thousands in Amazon's warehouses.",
+      "before": "2003 — Kiva Systems is founded near Boston.",
+      "after": "2015 — Kiva Systems becomes Amazon Robotics."
+    },
+    "atlas": {
+      "name": "Atlas humanoid robot",
+      "date": "Unveiled 11 July 2013",
+      "team": "Boston Dynamics, for DARPA (the US Defense research agency)",
+      "description": "A 1.88 m humanoid robot built for the DARPA Robotics Challenge: walking over rubble, opening doors, using tools.",
+      "problem": "After the Fukushima disaster (2011), robots were needed that could step in where humans are in danger.",
+      "impact": "A benchmark for robot walking; its successors run, jump and even do backflips.",
+      "before": "2000 — Honda's ASIMO walks on two legs.",
+      "after": "2024 — Boston Dynamics unveils a new, fully electric Atlas."
+    },
+    "waymo": {
+      "name": "Driverless Waymo One",
+      "date": "Opened to the public 8 October 2020 (Phoenix)",
+      "team": "Waymo (born from Google's self-driving car project, started in 2009)",
+      "description": "A fully autonomous taxi service with nobody at the wheel: the car senses its surroundings with lidars, radars and cameras.",
+      "problem": "Road crashes kill about 1.2 million people a year, largely because of human error.",
+      "impact": "The first public taxi service with no safety driver, later expanded to other US cities.",
+      "before": "2004 — DARPA Grand Challenge: no autonomous vehicle finishes the desert race.",
+      "after": "2024 — The service opens to everyone in San Francisco."
+    },
+    "ruche": {
+      "name": "The Hive, rescue drone swarm",
+      "date": "2037 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "Dozens of small drones cooperate like bees: they map a disaster zone, find victims by their body heat and deliver water and first-aid kits.",
+      "problem": "After an earthquake or a flood, the first hours are critical and access to the area is often blocked.",
+      "impact": "Imagined: rescuers know within minutes where to act first, without risking their lives.",
+      "before": "2016 — Zipline starts delivering blood by drone in Rwanda.",
+      "after": "2037 (imagined) — The Hive supports rescue teams after an earthquake."
+    },
+    "iphone": {
+      "name": "iPhone",
+      "date": "Unveiled 9 January 2007",
+      "team": "Apple, presented by Steve Jobs at Macworld San Francisco",
+      "description": "A phone, a music player and a web browser in one device, controlled with a finger on a multi-touch screen.",
+      "problem": "Phones of the time had physical keyboards and very limited internet access.",
+      "impact": "It popularised the touchscreen smartphone; with the App Store, it gave birth to the app economy.",
+      "before": "1994 — IBM Simon, the first touchscreen phone.",
+      "after": "2008 — The App Store opens and the first Android phones arrive."
+    },
+    "fiveg": {
+      "name": "First commercial 5G networks",
+      "date": "3 April 2019 (South Korea and United States)",
+      "team": "South Korean and US operators (including Verizon), with equipment makers such as Ericsson",
+      "description": "The fifth generation of mobile networks: much higher speeds, very short response times and thousands of connected devices per area.",
+      "problem": "4G was saturating under the boom of video and connected devices.",
+      "impact": "A foundation for smart cities, connected industry and telemedicine.",
+      "before": "2009 — First commercial 4G networks, in Stockholm and Oslo.",
+      "after": "2030s — Researchers are already preparing 6G."
+    },
+    "starlink": {
+      "name": "First Starlink satellites",
+      "date": "60 satellites launched on 23 May 2019",
+      "team": "SpaceX",
+      "description": "A constellation of satellites in low orbit, a few hundred kilometres up, bringing broadband internet everywhere on Earth.",
+      "problem": "Billions of people lack reliable internet access, especially in rural and remote areas.",
+      "impact": "Internet reaches remote regions, but the constellation also raises questions: crowded orbits and trouble for astronomers.",
+      "before": "1962 — Telstar, the first satellite to relay television between two continents.",
+      "after": "2020s — Several thousand Starlink satellites in orbit."
+    },
+    "helios": {
+      "name": "Helios City, energy-autonomous city",
+      "date": "2046 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "A city whose roofs, windows and roads produce energy, stored in neighbourhood batteries and shared through a smart grid.",
+      "problem": "Cities use about two thirds of the world's energy and emit most of its CO₂.",
+      "impact": "Imagined: zero emissions, clean air, streets given back to pedestrians and nature.",
+      "before": "2006 — Launch of Masdar City (Abu Dhabi), a sustainable city project.",
+      "after": "2046 (imagined) — Helios City produces more energy than it uses."
+    }
+  },
+  "centerpiece": {
+    "space": {
+      "title": "Solar system",
+      "hint": "Tap a planet or the Sun to discover how it was explored."
+    },
+    "green": {
+      "title": "Interactive planet",
+      "hint": "Compare the polluted planet and the sustainable planet, then tap a solution.",
+      "modesLabel": "State of the planet",
+      "modes": {
+        "polluted": "Polluted",
+        "sustainable": "Sustainable"
+      }
+    },
+    "medical": {
+      "title": "Holographic human body",
+      "hint": "Tap a body part to see the related innovations."
+    },
+    "robotics": {
+      "title": "Demonstration robot",
+      "hint": "Tap a part of the robot to understand how it works."
+    },
+    "civilization": {
+      "title": "City of the future",
+      "hint": "Tap a building to discover the technologies it uses."
+    }
+  },
+  "hotspots": {
+    "space": {
+      "sun": {
+        "title": "The Sun",
+        "text": "Our star. The Parker Solar Probe, launched in 2018, is the human-made object that has come closest to it, flying through its corona."
+      },
+      "mercury": {
+        "title": "Mercury",
+        "text": "The planet closest to the Sun. The European–Japanese BepiColombo mission, launched in 2018, was sent to study it."
+      },
+      "venus": {
+        "title": "Venus",
+        "text": "A thick CO₂ atmosphere and over 460 °C at the surface: a runaway greenhouse effect that helps us understand climate."
+      },
+      "earth": {
+        "title": "Earth",
+        "text": "Our planet. Since November 2000, the International Space Station has been continuously inhabited above our heads."
+      },
+      "mars": {
+        "title": "Mars",
+        "text": "Curiosity (2012) and Perseverance (2021) roam its surface; in 2021 the Ingenuity helicopter made the first powered flight on another planet."
+      },
+      "jupiter": {
+        "title": "Jupiter",
+        "text": "The largest planet. The Juno probe has studied it since 2016, and Europa Clipper, launched in 2024, is heading to its moon Europa."
+      },
+      "saturn": {
+        "title": "Saturn",
+        "text": "Its rings are made of ice and rock. The Cassini probe studied it from 2004 to 2017 and landed the Huygens probe on its moon Titan."
+      },
+      "uranus": {
+        "title": "Uranus",
+        "text": "An ice giant that spins on its side. Only Voyager 2 has flown past it, in 1986."
+      },
+      "neptune": {
+        "title": "Neptune",
+        "text": "The fastest winds in the solar system. Visited by Voyager 2 in 1989; the James Webb telescope imaged its rings in 2022."
+      }
+    },
+    "green": {
+      "solar": {
+        "title": "Solar power",
+        "text": "The cost of solar electricity fell by nearly 90% between 2010 and 2020. Impact: clean electricity, produced close to where it is needed."
+      },
+      "wind": {
+        "title": "Offshore wind",
+        "text": "Fixed or floating like Hywind, offshore turbines catch strong, steady winds. Impact: electricity with no CO₂ emissions."
+      },
+      "forest": {
+        "title": "Forests",
+        "text": "Forests absorb a large share of the CO₂ emitted by humanity. Impact: protecting and restoring them slows warming and preserves biodiversity."
+      },
+      "ocean": {
+        "title": "Oceans",
+        "text": "Millions of tonnes of plastic reach the ocean every year. Impact: collecting waste, and above all cutting plastic at the source, protects marine life."
+      },
+      "mobility": {
+        "title": "Clean mobility",
+        "text": "Public transport, cycling and electric vehicles. Impact: fewer emissions and healthier air in cities."
+      }
+    },
+    "medical": {
+      "brain": {
+        "title": "Brain — neural interfaces",
+        "text": "Brain implants already let paralysed people control a cursor or a robotic arm with their thoughts."
+      },
+      "eye": {
+        "title": "Eyes — diagnostic AI",
+        "text": "Algorithms analyse photos of the back of the eye to detect a diabetes-related disease; the FDA authorised a first autonomous system in 2018."
+      },
+      "heart": {
+        "title": "Heart — tiny implants",
+        "text": "Leadless pacemakers, the size of a large capsule, are implanted directly inside the heart."
+      },
+      "arm": {
+        "title": "Arm — bionic prostheses",
+        "text": "Prostheses driven by the muscles' electrical signals; some even restore a sense of touch."
+      },
+      "dna": {
+        "title": "DNA — genomics",
+        "text": "Reading a human genome cost billions of dollars in 2003 and a few hundred today; CRISPR can correct some mutations."
+      }
+    },
+    "robotics": {
+      "head": {
+        "title": "Head — sensors",
+        "text": "Cameras, lidar and an inertial unit give the robot a 3D perception of its surroundings and of its own position."
+      },
+      "arm": {
+        "title": "Arm — actuators",
+        "text": "Electric motors and gearboxes at every joint, like the industrial arms that have built cars since Unimate in 1961."
+      },
+      "hand": {
+        "title": "Hand — grasping",
+        "text": "Force sensors let it pick up fragile objects; \"cobots\" can thus work safely alongside people."
+      },
+      "core": {
+        "title": "Torso — power and computing",
+        "text": "Batteries and an onboard computer: the robot recalculates its balance hundreds of times per second."
+      },
+      "legs": {
+        "title": "Legs — locomotion",
+        "text": "Dynamic walking keeps its balance on rough ground or stairs, where wheels fail."
+      }
+    },
+    "civilization": {
+      "tower": {
+        "title": "Timber tower — architecture",
+        "text": "Mass-timber buildings and green façades store carbon instead of emitting it, and cool the city."
+      },
+      "transit": {
+        "title": "Station — transport",
+        "text": "Driverless automatic metros and magnetic levitation trains, like Shanghai's maglev, running since 2004."
+      },
+      "school": {
+        "title": "School — education",
+        "text": "Connected classrooms, virtual reality and digital tutors: learning anywhere, at your own pace, with the teacher at the centre."
+      },
+      "farm": {
+        "title": "Vertical farm — food",
+        "text": "Crops grown on stacked floors under LED light, right in the city, using far less water than fields."
+      },
+      "energy": {
+        "title": "Smart grid — energy",
+        "text": "Solar panels, neighbourhood batteries and smart meters balance production and consumption in real time."
+      }
     }
   }
 }

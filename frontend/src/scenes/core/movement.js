@@ -76,11 +76,15 @@ export function resolveCollisions(position, { radius, rect, obstacles = [] }) {
   return { x, z }
 }
 
-/** Index and distance of the closest point of interest, or null if none is within `maxDistance`. */
+/**
+ * Index and distance of the closest point of interest, or null if none is
+ * within `maxDistance`. A point may have a `radius` (a large object): the
+ * distance is then measured to its edge.
+ */
 export function nearestPoint(position, points, maxDistance) {
   let best = null
   points.forEach((point, index) => {
-    const distance = Math.hypot(position.x - point.x, position.z - point.z)
+    const distance = Math.max(0, Math.hypot(position.x - point.x, position.z - point.z) - (point.radius ?? 0))
     if (distance <= maxDistance && (!best || distance < best.distance)) best = { index, distance }
   })
   return best

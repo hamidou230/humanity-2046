@@ -200,7 +200,8 @@ export function FirstPersonRig({
       nearIndex.current = index
       onNearChange?.(index)
     }
-    if (onTrigger && near && near.distance < triggerDistance && !triggered.current) {
+    // Points with `trigger: false` (e.g. a large centrepiece) never trigger.
+    if (onTrigger && near && near.distance < triggerDistance && points[near.index].trigger !== false && !triggered.current) {
       triggered.current = true
       onTrigger(near.index)
     }

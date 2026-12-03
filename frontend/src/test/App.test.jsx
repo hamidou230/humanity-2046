@@ -59,7 +59,7 @@ describe('Hall 01 — Artificial Intelligence (2D mode, no WebGL in tests)', () 
     const card = await screen.findByRole('dialog')
     expect(card).toHaveTextContent(/Lee Sedol/)
     expect(card).toHaveTextContent(/2016/)
-    expect(screen.getByRole('link', { name: /DeepMind/ })).toHaveAttribute('href', 'https://deepmind.google/research/breakthroughs/alphago/')
+    expect(screen.getByRole('link', { name: /AlphaGo’s ultimate challenge/ })).toHaveAttribute('href', 'https://blog.google/technology/ai/alphagos-ultimate-challenge/')
   })
 
   it('clearly labels the imagined object as fiction, without a source', async () => {
@@ -69,5 +69,13 @@ describe('Hall 01 — Artificial Intelligence (2D mode, no WebGL in tests)', () 
     expect(card).toHaveTextContent(/Projection imaginée|Imagined projection/)
     expect(card).toHaveTextContent(/does not exist|n'existe pas/)
     expect(card.querySelector('a[href^="http"]')).toBeNull()
+  })
+})
+
+describe('Every hall in 2D mode', () => {
+  it.each(HALLS.filter((hall) => hall.hotspots).map((hall) => [hall.id]))('%s lists its exhibits and its interactive centrepiece', async (hallId) => {
+    renderAt(`/hall/${hallId}`)
+    expect(await screen.findAllByRole('button', { name: /\d{4}/ })).toHaveLength(4)
+    expect(screen.getByText(/Interactive experience|Expérience interactive/)).toBeInTheDocument()
   })
 })

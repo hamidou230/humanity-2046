@@ -22,6 +22,7 @@ const vertexShader = /* glsl */ `
   }
 `
 const fragmentShader = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform vec3 uLine;
   uniform vec3 uGlass;
   varying vec2 vUv;
@@ -42,7 +43,7 @@ const fragmentShader = /* glsl */ `
     float meridians = line(vUv.x, 16.0, 0.012) * fade;
     float parallels = line(h, 3.0, 0.01) * fade;
     float lines = max(meridians, parallels) * 0.45;
-    float rim = pow(1.0 - abs(dot(vNormal, vView)), 2.0);
+    float rim = sq(1.0 - abs(dot(vNormal, vView)));
     float oculus = smoothstep(0.8, 0.86, h);
     vec3 color = uLine * lines + uGlass * rim * 0.25 + uLine * oculus * 1.5;
     gl_FragColor = vec4(color, clamp(lines * 0.7 + rim * 0.12 + oculus, 0.0, 1.0));

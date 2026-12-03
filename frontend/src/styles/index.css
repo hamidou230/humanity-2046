@@ -80,6 +80,51 @@
   .text-glow {
     text-shadow: 0 0 18px rgb(46 230 255 / 0.55);
   }
+
+  /* Artifact card frame: a glow that travels slowly around the border.
+     Set --accent on the element; the content sits on .card-frame-inner. */
+  .card-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1px;
+  }
+  .card-frame::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 62%, var(--accent) 78%, #ffffff 82%, var(--accent) 86%, transparent 100%);
+    animation: card-frame-spin 7s linear infinite;
+  }
+  .card-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .card-frame-inner {
+    border-radius: calc(1.5rem - 1px);
+    background: linear-gradient(160deg, #0d1736 0%, #070b19 55%, #05070f 100%);
+  }
+
+  /* Holographic grid behind the 3D viewer. */
+  .holo-grid {
+    background-color: #060914;
+    background-image:
+      radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      linear-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+  }
+}
+
+@keyframes card-frame-spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 /* Reduced motion: honoured from the OS setting AND from the in-app toggle. */

@@ -14,6 +14,7 @@ const vertexShader = /* glsl */ `
   }
 `
 const fragmentShader = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform float uTime;
   varying vec3 vDir;
 
@@ -60,7 +61,7 @@ const fragmentShader = /* glsl */ `
     color += cyan * smoothstep(0.5, 0.9, wisps) * gas * 0.5;
 
     // Galactic band along a tilted great circle.
-    float band = exp(-pow(dot(d, normalize(vec3(0.35, 1.0, 0.25))) * 5.0, 2.0));
+    float band = exp(-sq(dot(d, normalize(vec3(0.35, 1.0, 0.25))) * 5.0));
     color += (violet * 0.25 + gold * 0.08) * band * (0.4 + clouds);
 
     gl_FragColor = vec4(color, 1.0);
