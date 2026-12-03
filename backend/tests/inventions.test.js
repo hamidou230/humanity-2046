@@ -97,6 +97,7 @@ describe('Moderation filter', () => {
     assert.equal(hasInappropriateWords('sh1t happens'), true)
     assert.equal(hasInappropriateWords('يا شرموطة'), true)
     assert.equal(hasInappropriateWords('Encûlé'), true)
+    assert.equal(hasInappropriateWords('des connards'), true)
   })
 
   it('leaves ordinary words alone', () => {

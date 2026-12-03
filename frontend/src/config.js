@@ -9,4 +9,6 @@ export const config = {
   apiTimeoutMs: 8000,
   // A sleeping free server takes up to ~1 minute to wake up.
   apiWakeTimeoutMs: 75000,
+  // After this delay without answer, visitors are told that the server is waking up.
+  wakingNoticeMs: 3000,
 }

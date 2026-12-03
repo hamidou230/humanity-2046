@@ -6,6 +6,8 @@ import { pinoHttp } from 'pino-http'
 import { healthRouter } from './routes/health.js'
 import { inventionsRouter } from './routes/inventions.js'
 import { inventionsService } from './services/inventions.js'
+import { messagesRouter } from './routes/messages.js'
+import { messagesService } from './services/messages.js'
 import { errorHandler, notFound } from './middleware/errors.js'
 import { HttpError } from './utils/HttpError.js'
 
@@ -49,6 +51,7 @@ export function createApp({ config, logger, db }) {
 
   app.use('/api/health', healthRouter({ db }))
   app.use('/api/inventions', inventionsRouter({ service: inventionsService(db), config }))
+  app.use('/api/messages', messagesRouter({ service: messagesService(db), config }))
 
   app.use(notFound)
   app.use(errorHandler)

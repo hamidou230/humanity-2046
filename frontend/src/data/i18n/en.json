@@ -76,7 +76,6 @@
     "explore": "Explore",
     "underConstruction": "This hall is under construction (phase 3).",
     "futureLabLead": "Propose the invention that will change 2046. Planned for phase 6.",
-    "legacyLead": "Leave a message for future generations. Planned for phase 6.",
     "passportLead": "Your progress, badges and explorer certificate. Planned for phase 6.",
     "creditsTitle": "Credits and sources",
     "creditsLead": "Every resource used is royalty-free; its licence is listed here.",
@@ -672,7 +671,8 @@
       "timeMachine": "Pick a year on the dial: the city changes with it. Careful, 2036 and 2046 are imagined!",
       "other": "I am NOVA, your guide. Tap me if you want an idea for your visit.",
       "exhibition": "Welcome to the temporary exhibition! Here, inventions were born from an accident, a mistake or a failure. Touch a story to read it.",
-      "lab": "Welcome to the Future Lab! Describe a problem, imagine the invention that solves it, and send it to the gallery: every visitor will see it."
+      "lab": "Welcome to the Future Lab! Describe a problem, imagine the invention that solves it, and send it to the gallery: every visitor will see it.",
+      "legacy": "Welcome to the Hall of Legacy, the last room! Leave a message, a wish or an idea for 2046: it will shine on the wall for every visitor."
     },
     "q": {
       "where": "Where should I go next?",
@@ -1009,5 +1009,34 @@
       "invalid": "Check the highlighted fields.",
       "offline": "The server does not answer. Try again in a moment."
     }
+  },
+  "legacy": {
+    "title": "The wall of messages for 2046",
+    "lead": "What would you like to tell the people of 2046? Leave a message, a wish or an idea: it will join the wall, seen by every visitor.",
+    "kindLabel": "What you leave",
+    "kinds": {
+      "message": "Message",
+      "wish": "Wish",
+      "idea": "Idea"
+    },
+    "contentLabel": "Your text for 2046",
+    "placeholders": {
+      "message": "E.g.: take care of the oceans, we started for you.",
+      "wish": "E.g.: I hope that in 2046 every child can go to school.",
+      "idea": "E.g.: rooftop gardens in every city."
+    },
+    "authorHelp": "No other data is asked. Without a nickname, the message is anonymous.",
+    "rules": "Your message will be visible to every visitor. Inappropriate words are refused, and every message can be reported.",
+    "send": "Engrave on the wall",
+    "sent": "Your message now shines on the wall, thank you!",
+    "wallTitle": "THE WALL OF 2046",
+    "wallLead": "Messages left by the museum's visitors.",
+    "loading": "Loading the wall…",
+    "offline": "The wall is unavailable for now. The rest of the museum works normally.",
+    "empty": "The wall is still empty: leave the very first message!",
+    "reportConfirm": "Report this message?",
+    "finalKicker": "The museum's last message",
+    "finalTranslation": "",
+    "goCertificate": "My certificate"
   }
 }

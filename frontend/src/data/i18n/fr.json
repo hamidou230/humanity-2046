@@ -76,7 +76,6 @@
     "explore": "Explorer",
     "underConstruction": "Cette salle est en cours de construction (phase 3).",
     "futureLabLead": "Proposez l'invention qui changera 2046. Module prévu en phase 6.",
-    "legacyLead": "Laissez un message aux générations futures. Module prévu en phase 6.",
     "passportLead": "Votre progression, vos badges et votre certificat d'explorateur. Module prévu en phase 6.",
     "creditsTitle": "Crédits et sources",
     "creditsLead": "Toutes les ressources utilisées sont libres de droits ; leur licence est indiquée ici.",
@@ -672,7 +671,8 @@
       "timeMachine": "Choisissez une année sur le cadran : la ville change avec elle. Attention, 2036 et 2046 sont imaginées !",
       "other": "Je suis NOVA, votre guide. Touchez-moi si vous voulez une idée de visite.",
       "exhibition": "Bienvenue dans l'exposition temporaire ! Ici, des inventions sont nées d'un accident, d'une erreur ou d'un échec. Touchez une histoire pour la lire.",
-      "lab": "Bienvenue au Future Lab ! Décris un problème, imagine l'invention qui le résout, et envoie-la dans la galerie : tous les visiteurs pourront la voir."
+      "lab": "Bienvenue au Future Lab ! Décris un problème, imagine l'invention qui le résout, et envoie-la dans la galerie : tous les visiteurs pourront la voir.",
+      "legacy": "Bienvenue au Hall of Legacy, la dernière salle ! Laisse un message, un souhait ou une idée pour 2046 : il brillera sur le mur pour tous les visiteurs."
     },
     "q": {
       "where": "Où aller ensuite ?",
@@ -1009,5 +1009,34 @@
       "invalid": "Vérifie les champs surlignés.",
       "offline": "Le serveur ne répond pas. Réessaie dans un instant."
     }
+  },
+  "legacy": {
+    "title": "Le mur des messages pour 2046",
+    "lead": "Que voudrais-tu dire aux habitants de 2046 ? Laisse un message, un souhait ou une idée : il rejoindra le mur, visible par tous les visiteurs.",
+    "kindLabel": "Ce que tu laisses",
+    "kinds": {
+      "message": "Message",
+      "wish": "Souhait",
+      "idea": "Idée"
+    },
+    "contentLabel": "Ton texte pour 2046",
+    "placeholders": {
+      "message": "Ex. : prenez soin des océans, nous avons commencé pour vous.",
+      "wish": "Ex. : j'espère qu'en 2046 chaque enfant aura accès à l'école.",
+      "idea": "Ex. : des toits couverts de jardins dans toutes les villes."
+    },
+    "authorHelp": "Aucune autre donnée n'est demandée. Sans pseudo, le message est anonyme.",
+    "rules": "Ton message sera visible par tous les visiteurs. Les mots inappropriés sont refusés, et chaque message peut être signalé.",
+    "send": "Graver sur le mur",
+    "sent": "Ton message brille maintenant sur le mur, merci !",
+    "wallTitle": "LE MUR DE 2046",
+    "wallLead": "Les messages laissés par les visiteurs du musée.",
+    "loading": "Chargement du mur…",
+    "offline": "Le mur est indisponible pour le moment. Le reste du musée fonctionne normalement.",
+    "empty": "Le mur est encore vide : laisse le tout premier message !",
+    "reportConfirm": "Signaler ce message ?",
+    "finalKicker": "Le dernier message du musée",
+    "finalTranslation": "« L'avenir n'est pas quelque chose que l'on découvre. C'est quelque chose que l'on construit ensemble. »",
+    "goCertificate": "Mon certificat"
   }
 }

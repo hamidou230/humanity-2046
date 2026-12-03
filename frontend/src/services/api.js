@@ -54,6 +54,18 @@ export const api = {
   proposeInvention: (invention) => request('/inventions', { method: 'POST', body: invention, ...WAKING }),
   likeInvention: (id) => request(`/inventions/${id}/like`, { method: 'POST' }),
   reportInvention: (id) => request(`/inventions/${id}/report`, { method: 'POST' }),
+  // Hall of Legacy (EF-12)
+  messages: (options) => request('/messages', { ...WAKING, ...options }),
+  leaveMessage: (message) => request('/messages', { method: 'POST', body: message, ...WAKING }),
+  reportMessage: (id) => request(`/messages/${id}/report`, { method: 'POST' }),
+}
+
+/** Kind of problem when a visitor contribution is refused: 'words' | 'tooMany' | 'invalid' | 'offline'. */
+export function contributionError(error) {
+  if (error?.status === 422) return 'words'
+  if (error?.status === 429) return 'tooMany'
+  if (error?.status === 400) return 'invalid'
+  return 'offline'
 }
 
 /**

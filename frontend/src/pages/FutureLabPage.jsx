@@ -3,49 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, CloudOff, FlaskConical, Loader2, RefreshCw, Rocket } from 'lucide-react'
 import { LAB_FIELDS, emptyInvention, invalidFields, toPayload } from '../data/futureLab'
 import { useI18n } from '../i18n/I18nContext'
-import { api } from '../services/api'
-import { readStorage, writeStorage } from '../utils/storage'
+import { config } from '../config'
+import { api, contributionError } from '../services/api'
+import { useRememberedIds } from '../hooks/useRememberedIds'
 import { Button } from '../components/common/Button'
 import { GlassPanel } from '../components/common/GlassPanel'
 import { InventionCard } from '../components/lab/InventionCard'
 
 const LIKED_KEY = 'h2046.labLiked'
 const REPORTED_KEY = 'h2046.labReported'
-// After this delay without answer, the visitor is told that the server is waking up.
-const WAKING_AFTER_MS = 3000
-
-const loadIds = (key) => {
-  try {
-    const ids = JSON.parse(readStorage(key) ?? '[]')
-    return Array.isArray(ids) ? ids : []
-  } catch {
-    return []
-  }
-}
-
-/** Ids remembered on this device (likes, reports): one appreciation per visitor and invention. */
-function useRememberedIds(key) {
-  const [ids, setIds] = useState(() => loadIds(key))
-  const add = useCallback(
-    (id) =>
-      setIds((current) => {
-        if (current.includes(id)) return current
-        const next = [...current, id]
-        writeStorage(key, JSON.stringify(next))
-        return next
-      }),
-    [key],
-  )
-  return [ids, add]
-}
-
-/** Message for an API error, by kind. */
-function errorKey(error) {
-  if (error?.status === 422) return 'lab.errors.words'
-  if (error?.status === 429) return 'lab.errors.tooMany'
-  if (error?.status === 400) return 'lab.errors.invalid'
-  return 'lab.errors.offline'
-}
 
 /**
  * Future Lab (EF-11): the visitor describes a problem, proposes an invention,
@@ -71,7 +37,7 @@ export default function FutureLabPage() {
   const invalid = invalidFields(draft)
 
   const load = useCallback((order, signal) => {
-    const wakingTimer = setTimeout(() => setWaking(true), WAKING_AFTER_MS)
+    const wakingTimer = setTimeout(() => setWaking(true), config.wakingNoticeMs)
     return api
       .inventions(order, { signal })
       .then((data) => setGallery({ status: 'ready', items: data.inventions }))
@@ -110,7 +76,7 @@ export default function FutureLabPage() {
       setGallery((current) => ({ status: 'ready', items: [invention, ...current.items.filter((item) => item.id !== invention.id)] }))
       galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (error) {
-      setSendError({ key: errorKey(error), fields: (error.details ?? []).map((detail) => detail.field) })
+      setSendError({ key: `lab.errors.${contributionError(error)}`, fields: (error.details ?? []).map((detail) => detail.field) })
     } finally {
       setSending(false)
     }

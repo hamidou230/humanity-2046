@@ -12,6 +12,18 @@ if (!window.matchMedia) {
   })
 }
 
+// jsdom has no IntersectionObserver (used by Framer Motion's whileInView): a silent one.
+if (!window.IntersectionObserver) {
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  }
+}
+
 // Vitest runs without globals, so Testing Library cannot register its own
 // cleanup: unmount every rendered tree after each test.
 afterEach(() => cleanup())
