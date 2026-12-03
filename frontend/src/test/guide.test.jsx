@@ -26,7 +26,7 @@ describe('NOVA, scripted guide (EF-09)', () => {
       for (const question of questionsFor(context, t)) {
         const reply = answer(question, context, t, { random: () => 0.5 })
         expect(reply.text, `${lang} ${context.kind} ${question.id}`).not.toMatch(/\{|guide\.|artifacts\.|exhibition\.|undefined/)
-        for (const action of reply.actions) expect(action.to).toMatch(/^\/(hall\/|time-machine|mission|exposition)/)
+        for (const action of reply.actions) expect(action.to).toMatch(/^\/(hall\/|time-machine|mission|exposition|passport)/)
       }
     }
   })

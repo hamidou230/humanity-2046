@@ -684,7 +684,8 @@
       "mission": "Aide-moi pour la mission",
       "exhibition": "C'est quoi l'exposition temporaire ?",
       "exhibitionIntro": "Que raconte cette exposition ?",
-      "exhibitStory": "Raconte-moi une histoire au hasard"
+      "exhibitStory": "Raconte-moi une histoire au hasard",
+      "badges": "Quel badge me manque ?"
     },
     "a": {
       "where": "Je vous conseille la salle {hall} : {tagline}.",
@@ -703,7 +704,9 @@
       "missionLeft": "Il reste {count} souvenir(s) à sauver : {list}. Commencez par la salle {hall}. Dans chaque défi, touchez « Aide de NOVA » si vous bloquez.",
       "missionDone": "Les six souvenirs sont sauvés, bravo ! Le musée vous doit sa mémoire.",
       "exhibition": "L'exposition « Inventions nées du hasard » raconte {count} histoires : {real} vraies, avec leurs sources, et {imagined} imaginées pour 2036 et 2046. Leur point commun : un accident ou un échec que quelqu'un a su regarder autrement.",
-      "exhibitStory": "{name} — {date}. Le hasard : {accident} Ce que ça a changé : {impact}"
+      "exhibitStory": "{name} — {date}. Le hasard : {accident} Ce que ça a changé : {impact}",
+      "badgeNext": "Prochain badge : « {name} » ({current}/{goal}). {hint}",
+      "badgesDone": "Tu as gagné tous les badges, bravo ! Ton passeport est complet."
     },
     "actions": {
       "goHall": "Aller à la salle {hall}",
@@ -711,7 +714,9 @@
       "goLobby": "Retour au hall",
       "goMission": "Voir la mission",
       "goExhibition": "Visiter l'exposition",
-      "readStory": "Lire la fiche"
+      "readStory": "Lire la fiche",
+      "goPassport": "Voir mon passeport",
+      "earnBadge": "J'y vais"
     },
     "voiceOn": "Voix activée — touchez pour couper",
     "voiceOff": "Voix coupée — touchez pour entendre NOVA",
@@ -876,5 +881,56 @@
       }
     },
     "signShort": "Expo"
+  },
+  "passport": {
+    "title": "Museum Passport",
+    "lead": "Ton carnet de visite : les salles découvertes, les badges gagnés, les souvenirs sauvés et ta progression.",
+    "progress": "Visite accomplie à {percent} %",
+    "privacy": "Ta progression reste sur cet appareil. Aucune donnée personnelle n'est demandée ni envoyée.",
+    "stats": {
+      "halls": "Salles",
+      "badges": "Badges",
+      "memories": "Souvenirs",
+      "objects": "Fiches lues"
+    },
+    "stamps": "Salles découvertes",
+    "visited": "visitée",
+    "notVisited": "à découvrir",
+    "badgesTitle": "Badges",
+    "earn": "Le gagner",
+    "memories": "Souvenirs collectés",
+    "memoriesNone": "Aucun souvenir sauvé pour l'instant.",
+    "reset": "Recommencer la visite",
+    "resetConfirm": "Effacer toute la progression (salles, badges, souvenirs) sur cet appareil ?",
+    "resetYes": "Oui, tout effacer",
+    "resetNo": "Annuler",
+    "unlocked": "Badge débloqué !",
+    "see": "Voir mon passeport",
+    "badges": {
+      "explorer": {
+        "name": "Explorateur",
+        "hint": "Visite les 6 salles du musée."
+      },
+      "timeTraveler": {
+        "name": "Voyageur du temps",
+        "hint": "Visite les 5 années de la Machine temporelle."
+      },
+      "guardian": {
+        "name": "Gardien de la mémoire",
+        "hint": "Sauve les 6 souvenirs de la mission mémoire."
+      },
+      "curious": {
+        "name": "Esprit curieux",
+        "hint": "Ouvre la fiche de {goal} objets du musée."
+      },
+      "serendipity": {
+        "name": "Esprit du hasard",
+        "hint": "Lis 3 histoires de l'exposition temporaire."
+      },
+      "novaFriend": {
+        "name": "Ami de NOVA",
+        "hint": "Pose une question au guide NOVA."
+      }
+    }
   }
 }
