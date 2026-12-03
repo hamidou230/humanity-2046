@@ -71,7 +71,6 @@
     "hallLead": "Hall {number}",
     "explore": "Explore",
     "underConstruction": "This hall is under construction (phase 3).",
-    "timeMachineLead": "Travel between 2006, 2016, 2026, 2036 and 2046. Planned for phase 4.",
     "futureLabLead": "Propose the invention that will change 2046. Planned for phase 6.",
     "legacyLead": "Leave a message for future generations. Planned for phase 6.",
     "passportLead": "Your progress, badges and explorer certificate. Planned for phase 6.",
@@ -527,6 +526,127 @@
       "energy": {
         "title": "Smart grid — energy",
         "text": "Solar panels, neighbourhood batteries and smart meters balance production and consumption in real time."
+      }
+    }
+  },
+  "timeMachine": {
+    "eyebrow": "Time Machine",
+    "lead": "Pick a year: the world transforms before your eyes.",
+    "chooseYear": "Choose a year",
+    "today": "Today",
+    "legendReal": "Documented reality",
+    "legendFiction": "Imagined projection",
+    "fictionBanner": "This future is imagined by team VIKINGS: it is not a prediction.",
+    "jumping": "Time jump to {year}",
+    "openArtifact": "See the exhibited object",
+    "previous": "Previous year",
+    "next": "Next year",
+    "kinds": {
+      "event": "Event",
+      "innovation": "Innovation",
+      "discovery": "Discovery",
+      "society": "Society"
+    },
+    "years": {
+      "2006": {
+        "era": "The dawn of the social web",
+        "tagline": "Phones still have keypads, but the Internet becomes a place where everyone publishes.",
+        "event": {
+          "title": "Pluto becomes a dwarf planet",
+          "text": "In August 2006 the International Astronomical Union redefines the word \"planet\": Pluto is reclassified as a dwarf planet and the Solar System now has eight planets."
+        },
+        "innovation": {
+          "title": "The cloud opens to everyone",
+          "text": "In March 2006 Amazon launches S3, online storage rented on demand. No need to own servers anymore: cloud computing begins."
+        },
+        "discovery": {
+          "title": "Reprogramming a cell",
+          "text": "Shinya Yamanaka and Kazutoshi Takahashi show that an adult mouse cell can be turned back into a stem cell able to become anything (iPS cells). Yamanaka receives the 2012 Nobel Prize in Medicine."
+        },
+        "society": {
+          "title": "Video becomes everyone’s medium",
+          "text": "Founded in 2005, YouTube is bought by Google in October 2006. Anyone can now broadcast a video to the whole world, without a TV channel."
+        }
+      },
+      "2016": {
+        "era": "The world in your pocket",
+        "tagline": "Smartphones are everywhere; artificial intelligence leaves the lab.",
+        "event": {
+          "title": "The Paris Agreement enters into force",
+          "text": "Adopted at the end of 2015 by almost every country, the agreement aiming to keep warming well below 2 °C enters into force on 4 November 2016."
+        },
+        "innovation": {
+          "title": "AlphaGo beats Lee Sedol",
+          "text": "In March 2016 DeepMind’s program beats one of the world’s best Go players, 4 games to 1: a feat thought to be years away."
+        },
+        "discovery": {
+          "title": "Hearing the Universe vibrate",
+          "text": "On 11 February 2016 LIGO announces the first direct detection of gravitational waves, caught in September 2015 and born from two merging black holes. Einstein had predicted them a century earlier."
+        },
+        "society": {
+          "title": "Augmented reality in the street",
+          "text": "In July 2016 Pokémon Go sends millions of players outdoors: the game uses the phone’s geolocation and overlays virtual creatures on the real world."
+        }
+      },
+      "2026": {
+        "era": "Today: the age of AI",
+        "tagline": "We are here. AI enters everyday life and the world learns to regulate it.",
+        "event": {
+          "title": "Europe regulates AI",
+          "text": "In force since 1 August 2024, the European AI Act has applied for the most part since 2 August 2026: it classifies AI systems by their risks."
+        },
+        "innovation": {
+          "title": "Cars with no driver",
+          "text": "Robotaxis with nobody at the wheel carry passengers in several cities, such as Waymo’s, open to the public in Phoenix since 2020."
+        },
+        "discovery": {
+          "title": "The sky photographed night after night",
+          "text": "The Vera C. Rubin Observatory in Chile revealed its first images on 23 June 2025 and began a ten-year survey of the southern sky in 2026."
+        },
+        "society": {
+          "title": "Six billion people online",
+          "text": "In 2025 about 6 billion people, 74% of humanity, use the Internet. Yet more than a quarter of the world’s population remains offline."
+        }
+      },
+      "2036": {
+        "era": "The decade of transition",
+        "tagline": "Projection: cities grow green, drones and care robots become familiar.",
+        "event": {
+          "title": "First humans in Mars orbit",
+          "text": "Imagined: an international crew enters orbit around Mars and remotely drives robots exploring its surface."
+        },
+        "innovation": {
+          "title": "Asclepios, medical assistant",
+          "text": "Imagined: an AI that watches over everyone’s health and alerts the doctor at the first signs. Its card is exhibited in the Medical Revolution hall."
+        },
+        "discovery": {
+          "title": "The first fusion power",
+          "text": "Imagined: a nuclear fusion plant powers an electricity grid for the first time, for several months without interruption."
+        },
+        "society": {
+          "title": "The four-day week",
+          "text": "Imagined: automating repetitive tasks lets many countries adopt the four-day working week."
+        }
+      },
+      "2046": {
+        "era": "The future we build",
+        "tagline": "Projection: energy-autonomous cities, forests on the roofs, a sky given back to the stars.",
+        "event": {
+          "title": "HUMANITY 2046 opens its doors",
+          "text": "Imagined: the Museum of Tomorrow welcomes its first visitors to tell forty years of inventions… the one you are visiting right now."
+        },
+        "innovation": {
+          "title": "Helios City, the solar city",
+          "text": "Imagined: a city whose roofs, windows and roads produce energy, shared through a smart grid. Its card is exhibited in the Future Civilization hall."
+        },
+        "discovery": {
+          "title": "Life under Europa’s ice?",
+          "text": "Imagined: a probe detects, in the ocean hidden under the ice of Europa, a moon of Jupiter, molecules that only life seems able to produce."
+        },
+        "society": {
+          "title": "Streets given back to nature",
+          "text": "Imagined: without private cars, cities turn their roads into gardens, cycle lanes and urban forests."
+        }
       }
     }
   }

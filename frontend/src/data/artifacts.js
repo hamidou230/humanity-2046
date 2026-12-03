@@ -55,3 +55,12 @@ export const ARTIFACTS = {
 export function artifactsOf(hallId) {
   return ARTIFACTS[hallId] ?? []
 }
+
+/** An artifact from any hall, with the hall it belongs to (used by the Time Machine). */
+export function findArtifact(id) {
+  for (const [hallId, list] of Object.entries(ARTIFACTS)) {
+    const artifact = list.find((a) => a.id === id)
+    if (artifact) return { artifact, hallId }
+  }
+  return null
+}

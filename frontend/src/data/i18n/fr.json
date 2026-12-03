@@ -71,7 +71,6 @@
     "hallLead": "Salle {number}",
     "explore": "Explorer",
     "underConstruction": "Cette salle est en cours de construction (phase 3).",
-    "timeMachineLead": "Voyagez entre 2006, 2016, 2026, 2036 et 2046. Module prévu en phase 4.",
     "futureLabLead": "Proposez l'invention qui changera 2046. Module prévu en phase 6.",
     "legacyLead": "Laissez un message aux générations futures. Module prévu en phase 6.",
     "passportLead": "Votre progression, vos badges et votre certificat d'explorateur. Module prévu en phase 6.",
@@ -527,6 +526,127 @@
       "energy": {
         "title": "Réseau intelligent — énergie",
         "text": "Panneaux solaires, batteries de quartier et compteurs connectés équilibrent en temps réel la production et la consommation."
+      }
+    }
+  },
+  "timeMachine": {
+    "eyebrow": "Machine temporelle",
+    "lead": "Choisissez une année : le monde se transforme sous vos yeux.",
+    "chooseYear": "Choisir une année",
+    "today": "Aujourd'hui",
+    "legendReal": "Réalité documentée",
+    "legendFiction": "Projection imaginée",
+    "fictionBanner": "Ce futur est imaginé par l'équipe VIKINGS : ce n'est pas une prédiction.",
+    "jumping": "Saut temporel vers {year}",
+    "openArtifact": "Voir l'objet exposé",
+    "previous": "Année précédente",
+    "next": "Année suivante",
+    "kinds": {
+      "event": "Événement",
+      "innovation": "Innovation",
+      "discovery": "Découverte",
+      "society": "Société"
+    },
+    "years": {
+      "2006": {
+        "era": "L'aube du web social",
+        "tagline": "Les téléphones ont encore des touches, mais Internet devient un lieu où chacun publie.",
+        "event": {
+          "title": "Pluton devient une planète naine",
+          "text": "En août 2006, l'Union astronomique internationale redéfinit le mot « planète » : Pluton est reclassée planète naine et le Système solaire compte désormais huit planètes."
+        },
+        "innovation": {
+          "title": "Le cloud s'ouvre à tous",
+          "text": "En mars 2006, Amazon lance S3, un espace de stockage en ligne loué à la demande. Plus besoin de posséder ses serveurs : c'est le début de l'informatique en nuage."
+        },
+        "discovery": {
+          "title": "Reprogrammer une cellule",
+          "text": "Shinya Yamanaka et Kazutoshi Takahashi montrent qu'une cellule adulte de souris peut redevenir une cellule souche capable de tout devenir (cellules iPS). Yamanaka reçoit le prix Nobel de médecine en 2012."
+        },
+        "society": {
+          "title": "La vidéo devient un média de tous",
+          "text": "Créé en 2005, YouTube est racheté par Google en octobre 2006. N'importe qui peut désormais diffuser une vidéo au monde entier, sans chaîne de télévision."
+        }
+      },
+      "2016": {
+        "era": "Le monde dans la poche",
+        "tagline": "Le smartphone est partout ; l'intelligence artificielle sort des laboratoires.",
+        "event": {
+          "title": "L'Accord de Paris entre en vigueur",
+          "text": "Adopté fin 2015 par la quasi-totalité des pays, l'accord qui vise à limiter le réchauffement bien en dessous de 2 °C entre en vigueur le 4 novembre 2016."
+        },
+        "innovation": {
+          "title": "AlphaGo bat Lee Sedol",
+          "text": "En mars 2016, le programme de DeepMind bat l'un des meilleurs joueurs de go du monde, 4 parties à 1 : un exploit que l'on croyait encore lointain."
+        },
+        "discovery": {
+          "title": "On entend l'Univers vibrer",
+          "text": "Le 11 février 2016, LIGO annonce la première détection directe d'ondes gravitationnelles, captées en septembre 2015 et nées de la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt."
+        },
+        "society": {
+          "title": "La réalité augmentée dans la rue",
+          "text": "En juillet 2016, Pokémon Go fait sortir des millions de joueurs : le jeu utilise la géolocalisation du téléphone et superpose des créatures virtuelles au monde réel."
+        }
+      },
+      "2026": {
+        "era": "Aujourd'hui : l'ère de l'IA",
+        "tagline": "Nous sommes ici. L'IA entre dans le quotidien et le monde apprend à l'encadrer.",
+        "event": {
+          "title": "L'Europe encadre l'IA",
+          "text": "Entré en vigueur le 1er août 2024, le règlement européen sur l'intelligence artificielle s'applique pour l'essentiel depuis le 2 août 2026 : il classe les systèmes d'IA selon leurs risques."
+        },
+        "innovation": {
+          "title": "Des voitures sans conducteur",
+          "text": "Des robotaxis sans personne au volant transportent des passagers dans plusieurs villes, comme ceux de Waymo, ouverts au public à Phoenix dès 2020."
+        },
+        "discovery": {
+          "title": "Le ciel photographié nuit après nuit",
+          "text": "L'observatoire Vera C. Rubin, au Chili, a dévoilé ses premières images le 23 juin 2025 et commencé en 2026 un relevé de dix ans du ciel austral."
+        },
+        "society": {
+          "title": "Six milliards d'internautes",
+          "text": "En 2025, environ 6 milliards de personnes, soit 74 % de l'humanité, utilisent Internet. Plus d'un quart de la population mondiale reste pourtant hors ligne."
+        }
+      },
+      "2036": {
+        "era": "La décennie de la transition",
+        "tagline": "Projection : les villes se couvrent de végétation, les drones et les robots soignants deviennent familiers.",
+        "event": {
+          "title": "Premiers humains en orbite martienne",
+          "text": "Imaginé : un équipage international se place en orbite autour de Mars et pilote à distance des robots qui explorent sa surface."
+        },
+        "innovation": {
+          "title": "Asclépios, assistant médical",
+          "text": "Imaginé : une IA qui veille sur la santé de chacun et prévient le médecin dès les premiers signaux. Sa fiche est exposée dans la salle Révolution médicale."
+        },
+        "discovery": {
+          "title": "Le premier courant de fusion",
+          "text": "Imaginé : une centrale à fusion nucléaire alimente pour la première fois un réseau électrique pendant plusieurs mois sans interruption."
+        },
+        "society": {
+          "title": "La semaine de quatre jours",
+          "text": "Imaginé : l'automatisation des tâches répétitives permet à de nombreux pays d'adopter la semaine de quatre jours."
+        }
+      },
+      "2046": {
+        "era": "Le futur que nous construisons",
+        "tagline": "Projection : des villes autonomes en énergie, des forêts sur les toits, un ciel rendu aux étoiles.",
+        "event": {
+          "title": "HUMANITY 2046 ouvre ses portes",
+          "text": "Imaginé : le Musée de demain accueille ses premiers visiteurs pour raconter quarante ans d'inventions… celui que vous visitez en ce moment."
+        },
+        "innovation": {
+          "title": "Helios City, la ville solaire",
+          "text": "Imaginé : une ville dont les toits, les fenêtres et les routes produisent de l'énergie, partagée par un réseau intelligent. Sa fiche est exposée dans la salle Civilisation du futur."
+        },
+        "discovery": {
+          "title": "Une vie sous la glace d'Europe ?",
+          "text": "Imaginé : une sonde détecte, dans l'océan caché sous la glace d'Europe, une lune de Jupiter, des molécules que seule la vie semble pouvoir produire."
+        },
+        "society": {
+          "title": "Les rues rendues à la nature",
+          "text": "Imaginé : sans voitures individuelles, les villes transforment leurs routes en jardins, pistes cyclables et forêts urbaines."
+        }
       }
     }
   }
