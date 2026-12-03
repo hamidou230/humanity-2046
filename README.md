@@ -113,6 +113,8 @@ Les modèles commentés sont dans [`backend/.env.example`](backend/.env.example)
 
 Détails CI/CD et déploiement : [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md).
 
+Fonctionnement des salles 3D et intégration dans un autre projet : [`docs/SALLES-3D.md`](docs/SALLES-3D.md).
+
 ## Crédits
 
 Toutes les ressources (polices, modèles 3D, images, sons) sont libres de droits ; la liste complète avec licences est sur la page **Crédits** du site (`frontend/src/data/credits.js`).
