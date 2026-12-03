@@ -649,5 +649,53 @@
         }
       }
     }
+  },
+  "guide": {
+    "name": "NOVA",
+    "role": "Guide du musée",
+    "open": "Parler au guide NOVA",
+    "close": "Fermer le guide",
+    "disclaimer": "Guide scripté : mes réponses sont préparées à l'avance, je ne suis pas une IA conversationnelle.",
+    "bubblesOn": "Bulles automatiques activées",
+    "bubblesOff": "Bulles automatiques désactivées",
+    "dismiss": "Masquer la bulle",
+    "askTitle": "Posez-moi une question",
+    "you": "Vous",
+    "greet": {
+      "lobby": "Bienvenue à HUMANITY 2046 ! Je suis NOVA, votre guide. Six salles entourent ce hall : approchez-vous d'une porte pour y entrer.",
+      "hall": "Vous êtes dans la salle {hall}. {tagline}. Approchez-vous d’un objet pour ouvrir sa fiche.",
+      "timeMachine": "Choisissez une année sur le cadran : la ville change avec elle. Attention, 2036 et 2046 sont imaginées !",
+      "other": "Je suis NOVA, votre guide. Touchez-moi si vous voulez une idée de visite."
+    },
+    "q": {
+      "where": "Où aller ensuite ?",
+      "surprise": "Surprenez-moi",
+      "controls": "Comment me déplacer ?",
+      "real": "Comment distinguer le vrai de l’imaginé ?",
+      "about": "Qui êtes-vous ?",
+      "halls": "Quelles sont les salles ?",
+      "hallIntro": "Que voir dans cette salle ?",
+      "artifact": "Parlez-moi de : {name}",
+      "timeMachine": "Comment marche la Machine temporelle ?"
+    },
+    "a": {
+      "where": "Je vous conseille la salle {hall} : {tagline}.",
+      "whereDone": "Vous avez visité les six salles, bravo ! Voyagez maintenant entre 2006 et 2046 avec la Machine temporelle.",
+      "surprise": "Le saviez-vous ? {name} ({year}) : {description}",
+      "controlsTouch": "Sur téléphone : le joystick à droite fait avancer, et glisser l’écran fait regarder autour. Touchez un objet pour ouvrir sa fiche.",
+      "controlsDesktop": "Sur ordinateur : ZQSD ou les flèches pour marcher, Maj pour courir, et glisser avec la souris pour regarder. Approchez-vous d’un objet pour ouvrir sa fiche.",
+      "real": "Regardez les badges : « Historique documenté » pour un fait réel avec sa source, « Évolution vérifiable » pour le monde d’aujourd’hui, et « Projection imaginée » pour une invention inventée par l’équipe VIKINGS.",
+      "about": "Je suis NOVA, le guide imaginé par l’équipe VIKINGS. Mes réponses sont écrites à l’avance : je ne comprends pas les questions libres, mais je connais bien le musée.",
+      "halls": "Six salles vous attendent : intelligence artificielle, espace, planète verte, médecine, robotique et civilisation du futur. Laquelle vous tente ?",
+      "hallIntro": "Cette salle expose {count} objets, dont un imaginé. Au centre : {centerpiece}. {hint}",
+      "artifact": "{name} — {date}. {description} Son impact : {impact}",
+      "timeMachine": "Choisissez 2006, 2016, 2026, 2036 ou 2046 : la ville et les quatre fiches changent avec l’année. Les années passées ont des sources ; 2036 et 2046 sont des projections imaginées.",
+      "hallIntroSimple": "Cette salle expose {count} objets, dont un imaginé. {tagline}. Promenez-vous et approchez-vous de chaque vitrine."
+    },
+    "actions": {
+      "goHall": "Aller à la salle {hall}",
+      "goTimeMachine": "Ouvrir la Machine temporelle",
+      "goLobby": "Retour au hall"
+    }
   }
 }

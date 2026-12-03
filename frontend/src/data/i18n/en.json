@@ -649,5 +649,53 @@
         }
       }
     }
+  },
+  "guide": {
+    "name": "NOVA",
+    "role": "Museum guide",
+    "open": "Talk to NOVA, the guide",
+    "close": "Close the guide",
+    "disclaimer": "Scripted guide: my answers are written in advance, I am not a conversational AI.",
+    "bubblesOn": "Automatic tips on",
+    "bubblesOff": "Automatic tips off",
+    "dismiss": "Hide the tip",
+    "askTitle": "Ask me a question",
+    "you": "You",
+    "greet": {
+      "lobby": "Welcome to HUMANITY 2046! I am NOVA, your guide. Six halls surround this lobby: walk up to a door to enter.",
+      "hall": "You are in the {hall} hall. {tagline}. Walk up to an object to open its card.",
+      "timeMachine": "Pick a year on the dial: the city changes with it. Careful, 2036 and 2046 are imagined!",
+      "other": "I am NOVA, your guide. Tap me if you want an idea for your visit."
+    },
+    "q": {
+      "where": "Where should I go next?",
+      "surprise": "Surprise me",
+      "controls": "How do I move?",
+      "real": "How do I tell real from imagined?",
+      "about": "Who are you?",
+      "halls": "What are the halls?",
+      "hallIntro": "What is in this hall?",
+      "artifact": "Tell me about: {name}",
+      "timeMachine": "How does the Time Machine work?"
+    },
+    "a": {
+      "where": "I suggest the {hall} hall: {tagline}.",
+      "whereDone": "You have visited all six halls, well done! Now travel between 2006 and 2046 with the Time Machine.",
+      "surprise": "Did you know? {name} ({year}): {description}",
+      "controlsTouch": "On a phone: the joystick on the right moves you forward, and dragging the screen looks around. Tap an object to open its card.",
+      "controlsDesktop": "On a computer: WASD or the arrow keys to walk, Shift to run, and drag with the mouse to look around. Walk up to an object to open its card.",
+      "real": "Look at the badges: \"Documented history\" for a real fact with its source, \"Verifiable evolution\" for today’s world, and \"Imagined projection\" for an invention made up by team VIKINGS.",
+      "about": "I am NOVA, the guide imagined by team VIKINGS. My answers are written in advance: I do not understand free questions, but I know the museum well.",
+      "halls": "Six halls await you: artificial intelligence, space, green planet, medicine, robotics and future civilization. Which one tempts you?",
+      "hallIntro": "This hall exhibits {count} objects, one of them imagined. In the centre: {centerpiece}. {hint}",
+      "artifact": "{name} — {date}. {description} Its impact: {impact}",
+      "timeMachine": "Pick 2006, 2016, 2026, 2036 or 2046: the city and the four cards change with the year. Past years have sources; 2036 and 2046 are imagined projections.",
+      "hallIntroSimple": "This hall exhibits {count} objects, one of them imagined. {tagline}. Walk around and approach each display case."
+    },
+    "actions": {
+      "goHall": "Go to the {hall} hall",
+      "goTimeMachine": "Open the Time Machine",
+      "goLobby": "Back to the lobby"
+    }
   }
 }

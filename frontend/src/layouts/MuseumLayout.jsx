@@ -7,6 +7,7 @@ import { Loader } from '../components/common/Loader'
 import { LanguageSwitcher } from '../components/navigation/LanguageSwitcher'
 import { MainMenu } from '../components/navigation/MainMenu'
 import { TopBar } from '../components/navigation/TopBar'
+import { VirtualGuide } from '../components/guide/VirtualGuide'
 import { useHideOnScroll } from '../hooks/useHideOnScroll'
 
 /**
@@ -40,6 +41,8 @@ export function MuseumLayout() {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      <VirtualGuide hidden={barsHidden} />
 
       {/* On phones the language switcher moves to the bottom so the top bar stays light. */}
       <div
