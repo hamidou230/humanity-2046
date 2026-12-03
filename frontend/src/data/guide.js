@@ -1,0 +1,98 @@
+import { ARTIFACTS, artifactsOf } from './artifacts'
+import { HALLS, findHall } from './halls'
+
+/**
+ * NOVA, the scripted virtual guide (EF-09, decision: option A).
+ * Every answer is built from texts written in advance (i18n `guide.*`)
+ * and from the museum's own data: no AI, no free-text understanding.
+ * Pure functions, so they can be tested without rendering.
+ */
+
+/** Where the visitor is, from the URL. */
+export function guideContext(pathname) {
+  if (pathname.startsWith('/lobby')) return { kind: 'lobby' }
+  if (pathname.startsWith('/time-machine')) return { kind: 'timeMachine' }
+  const hallMatch = pathname.match(/^\/hall\/([^/]+)/)
+  if (hallMatch && findHall(hallMatch[1])) return { kind: 'hall', hallId: hallMatch[1] }
+  return { kind: 'other' }
+}
+
+/** Greeting shown in the bubble when the visitor arrives somewhere. */
+export function greeting(context, t) {
+  if (context.kind === 'hall') {
+    return t('guide.greet.hall', { hall: t(`halls.${context.hallId}.name`), tagline: t(`halls.${context.hallId}.tagline`) })
+  }
+  return t(`guide.greet.${context.kind}`)
+}
+
+/** Questions offered in this context: `{ id, label, artifactId? }`. */
+export function questionsFor(context, t) {
+  const list = []
+  if (context.kind === 'hall') {
+    list.push({ id: 'hallIntro', label: t('guide.q.hallIntro') })
+    for (const artifact of artifactsOf(context.hallId)) {
+      list.push({ id: 'artifact', artifactId: artifact.id, label: t('guide.q.artifact', { name: t(`artifacts.${artifact.id}.name`) }) })
+    }
+  }
+  if (context.kind === 'lobby') list.push({ id: 'halls', label: t('guide.q.halls') })
+  if (context.kind === 'timeMachine') list.push({ id: 'timeMachine', label: t('guide.q.timeMachine') })
+  for (const id of ['where', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
+  return list
+}
+
+const allArtifacts = () => Object.entries(ARTIFACTS).flatMap(([hallId, list]) => list.map((artifact) => ({ artifact, hallId })))
+
+/**
+ * Answer to a question: `{ text, badge?, actions: [{ label, to }] }`.
+ * `options.visitedHalls`: ids already visited; `options.touch`: phone controls;
+ * `options.random`: () => [0, 1) (injected so tests are deterministic).
+ */
+export function answer(question, context, t, { visitedHalls = [], touch = false, random = Math.random } = {}) {
+  const hallAction = (hallId) => ({ label: t('guide.actions.goHall', { hall: t(`halls.${hallId}.name`) }), to: `/hall/${hallId}` })
+  switch (question.id) {
+    case 'where': {
+      const next = HALLS.find((hall) => !visitedHalls.includes(hall.id) && hall.id !== context.hallId)
+      if (!next) return { text: t('guide.a.whereDone'), actions: context.kind === 'timeMachine' ? [] : [{ label: t('guide.actions.goTimeMachine'), to: '/time-machine' }] }
+      return { text: t('guide.a.where', { hall: t(`halls.${next.id}.name`), tagline: t(`halls.${next.id}.tagline`) }), actions: [hallAction(next.id)] }
+    }
+    case 'surprise': {
+      const pool = allArtifacts()
+      const { artifact, hallId } = pool[Math.floor(random() * pool.length)]
+      const key = `artifacts.${artifact.id}`
+      return {
+        text: t('guide.a.surprise', { name: t(`${key}.name`), year: artifact.year, description: t(`${key}.description`) }),
+        badge: artifact.type,
+        actions: context.hallId === hallId ? [] : [hallAction(hallId)],
+      }
+    }
+    case 'controls':
+      return { text: t(touch ? 'guide.a.controlsTouch' : 'guide.a.controlsDesktop'), actions: [] }
+    case 'halls':
+      return { text: t('guide.a.halls'), actions: HALLS.map((hall) => hallAction(hall.id)) }
+    case 'hallIntro':
+      if (!findHall(context.hallId).hotspots) {
+        return { text: t('guide.a.hallIntroSimple', { count: artifactsOf(context.hallId).length, tagline: t(`halls.${context.hallId}.tagline`) }), actions: [] }
+      }
+      return {
+        text: t('guide.a.hallIntro', {
+          count: artifactsOf(context.hallId).length,
+          centerpiece: t(`centerpiece.${context.hallId}.title`),
+          hint: t(`centerpiece.${context.hallId}.hint`),
+        }),
+        actions: [],
+      }
+    case 'artifact': {
+      const artifact = artifactsOf(context.hallId).find((a) => a.id === question.artifactId)
+      const key = `artifacts.${artifact.id}`
+      return {
+        text: t('guide.a.artifact', { name: t(`${key}.name`), date: t(`${key}.date`), description: t(`${key}.description`), impact: t(`${key}.impact`) }),
+        badge: artifact.type,
+        actions: [],
+      }
+    }
+    case 'timeMachine':
+      return { text: t('guide.a.timeMachine'), actions: [] }
+    default:
+      return { text: t(`guide.a.${question.id}`), actions: [] }
+  }
+}

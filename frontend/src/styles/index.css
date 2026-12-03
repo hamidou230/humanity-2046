@@ -126,6 +126,34 @@
   }
 }
 
+/* NOVA, the virtual guide: blinking eyes, talking mouth, turning ring. */
+.guide-eye,
+.guide-mouth,
+.guide-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.guide-eye {
+  animation: guide-blink 5s infinite;
+}
+.guide-mouth[data-speaking='true'] {
+  animation: guide-talk 0.26s ease-in-out infinite alternate;
+}
+.guide-ring {
+  animation: guide-spin 14s linear infinite;
+}
+@keyframes guide-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes guide-talk {
+  from { transform: scale(0.5, 1); }
+  to { transform: scale(1, 2.4); }
+}
+@keyframes guide-spin {
+  to { transform: rotate(1turn); }
+}
+
 @keyframes card-frame-spin {
   to {
     transform: rotate(1turn);
