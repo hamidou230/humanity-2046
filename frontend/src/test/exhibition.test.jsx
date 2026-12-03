@@ -5,6 +5,7 @@ import App from '../App'
 import { AppProviders } from '../app/AppProviders'
 import { CREDITS } from '../data/credits'
 import { EXHIBITS } from '../data/exhibition'
+import { answer, questionsFor } from '../data/guide'
 import { translate } from '../i18n/translate'
 
 // The page's language in tests (the visitor's browser language).
@@ -45,6 +46,27 @@ describe('Temporary exhibition data (§6.1)', () => {
   })
 })
 
+describe('NOVA in the temporary exhibition', () => {
+  const t = (key, params) => translate('fr', key, params)
+
+  it('presents the exhibition from the lobby, with a way to go there', () => {
+    const question = questionsFor({ kind: 'lobby' }, t).find((q) => q.id === 'exhibition')
+    const reply = answer(question, { kind: 'lobby' }, t)
+    expect(reply.text).toMatch(/9 histoires : 7 vraies/)
+    expect(reply.actions.map((a) => a.to)).toEqual(['/exposition'])
+  })
+
+  it('tells a story by chance and opens its card', () => {
+    const ids = questionsFor({ kind: 'exhibition' }, t).map((q) => q.id)
+    expect(ids).toEqual(expect.arrayContaining(['exhibition', 'exhibitStory']))
+    const reply = answer({ id: 'exhibitStory' }, { kind: 'exhibition' }, t, { random: () => 0.6 })
+    const item = EXHIBITS[Math.floor(0.6 * EXHIBITS.length)]
+    expect(reply.text).toContain(t(`exhibition.items.${item.id}.accident`))
+    expect(reply.badge).toBe(item.type)
+    expect(reply.actions[0].to).toBe(`/exposition?story=${item.id}`)
+  })
+})
+
 describe('Temporary exhibition page', () => {
   const renderAt = (path) =>
     render(
@@ -65,6 +87,12 @@ describe('Temporary exhibition page', () => {
     expect(within(dialog).getByText(pageText('exhibition.items.petase.accident'))).toBeInTheDocument()
     expect(within(dialog).getByText(pageText('exhibition.items.petase.story'))).toBeInTheDocument()
     expect(within(dialog).getByRole('link', { name: /EurekAlert/ })).toHaveAttribute('href', EXHIBITS.find((i) => i.id === 'petase').source.url)
+  })
+
+  it('opens the story given in the address (NOVA’s « Lire la fiche »)', async () => {
+    renderAt('/exposition?story=slack')
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByText(pageText('exhibition.items.slack.accident'))).toBeInTheDocument()
   })
 
   it('marks an imagined story as « Projection imaginée »', async () => {

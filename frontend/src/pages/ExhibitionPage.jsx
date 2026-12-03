@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { EXHIBITS } from '../data/exhibition'
@@ -15,8 +15,10 @@ import { ExhibitDialog } from '../components/exhibition/ExhibitDialog'
  */
 export default function ExhibitionPage() {
   const { t } = useI18n()
-  const [openId, setOpenId] = useState(null)
-  const opened = EXHIBITS.find((item) => item.id === openId)
+  // The open story lives in the URL (?story=id), so NOVA can open one directly.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const opened = EXHIBITS.find((item) => item.id === searchParams.get('story'))
+  const setOpenId = (id) => setSearchParams(id ? { story: id } : {}, { replace: true })
 
   return (
     <div className="mx-auto max-w-6xl">

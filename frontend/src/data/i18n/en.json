@@ -665,10 +665,11 @@
     "askTitle": "Ask me a question",
     "you": "You",
     "greet": {
-      "lobby": "Welcome to HUMANITY 2046! I am NOVA, your guide. Six halls surround this lobby: walk up to a door to enter.",
+      "lobby": "Welcome to HUMANITY 2046! I am NOVA, your guide. Six halls surround this lobby: walk up to a door to enter. A temporary exhibition is waiting for you too: look for the golden sign.",
       "hall": "You are in the {hall} hall. {tagline}. Walk up to an object to open its card.",
       "timeMachine": "Pick a year on the dial: the city changes with it. Careful, 2036 and 2046 are imagined!",
-      "other": "I am NOVA, your guide. Tap me if you want an idea for your visit."
+      "other": "I am NOVA, your guide. Tap me if you want an idea for your visit.",
+      "exhibition": "Welcome to the temporary exhibition! Here, inventions were born from an accident, a mistake or a failure. Touch a story to read it."
     },
     "q": {
       "where": "Where should I go next?",
@@ -680,7 +681,10 @@
       "hallIntro": "What is in this hall?",
       "artifact": "Tell me about: {name}",
       "timeMachine": "How does the Time Machine work?",
-      "mission": "Help me with the mission"
+      "mission": "Help me with the mission",
+      "exhibition": "What is the temporary exhibition?",
+      "exhibitionIntro": "What is this exhibition about?",
+      "exhibitStory": "Tell me a random story"
     },
     "a": {
       "where": "I suggest the {hall} hall: {tagline}.",
@@ -697,13 +701,17 @@
       "hallIntroSimple": "This hall exhibits {count} objects, one of them imagined. {tagline}. Walk around and approach each display case.",
       "missionNotStarted": "The memory crisis has not started yet. When it breaks out, one object per hall will fragment: I will help you restore them.",
       "missionLeft": "{count} memory(ies) still to save: {list}. Start with the {hall} hall. In each challenge, tap \"NOVA’s help\" if you get stuck.",
-      "missionDone": "All six memories are saved, well done! The museum owes you its memory."
+      "missionDone": "All six memories are saved, well done! The museum owes you its memory.",
+      "exhibition": "The exhibition “Inventions born by chance” tells {count} stories: {real} true ones, with their sources, and {imagined} imagined for 2036 and 2046. What they share: an accident or a failure that someone looked at differently.",
+      "exhibitStory": "{name} — {date}. The accident: {accident} What it changed: {impact}"
     },
     "actions": {
       "goHall": "Go to the {hall} hall",
       "goTimeMachine": "Open the Time Machine",
       "goLobby": "Back to the lobby",
-      "goMission": "See the mission"
+      "goMission": "See the mission",
+      "goExhibition": "Visit the exhibition",
+      "readStory": "Read the story"
     },
     "voiceOn": "Voice on — tap to mute",
     "voiceOff": "Voice off — tap to hear NOVA",

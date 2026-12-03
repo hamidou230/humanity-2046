@@ -16,16 +16,17 @@ describe('NOVA, scripted guide (EF-09)', () => {
     expect(guideContext('/hall/space')).toEqual({ kind: 'hall', hallId: 'space' })
     expect(guideContext('/hall/atlantis')).toEqual({ kind: 'other' })
     expect(guideContext('/time-machine')).toEqual({ kind: 'timeMachine' })
+    expect(guideContext('/exposition')).toEqual({ kind: 'exhibition' })
   })
 
   it.each(LANGS)('%s: every question has a complete answer in every place', (lang) => {
     const t = (key, params) => translate(lang, key, params)
-    const places = [{ kind: 'lobby' }, { kind: 'timeMachine' }, { kind: 'other' }, ...HALLS.map((h) => ({ kind: 'hall', hallId: h.id }))]
+    const places = [{ kind: 'lobby' }, { kind: 'timeMachine' }, { kind: 'exhibition' }, { kind: 'other' }, ...HALLS.map((h) => ({ kind: 'hall', hallId: h.id }))]
     for (const context of places) {
       for (const question of questionsFor(context, t)) {
         const reply = answer(question, context, t, { random: () => 0.5 })
-        expect(reply.text, `${lang} ${context.kind} ${question.id}`).not.toMatch(/\{|guide\.|artifacts\.|undefined/)
-        for (const action of reply.actions) expect(action.to).toMatch(/^\/(hall\/|time-machine|mission)/)
+        expect(reply.text, `${lang} ${context.kind} ${question.id}`).not.toMatch(/\{|guide\.|artifacts\.|exhibition\.|undefined/)
+        for (const action of reply.actions) expect(action.to).toMatch(/^\/(hall\/|time-machine|mission|exposition)/)
       }
     }
   })

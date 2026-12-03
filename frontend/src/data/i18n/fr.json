@@ -665,10 +665,11 @@
     "askTitle": "Posez-moi une question",
     "you": "Vous",
     "greet": {
-      "lobby": "Bienvenue à HUMANITY 2046 ! Je suis NOVA, votre guide. Six salles entourent ce hall : approchez-vous d'une porte pour y entrer.",
+      "lobby": "Bienvenue à HUMANITY 2046 ! Je suis NOVA, votre guide. Six salles entourent ce hall : approchez-vous d'une porte pour y entrer. Une exposition temporaire vous attend aussi : cherchez le panneau doré.",
       "hall": "Vous êtes dans la salle {hall}. {tagline}. Approchez-vous d’un objet pour ouvrir sa fiche.",
       "timeMachine": "Choisissez une année sur le cadran : la ville change avec elle. Attention, 2036 et 2046 sont imaginées !",
-      "other": "Je suis NOVA, votre guide. Touchez-moi si vous voulez une idée de visite."
+      "other": "Je suis NOVA, votre guide. Touchez-moi si vous voulez une idée de visite.",
+      "exhibition": "Bienvenue dans l'exposition temporaire ! Ici, des inventions sont nées d'un accident, d'une erreur ou d'un échec. Touchez une histoire pour la lire."
     },
     "q": {
       "where": "Où aller ensuite ?",
@@ -680,7 +681,10 @@
       "hallIntro": "Que voir dans cette salle ?",
       "artifact": "Parlez-moi de : {name}",
       "timeMachine": "Comment marche la Machine temporelle ?",
-      "mission": "Aide-moi pour la mission"
+      "mission": "Aide-moi pour la mission",
+      "exhibition": "C'est quoi l'exposition temporaire ?",
+      "exhibitionIntro": "Que raconte cette exposition ?",
+      "exhibitStory": "Raconte-moi une histoire au hasard"
     },
     "a": {
       "where": "Je vous conseille la salle {hall} : {tagline}.",
@@ -697,13 +701,17 @@
       "hallIntroSimple": "Cette salle expose {count} objets, dont un imaginé. {tagline}. Promenez-vous et approchez-vous de chaque vitrine.",
       "missionNotStarted": "La crise de la mémoire n'a pas encore commencé. Quand elle éclatera, un objet par salle se fragmentera : je vous aiderai à les restaurer.",
       "missionLeft": "Il reste {count} souvenir(s) à sauver : {list}. Commencez par la salle {hall}. Dans chaque défi, touchez « Aide de NOVA » si vous bloquez.",
-      "missionDone": "Les six souvenirs sont sauvés, bravo ! Le musée vous doit sa mémoire."
+      "missionDone": "Les six souvenirs sont sauvés, bravo ! Le musée vous doit sa mémoire.",
+      "exhibition": "L'exposition « Inventions nées du hasard » raconte {count} histoires : {real} vraies, avec leurs sources, et {imagined} imaginées pour 2036 et 2046. Leur point commun : un accident ou un échec que quelqu'un a su regarder autrement.",
+      "exhibitStory": "{name} — {date}. Le hasard : {accident} Ce que ça a changé : {impact}"
     },
     "actions": {
       "goHall": "Aller à la salle {hall}",
       "goTimeMachine": "Ouvrir la Machine temporelle",
       "goLobby": "Retour au hall",
-      "goMission": "Voir la mission"
+      "goMission": "Voir la mission",
+      "goExhibition": "Visiter l'exposition",
+      "readStory": "Lire la fiche"
     },
     "voiceOn": "Voix activée — touchez pour couper",
     "voiceOff": "Voix coupée — touchez pour entendre NOVA",

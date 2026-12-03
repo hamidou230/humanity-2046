@@ -1,5 +1,6 @@
 import { ARTIFACTS, artifactsOf } from './artifacts'
 import { HALLS, findHall } from './halls'
+import { EXHIBITS } from './exhibition'
 import { MEMORIES } from './memoryCrisis'
 
 /**
@@ -13,6 +14,7 @@ import { MEMORIES } from './memoryCrisis'
 export function guideContext(pathname) {
   if (pathname.startsWith('/lobby')) return { kind: 'lobby' }
   if (pathname.startsWith('/time-machine')) return { kind: 'timeMachine' }
+  if (pathname.startsWith('/exposition')) return { kind: 'exhibition' }
   const hallMatch = pathname.match(/^\/hall\/([^/]+)/)
   if (hallMatch && findHall(hallMatch[1])) return { kind: 'hall', hallId: hallMatch[1] }
   return { kind: 'other' }
@@ -35,7 +37,14 @@ export function questionsFor(context, t) {
       list.push({ id: 'artifact', artifactId: artifact.id, label: t('guide.q.artifact', { name: t(`artifacts.${artifact.id}.name`) }) })
     }
   }
-  if (context.kind === 'lobby') list.push({ id: 'halls', label: t('guide.q.halls') })
+  if (context.kind === 'lobby') {
+    list.push({ id: 'halls', label: t('guide.q.halls') })
+    list.push({ id: 'exhibition', label: t('guide.q.exhibition') })
+  }
+  if (context.kind === 'exhibition') {
+    list.push({ id: 'exhibition', label: t('guide.q.exhibitionIntro') })
+    list.push({ id: 'exhibitStory', label: t('guide.q.exhibitStory') })
+  }
   if (context.kind === 'timeMachine') list.push({ id: 'timeMachine', label: t('guide.q.timeMachine') })
   for (const id of ['where', 'mission', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
   return list
@@ -110,6 +119,23 @@ export function answer(question, context, t, { visitedHalls = [], touch = false,
     }
     case 'timeMachine':
       return { text: t('guide.a.timeMachine'), actions: [] }
+    // Temporary exhibition « Inventions nées du hasard » (§6.1).
+    case 'exhibition': {
+      const real = EXHIBITS.filter((item) => item.type !== 'fiction').length
+      return {
+        text: t('guide.a.exhibition', { count: EXHIBITS.length, real, imagined: EXHIBITS.length - real }),
+        actions: context.kind === 'exhibition' ? [] : [{ label: t('guide.actions.goExhibition'), to: '/exposition' }],
+      }
+    }
+    case 'exhibitStory': {
+      const item = EXHIBITS[Math.floor(random() * EXHIBITS.length)]
+      const key = `exhibition.items.${item.id}`
+      return {
+        text: t('guide.a.exhibitStory', { name: t(`${key}.name`), date: t(`${key}.date`), accident: t(`${key}.accident`), impact: t(`${key}.impact`) }),
+        badge: item.type,
+        actions: [{ label: t('guide.actions.readStory'), to: `/exposition?story=${item.id}` }],
+      }
+    }
     default:
       return { text: t(`guide.a.${question.id}`), actions: [] }
   }
