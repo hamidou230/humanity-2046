@@ -66,7 +66,8 @@
   "content": {
     "historical": "Documented history",
     "verifiable": "Verifiable evolution",
-    "fiction": "Imagined projection"
+    "fiction": "Imagined projection",
+    "visitor": "Idea imagined by a visitor"
   },
   "pages": {
     "lobbyTitle": "The Museum Lobby",
@@ -670,7 +671,8 @@
       "hall": "You are in the {hall} hall. {tagline}. Walk up to an object to open its card.",
       "timeMachine": "Pick a year on the dial: the city changes with it. Careful, 2036 and 2046 are imagined!",
       "other": "I am NOVA, your guide. Tap me if you want an idea for your visit.",
-      "exhibition": "Welcome to the temporary exhibition! Here, inventions were born from an accident, a mistake or a failure. Touch a story to read it."
+      "exhibition": "Welcome to the temporary exhibition! Here, inventions were born from an accident, a mistake or a failure. Touch a story to read it.",
+      "lab": "Welcome to the Future Lab! Describe a problem, imagine the invention that solves it, and send it to the gallery: every visitor will see it."
     },
     "q": {
       "where": "Where should I go next?",
@@ -955,5 +957,57 @@
     "serial": "Certificate no.",
     "progress": "Visit",
     "alt": "HUMANITY 2046 – Official Explorer certificate, awarded to {name}"
+  },
+  "lab": {
+    "title": "The lab of tomorrow's inventions",
+    "lead": "Which problem would you like to solve by 2046? Imagine the invention, name it, explain how it works… and share it with every visitor.",
+    "fields": {
+      "problem": "The problem to solve",
+      "name": "The name of your invention",
+      "description": "Your invention in a few words",
+      "howItWorks": "How does it work?",
+      "author": "Your nickname"
+    },
+    "placeholders": {
+      "problem": "e.g. forests burn more and more often.",
+      "name": "e.g. Green Sentinel",
+      "description": "e.g. a network of small sensors placed on trees.",
+      "howItWorks": "e.g. they measure heat and alert firefighters within seconds.",
+      "author": "e.g. Nova"
+    },
+    "optional": "optional",
+    "authorHelp": "No other data is asked. Without a nickname, the idea is anonymous.",
+    "tooShort": "At least {min} characters.",
+    "rules": "Your idea will be visible to every visitor. Inappropriate words are refused, and every idea can be reported.",
+    "send": "Send it to 2046",
+    "sending": "Sending…",
+    "sent": "Your invention is in the gallery, thank you!",
+    "preview": "Preview of your card",
+    "galleryLead": "Ideas imagined by the museum's visitors.",
+    "sortLabel": "Sort the inventions",
+    "sort": {
+      "recent": "Most recent",
+      "popular": "Most appreciated"
+    },
+    "loading": "Loading the gallery…",
+    "waking": "The server is waking up… this can take up to a minute.",
+    "offline": "The gallery is unavailable for now. The rest of the museum works normally.",
+    "retry": "Try again",
+    "empty": "No invention yet: be the first to propose one!",
+    "by": "By {author}",
+    "anonymous": "an anonymous visitor",
+    "like": "I like it",
+    "liked": "Appreciated",
+    "report": "Report",
+    "reportConfirm": "Report this idea?",
+    "reportYes": "Yes",
+    "reportNo": "No",
+    "reported": "Reported, thank you.",
+    "errors": {
+      "words": "Some words are not accepted. Change the highlighted text and try again.",
+      "tooMany": "You have sent a lot: wait a few minutes before trying again.",
+      "invalid": "Check the highlighted fields.",
+      "offline": "The server does not answer. Try again in a moment."
+    }
   }
 }

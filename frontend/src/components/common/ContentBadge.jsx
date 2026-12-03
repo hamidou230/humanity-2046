@@ -1,4 +1,4 @@
-import { BadgeCheck, FlaskConical, Sparkles } from 'lucide-react'
+import { BadgeCheck, FlaskConical, Lightbulb, Sparkles } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
 
 /**
@@ -9,6 +9,8 @@ const TYPES = {
   historical: { icon: BadgeCheck, className: 'text-relic border-relic/50 bg-relic/10' },
   verifiable: { icon: FlaskConical, className: 'text-neon border-neon/50 bg-neon/10' },
   fiction: { icon: Sparkles, className: 'text-plasma border-plasma/60 bg-plasma/15' },
+  // Contributions of visitors (Future Lab, Hall of Legacy): imagined by them, never by the museum.
+  visitor: { icon: Lightbulb, className: 'text-pink-300 border-pink-300/50 bg-pink-300/10' },
 }
 
 export function ContentBadge({ type, className = '' }) {

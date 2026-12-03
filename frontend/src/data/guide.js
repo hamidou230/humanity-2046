@@ -16,6 +16,7 @@ export function guideContext(pathname) {
   if (pathname.startsWith('/lobby')) return { kind: 'lobby' }
   if (pathname.startsWith('/time-machine')) return { kind: 'timeMachine' }
   if (pathname.startsWith('/exposition')) return { kind: 'exhibition' }
+  if (pathname.startsWith('/lab')) return { kind: 'lab' }
   const hallMatch = pathname.match(/^\/hall\/([^/]+)/)
   if (hallMatch && findHall(hallMatch[1])) return { kind: 'hall', hallId: hallMatch[1] }
   return { kind: 'other' }

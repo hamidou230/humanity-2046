@@ -4,10 +4,15 @@ import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { loadConfig } from '../src/config/env.js'
 import { createLogger } from '../src/utils/logger.js'
+import { createDatabase, migrate } from '../src/db/database.js'
+
+const config0 = loadConfig({ NODE_ENV: 'test' })
+const db = createDatabase(config0.database)
+await migrate(db)
 
 function buildApp(overrides = {}) {
   const config = loadConfig({ NODE_ENV: 'test', CORS_ORIGINS: 'https://museum.example', ...overrides })
-  return createApp({ config, logger: createLogger(config.logLevel) })
+  return createApp({ config, logger: createLogger(config.logLevel), db })
 }
 
 describe('GET /api/health', () => {
@@ -16,6 +21,7 @@ describe('GET /api/health', () => {
     assert.equal(res.status, 200)
     assert.equal(res.body.status, 'ok')
     assert.equal(typeof res.body.uptimeSeconds, 'number')
+    assert.equal(res.body.database, 'ok')
   })
 
   it('sends Helmet security headers and hides Express', async () => {
