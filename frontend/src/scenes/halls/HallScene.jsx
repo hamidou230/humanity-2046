@@ -16,6 +16,7 @@ const GL_LOW = { antialias: true, powerPreference: 'high-performance' }
  * identity comes from its `config` (see halls/registry.js): room and
  * centrepiece (`Room`), floor plan, fog, light and bloom.
  * `paused`: stops rendering while an artifact card (own 3D viewer) is open.
+ * `onContextLost`: called if the browser loses the WebGL context.
  */
 export function HallScene({
   config,
@@ -37,6 +38,7 @@ export function HallScene({
   onExit,
   leaving,
   onLeaveComplete,
+  onContextLost,
 }) {
   const { Room, layout, background, fog, hemisphere, bloom = 0.9 } = config
   const exitIndex = layout.points.length - 1
@@ -46,7 +48,13 @@ export function HallScene({
       camera={CAMERA}
       dpr={lowPower || mobile ? DPR_LOW : DPR_DESKTOP}
       gl={lowPower ? GL_LOW : GL_DESKTOP}
-      onCreated={config.onCreated}
+      onCreated={({ gl }) => {
+        // The GPU dropped the scene (out of memory on a phone…): let the page fall back to 2D.
+        gl.domElement.addEventListener('webglcontextlost', (event) => {
+          event.preventDefault()
+          onContextLost?.()
+        })
+      }}
       frameloop={paused ? 'never' : 'always'}
       aria-hidden="true"
     >

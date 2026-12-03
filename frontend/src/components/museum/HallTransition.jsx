@@ -326,10 +326,18 @@ export function HallTransition({ type, color, background = '#04060d', reducedMot
       ctx.clearRect(0, 0, w, h)
       transition.draw(ctx, p, w, h, state, colors)
       if (p < 1) frame = requestAnimationFrame(draw)
-      else onDone()
+      else {
+        clearTimeout(fallback)
+        onDone()
+      }
     }
     frame = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(frame)
+    // Safety net: if animation frames stall (busy phone, background tab), reveal the hall anyway.
+    const fallback = setTimeout(onDone, transition.duration + 1500)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(fallback)
+    }
   }, [type, color, background, reducedMotion, onDone])
 
   return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-40 h-full w-full" aria-hidden="true" />

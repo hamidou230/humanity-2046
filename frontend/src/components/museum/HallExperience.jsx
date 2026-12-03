@@ -75,6 +75,9 @@ export default function HallExperience({ hall }) {
   const [listOpen, setListOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [showHint, setShowHint] = useState(true)
+  const [contextLost, setContextLost] = useState(false)
+  // Lost WebGL context: hand over to the page's error boundary (2D fallback with a notice).
+  if (contextLost) throw new Error('WebGL context lost')
 
   const focusedId = leaving ? 'exit' : (hoveredId ?? nearId)
   const focused = focusedId ? artifacts.find((a) => a.id === focusedId) : null
@@ -149,6 +152,7 @@ export default function HallExperience({ hall }) {
           onExit={leave}
           leaving={leaving}
           onLeaveComplete={() => navigate('/lobby')}
+          onContextLost={() => setContextLost(true)}
         />
       </div>
 

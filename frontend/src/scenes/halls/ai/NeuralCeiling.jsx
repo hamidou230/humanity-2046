@@ -23,12 +23,13 @@ const edgeVertex = /* glsl */ `
   }
 `
 const edgeFragment = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform float uTime;
   varying float vT;
   varying float vSeed;
   void main() {
     float head = fract(uTime * (0.18 + vSeed * 0.25) + vSeed * 7.0);
-    float pulse = exp(-pow((vT - head) * 9.0, 2.0)) * step(0.55, fract(vSeed * 13.0));
+    float pulse = exp(-sq((vT - head) * 9.0)) * step(0.55, fract(vSeed * 13.0));
     vec3 base = vec3(0.35, 0.22, 0.8) * 0.35;
     vec3 color = base + vec3(0.4, 1.4, 2.0) * pulse * 1.6;
     gl_FragColor = vec4(color, 0.35 + pulse);

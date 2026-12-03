@@ -53,11 +53,12 @@ const coronaVertex = /* glsl */ `
   }
 `
 const coronaFragment = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform float uTime;
   varying vec3 vNormal;
   varying vec3 vView;
   void main() {
-    float rim = pow(1.0 - abs(dot(vNormal, vView)), 2.0);
+    float rim = sq(1.0 - abs(dot(vNormal, vView)));
     float flicker = 0.85 + 0.15 * sin(uTime * 3.0 + vNormal.y * 12.0);
     gl_FragColor = vec4(vec3(2.4, 1.1, 0.3) * rim * flicker, rim);
   }

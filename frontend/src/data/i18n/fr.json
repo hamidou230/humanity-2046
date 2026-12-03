@@ -36,27 +36,27 @@
   },
   "halls": {
     "ai": {
-      "name": "Artificial Intelligence",
+      "name": "Intelligence artificielle",
       "tagline": "L'éveil des machines qui pensent"
     },
     "space": {
-      "name": "Space Exploration",
+      "name": "Exploration spatiale",
       "tagline": "Au-delà de notre ciel"
     },
     "green": {
-      "name": "Green Planet",
+      "name": "Planète verte",
       "tagline": "Réparer notre maison commune"
     },
     "medical": {
-      "name": "Medical Revolution",
+      "name": "Révolution médicale",
       "tagline": "Soigner autrement"
     },
     "robotics": {
-      "name": "Robotics & Automation",
+      "name": "Robotique et automatisation",
       "tagline": "Des machines à nos côtés"
     },
     "civilization": {
-      "name": "Future Civilization",
+      "name": "Civilisation du futur",
       "tagline": "Les villes et sociétés de demain"
     }
   },

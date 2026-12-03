@@ -53,16 +53,17 @@ const ecgVertex = /* glsl */ `
   }
 `
 const ecgFragment = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform float uTime;
   varying vec2 vUv;
   float beat(float x) {
     float p = fract(x);
     float y = 0.0;
-    y += 0.08 * exp(-pow((p - 0.2) * 30.0, 2.0));
-    y -= 0.12 * exp(-pow((p - 0.36) * 60.0, 2.0));
-    y += 0.9 * exp(-pow((p - 0.4) * 70.0, 2.0));
-    y -= 0.25 * exp(-pow((p - 0.44) * 60.0, 2.0));
-    y += 0.18 * exp(-pow((p - 0.65) * 18.0, 2.0));
+    y += 0.08 * exp(-sq((p - 0.2) * 30.0));
+    y -= 0.12 * exp(-sq((p - 0.36) * 60.0));
+    y += 0.9 * exp(-sq((p - 0.4) * 70.0));
+    y -= 0.25 * exp(-sq((p - 0.44) * 60.0));
+    y += 0.18 * exp(-sq((p - 0.65) * 18.0));
     return y;
   }
   void main() {
@@ -94,15 +95,16 @@ const holoVertex = /* glsl */ `
   }
 `
 const holoFragment = /* glsl */ `
+  float sq(float x) { return x * x; }
   uniform float uTime;
   uniform vec3 uColor;
   varying vec3 vNormal;
   varying vec3 vView;
   varying float vY;
   void main() {
-    float rim = pow(1.0 - abs(dot(vNormal, vView)), 1.8);
+    float rim = pow(max(1.0 - abs(dot(vNormal, vView)), 0.0), 1.8);
     float scan = 0.75 + 0.25 * sin(vY * 90.0 - uTime * 6.0);
-    float sweep = exp(-pow((vY - mod(uTime * 0.6, 3.6)) * 6.0, 2.0));
+    float sweep = exp(-sq((vY - mod(uTime * 0.6, 3.6)) * 6.0));
     vec3 color = uColor * (rim * 1.6 + 0.12) * scan + vec3(0.6, 1.2, 1.4) * sweep * 0.8;
     gl_FragColor = vec4(color, rim * 0.75 + 0.1 + sweep * 0.3);
   }

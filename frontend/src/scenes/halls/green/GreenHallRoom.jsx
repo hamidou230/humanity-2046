@@ -142,7 +142,7 @@ const atmosphereFragment = /* glsl */ `
   varying vec3 vNormal;
   varying vec3 vView;
   void main() {
-    float rim = pow(1.0 - abs(dot(vNormal, vView)), 2.6);
+    float rim = pow(max(1.0 - abs(dot(vNormal, vView)), 0.0), 2.6);
     vec3 color = mix(vec3(1.4, 0.7, 0.25), vec3(0.4, 1.2, 1.8), uMix);
     gl_FragColor = vec4(color * rim * 1.4, rim);
   }
