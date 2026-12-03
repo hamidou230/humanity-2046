@@ -696,6 +696,9 @@
       "goHall": "Go to the {hall} hall",
       "goTimeMachine": "Open the Time Machine",
       "goLobby": "Back to the lobby"
-    }
+    },
+    "voiceOn": "Voice on — tap to mute",
+    "voiceOff": "Voice off — tap to hear NOVA",
+    "voiceUnavailable": "No voice available for this language on this device"
   }
 }

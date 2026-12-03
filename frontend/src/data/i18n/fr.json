@@ -696,6 +696,9 @@
       "goHall": "Aller à la salle {hall}",
       "goTimeMachine": "Ouvrir la Machine temporelle",
       "goLobby": "Retour au hall"
-    }
+    },
+    "voiceOn": "Voix activée — touchez pour couper",
+    "voiceOff": "Voix coupée — touchez pour entendre NOVA",
+    "voiceUnavailable": "Aucune voix disponible pour cette langue sur cet appareil"
   }
 }
