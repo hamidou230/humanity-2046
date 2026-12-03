@@ -26,7 +26,8 @@
     "language": "Langue",
     "reduceMotion": "Réduire les animations",
     "fullMotion": "Activer les animations",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "memory": "Mission mémoire"
   },
   "status": {
     "server": "Serveur des contributions",
@@ -676,7 +677,8 @@
       "halls": "Quelles sont les salles ?",
       "hallIntro": "Que voir dans cette salle ?",
       "artifact": "Parlez-moi de : {name}",
-      "timeMachine": "Comment marche la Machine temporelle ?"
+      "timeMachine": "Comment marche la Machine temporelle ?",
+      "mission": "Aide-moi pour la mission"
     },
     "a": {
       "where": "Je vous conseille la salle {hall} : {tagline}.",
@@ -690,15 +692,83 @@
       "hallIntro": "Cette salle expose {count} objets, dont un imaginé. Au centre : {centerpiece}. {hint}",
       "artifact": "{name} — {date}. {description} Son impact : {impact}",
       "timeMachine": "Choisissez 2006, 2016, 2026, 2036 ou 2046 : la ville et les quatre fiches changent avec l’année. Les années passées ont des sources ; 2036 et 2046 sont des projections imaginées.",
-      "hallIntroSimple": "Cette salle expose {count} objets, dont un imaginé. {tagline}. Promenez-vous et approchez-vous de chaque vitrine."
+      "hallIntroSimple": "Cette salle expose {count} objets, dont un imaginé. {tagline}. Promenez-vous et approchez-vous de chaque vitrine.",
+      "missionNotStarted": "La crise de la mémoire n'a pas encore commencé. Quand elle éclatera, un objet par salle se fragmentera : je vous aiderai à les restaurer.",
+      "missionLeft": "Il reste {count} souvenir(s) à sauver : {list}. Commencez par la salle {hall}. Dans chaque défi, touchez « Aide de NOVA » si vous bloquez.",
+      "missionDone": "Les six souvenirs sont sauvés, bravo ! Le musée vous doit sa mémoire."
     },
     "actions": {
       "goHall": "Aller à la salle {hall}",
       "goTimeMachine": "Ouvrir la Machine temporelle",
-      "goLobby": "Retour au hall"
+      "goLobby": "Retour au hall",
+      "goMission": "Voir la mission"
     },
     "voiceOn": "Voix activée — touchez pour couper",
     "voiceOff": "Voix coupée — touchez pour entendre NOVA",
     "voiceUnavailable": "Aucune voix disponible pour cette langue sur cet appareil"
+  },
+  "memory": {
+    "slogan": "SAVE HUMANITY'S MEMORIES BEFORE THEY DISAPPEAR",
+    "title": "Mission mémoire",
+    "lead": "Les souvenirs de l'humanité se fragmentent. Restaurez-les avant qu'ils ne disparaissent.",
+    "notStarted": "La crise n'a pas encore commencé : elle se déclenche pendant votre visite… ou tout de suite, si vous êtes prêt.",
+    "startNow": "Lancer la mission",
+    "alertTitle": "ALERTE MÉMOIRE",
+    "alertText": "{count} souvenirs de l'humanité se fragmentent !",
+    "seeMission": "Voir la mission",
+    "dismissAlert": "Fermer l'alerte",
+    "progress": "{saved} / {total} souvenirs sauvés",
+    "integrity": "Intégrité {value} %",
+    "corrupted": "Souvenir corrompu",
+    "savedLabel": "Souvenir sauvegardé",
+    "restore": "Restaurer ce souvenir",
+    "goHall": "Aller à la salle",
+    "cardNotice": "Ce souvenir se fragmente. Le texte reste lisible, mais il faut le restaurer.",
+    "successTitle": "Mission réussie !",
+    "successText": "Vous avez sauvé les six souvenirs de l'humanité. Le musée est intact grâce à vous.",
+    "replay": "Recommencer la mission",
+    "challengeTypes": {
+      "order": "Ordre chronologique",
+      "quiz": "Question",
+      "sequence": "Séquence de lumières"
+    },
+    "challenge": {
+      "title": "Restaurer : {name}",
+      "close": "Fermer le défi",
+      "help": "Aide de NOVA",
+      "showSolution": "Montre-moi la solution",
+      "restored": "Souvenir restauré !",
+      "restoredText": "Bravo ! « {name} » est de nouveau intact.",
+      "done": "Continuer la visite",
+      "noLimit": "Pas de limite : vous pouvez vous tromper et réessayer autant de fois que vous voulez.",
+      "order": {
+        "intro": "Touchez les objets de la salle, du plus ancien au plus récent.",
+        "wrong": "Pas encore : ce n'est pas le plus ancien des objets restants.",
+        "hint": "Indice : le plus ancien des objets restants est « {name} ».",
+        "solution": "Voici l'ordre : {list}. Touchez-les dans cet ordre."
+      },
+      "quiz": {
+        "intro": "Quel problème « {name} » a-t-il aidé à résoudre ?",
+        "wrong": "Non : ce problème concerne un autre objet du musée.",
+        "hint": "Indice : j'enlève une mauvaise réponse.",
+        "hintNone": "Il ne reste plus que deux réponses : à vous !",
+        "solution": "La bonne réponse est encadrée. Touchez-la."
+      },
+      "sequence": {
+        "intro": "Regardez la séquence de lumières, puis reproduisez-la.",
+        "watch": "Regarder la séquence",
+        "watching": "Observez…",
+        "yourTurn": "À vous ! ({step} / {total})",
+        "wrong": "Raté ! Regardez encore la séquence.",
+        "hint": "Je la rejoue lentement : {list}.",
+        "solution": "Je vous guide : touchez la lumière qui brille.",
+        "colors": {
+          "cyan": "cyan",
+          "violet": "violet",
+          "gold": "or",
+          "green": "vert"
+        }
+      }
+    }
   }
 }

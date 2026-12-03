@@ -1,5 +1,6 @@
 import { ARTIFACTS, artifactsOf } from './artifacts'
 import { HALLS, findHall } from './halls'
+import { MEMORIES } from './memoryCrisis'
 
 /**
  * NOVA, the scripted virtual guide (EF-09, decision: option A).
@@ -36,7 +37,7 @@ export function questionsFor(context, t) {
   }
   if (context.kind === 'lobby') list.push({ id: 'halls', label: t('guide.q.halls') })
   if (context.kind === 'timeMachine') list.push({ id: 'timeMachine', label: t('guide.q.timeMachine') })
-  for (const id of ['where', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
+  for (const id of ['where', 'mission', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
   return list
 }
 
@@ -45,9 +46,10 @@ const allArtifacts = () => Object.entries(ARTIFACTS).flatMap(([hallId, list]) =>
 /**
  * Answer to a question: `{ text, badge?, actions: [{ label, to }] }`.
  * `options.visitedHalls`: ids already visited; `options.touch`: phone controls;
- * `options.random`: () => [0, 1) (injected so tests are deterministic).
+ * `options.random`: () => [0, 1) (injected so tests are deterministic);
+ * `options.crisis`: `{ started, saved }` of the Memory Crisis.
  */
-export function answer(question, context, t, { visitedHalls = [], touch = false, random = Math.random } = {}) {
+export function answer(question, context, t, { visitedHalls = [], touch = false, random = Math.random, crisis = { started: false, saved: [] } } = {}) {
   const hallAction = (hallId) => ({ label: t('guide.actions.goHall', { hall: t(`halls.${hallId}.name`) }), to: `/hall/${hallId}` })
   switch (question.id) {
     case 'where': {
@@ -63,6 +65,22 @@ export function answer(question, context, t, { visitedHalls = [], touch = false,
         text: t('guide.a.surprise', { name: t(`${key}.name`), year: artifact.year, description: t(`${key}.description`) }),
         badge: artifact.type,
         actions: context.hallId === hallId ? [] : [hallAction(hallId)],
+      }
+    }
+    case 'mission': {
+      const missionAction = { label: t('guide.actions.goMission'), to: '/mission' }
+      if (!crisis.started) return { text: t('guide.a.missionNotStarted'), actions: [missionAction] }
+      const left = MEMORIES.filter((memory) => !crisis.saved.includes(memory.id))
+      if (left.length === 0) return { text: t('guide.a.missionDone'), actions: [] }
+      // Start with the hall the visitor is in, if it holds a corrupted memory.
+      const first = left.find((memory) => memory.hallId === context.hallId) ?? left[0]
+      return {
+        text: t('guide.a.missionLeft', {
+          count: left.length,
+          list: left.map((memory) => t(`artifacts.${memory.id}.name`)).join(', '),
+          hall: t(`halls.${first.hallId}.name`),
+        }),
+        actions: [...(first.hallId === context.hallId ? [] : [hallAction(first.hallId)]), missionAction],
       }
     }
     case 'controls':

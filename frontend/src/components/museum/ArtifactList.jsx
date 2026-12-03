@@ -1,4 +1,6 @@
-import { ArrowRight } from 'lucide-react'
+import { AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { useMemoryCrisis } from '../../app/MemoryCrisisContext'
+import { findMemory } from '../../data/memoryCrisis'
 import { useI18n } from '../../i18n/I18nContext'
 import { ContentBadge } from '../common/ContentBadge'
 
@@ -8,6 +10,7 @@ import { ContentBadge } from '../common/ContentBadge'
  */
 export function ArtifactList({ artifacts, accent, onOpen, className = '' }) {
   const { t } = useI18n()
+  const crisis = useMemoryCrisis()
   return (
     <ul className={`grid gap-3 sm:grid-cols-2 ${className}`}>
       {artifacts.map((artifact) => (
@@ -25,6 +28,18 @@ export function ArtifactList({ artifacts, accent, onOpen, className = '' }) {
               </span>
             </div>
             <span className="font-display text-lg font-semibold">{t(`artifacts.${artifact.id}.name`)}</span>
+            {crisis.isCorrupted(artifact.id) && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-400/10 px-2.5 py-0.5 text-xs text-amber-200">
+                <AlertTriangle size={12} aria-hidden="true" />
+                {t('memory.corrupted')} · {t('memory.integrity', { value: crisis.integrity(artifact.id) })}
+              </span>
+            )}
+            {findMemory(artifact.id) && crisis.isSaved(artifact.id) && (
+              <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+                <CheckCircle2 size={12} aria-hidden="true" />
+                {t('memory.savedLabel')}
+              </span>
+            )}
             <span className="line-clamp-2 text-sm text-ink-dim">{t(`artifacts.${artifact.id}.description`)}</span>
             <span className="mt-auto inline-flex items-center gap-1.5 pt-1 font-tech text-[0.65rem] uppercase tracking-[0.18em] text-neon">
               {t('artifact.open')}

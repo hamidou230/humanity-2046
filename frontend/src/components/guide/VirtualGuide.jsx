@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Info, MessageCircle, MessageCircleOff, Volume2, VolumeX, X } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useMemoryCrisis } from '../../app/MemoryCrisisContext'
 import { useProgress } from '../../app/ProgressContext'
 import { useSettings } from '../../app/SettingsContext'
 import { answer, greeting, guideContext, questionsFor } from '../../data/guide'
@@ -78,6 +79,7 @@ export function VirtualGuide({ hidden = false }) {
   const { t, lang } = useI18n()
   const { reducedMotion } = useSettings()
   const { visitedHalls } = useProgress()
+  const crisis = useMemoryCrisis()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const context = useMemo(() => guideContext(pathname), [pathname])
@@ -153,7 +155,7 @@ export function VirtualGuide({ hidden = false }) {
 
   const ask = (question) => {
     // The random pick is made now and stored, so the message never changes afterwards.
-    const reply = { from: 'guide', question, context, snapshot: { visitedHalls, pick: randomPick() } }
+    const reply = { from: 'guide', question, context, snapshot: { visitedHalls, pick: randomPick(), crisis: { started: crisis.started, saved: crisis.saved } } }
     push({ from: 'visitor', question, context }, reply)
     say(render(reply).text)
   }
@@ -187,6 +189,7 @@ export function VirtualGuide({ hidden = false }) {
       visitedHalls: message.snapshot.visitedHalls,
       touch,
       random: () => message.snapshot.pick,
+      crisis: message.snapshot.crisis,
     })
   }
   const labelOf = (question, ctx) => questionsFor(ctx, t).find((q) => q.id === question.id && q.artifactId === question.artifactId)?.label
