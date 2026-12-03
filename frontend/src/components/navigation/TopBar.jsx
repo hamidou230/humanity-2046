@@ -5,12 +5,16 @@ import { Button } from '../common/Button'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MotionToggle } from './MotionToggle'
 
-/** Always-visible bar: logo, one-click return to the lobby (EF-04), settings, menu. */
-export function TopBar({ menuOpen, onOpenMenu }) {
+/**
+ * Top bar: logo, one-click return to the lobby (EF-04), settings, menu.
+ * On phones it slides away while the visitor scrolls down (`hidden`) and
+ * comes back on scroll up; it stays visible if focused with the keyboard.
+ */
+export function TopBar({ menuOpen, onOpenMenu, hidden = false }) {
   const { t } = useI18n()
   // On phones the page scrolls under the bar: a dark blurred background keeps both readable.
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 bg-void/80 px-4 py-3 backdrop-blur-md sm:bg-transparent sm:px-8 sm:py-5 sm:backdrop-blur-none">
+    <header className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 bg-void/80 px-4 py-3 backdrop-blur-md transition-transform duration-300 focus-within:translate-y-0 sm:bg-transparent sm:px-8 sm:py-5 sm:backdrop-blur-none ${hidden && !menuOpen ? 'max-sm:-translate-y-full' : ''}`}>
       <Link to="/lobby" className="group flex items-baseline gap-2" aria-label={`${t('brand.name')} — ${t('nav.lobby')}`}>
         <span className="font-tech text-sm font-bold tracking-[0.25em] text-ink transition-colors group-hover:text-neon" dir="ltr">
           HUMANITY<span className="text-neon"> 2046</span>
