@@ -13,6 +13,8 @@ services:
     name: humanity-2046-api
     runtime: node
     plan: free
+    # Europe: closest to the visitors (France) and to the Turso database.
+    region: frankfurt
     rootDir: backend
     branch: main
     buildCommand: npm ci --omit=dev
@@ -27,8 +29,13 @@ services:
         value: info
       - key: CORS_ORIGINS
         value: https://humanity-2046.onrender.com
-    # Phase 5: SQLite needs a persistent disk (paid plan) — data on the
-    # free plan is wiped at every restart. Decision pending.
+      # Contributions (Future Lab, Hall of Legacy) live in Turso, because the
+      # free plan's disk is wiped at every restart. No value here: Render asks
+      # for both when the Blueprint is created (the token is a SECRET).
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
 
   # Frontend: static React build served from Render's CDN
   - type: web

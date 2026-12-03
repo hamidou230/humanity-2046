@@ -68,14 +68,44 @@ Puis ouvrir le site : le menu affiche « Serveur des contributions : en ligne »
 - **Santé** : `/api/health`, interrogé par Render en continu.
 - **Offre gratuite** : l'API s'endort après ~15 min sans trafic ; le premier appel suivant prend ~30 à 60 s. Le musée reste utilisable pendant ce temps.
 
-## 5. Base de données (phase 5) — décision en attente
+## 5. Base de données (Turso)
 
-Sur l'offre gratuite de Render, le disque est effacé à chaque redémarrage : une base SQLite y serait perdue. Avant d'activer le Future Lab et le Hall of Legacy en production, il faudra :
+Le disque de l'offre gratuite de Render est effacé à chaque redémarrage. Les contributions des visiteurs (Future Lab, Hall of Legacy) sont donc stockées dans **Turso**, une base SQLite hébergée (offre gratuite), via la bibliothèque `@libsql/client`. Le même code utilise :
 
-- soit passer le service API sur une offre payante avec **disque persistant** ;
-- soit choisir un autre hébergeur avec volume persistant (ex. Railway).
+| Environnement | `DATABASE_URL` |
+|---|---|
+| Développement | `file:data/humanity-2046.db` (fichier local, ignoré par Git) |
+| Tests | base en mémoire, recréée à chaque test |
+| Production | `libsql://humanity-2046-<compte>.turso.io` |
 
-La sauvegarde prévue (§8.5.6) consistera à copier régulièrement le fichier `.db`.
+Les tables sont créées automatiquement au démarrage du serveur.
+
+### Mise en place (une seule fois)
+
+1. Créer un compte sur https://turso.tech (« Sign in with GitHub »).
+2. **Create Database** : nom `humanity-2046`, région la plus proche de Render (Europe si le service Render est à Francfort).
+3. Copier l'**URL** de la base (commence par `libsql://`).
+4. **Create Token** (accès lecture + écriture, sans expiration) et copier le jeton. **C'est un secret** : ne le coller nulle part ailleurs que dans Render.
+5. Dans Render, service `humanity-2046-api` → **Environment** : `DATABASE_URL` = l'URL, `DATABASE_AUTH_TOKEN` = le jeton (Render les demande déjà lors de la création du Blueprint).
+
+Si `DATABASE_URL` est absent en production, le serveur démarre quand même mais écrit un avertissement dans les journaux : les contributions seraient perdues au redémarrage.
+
+### Règles de l'offre gratuite à connaître
+
+- **Turso** : 5 Go, 500 millions de lectures et 10 millions d'écritures par mois — très au-delà des besoins du musée. Une base gratuite **inactive pendant environ 10 jours est archivée**. Le moniteur ci-dessous l'évite : chaque appel à `/api/health` fait une requête `SELECT 1` sur la base.
+- **Render** : 750 heures gratuites par mois et par compte, soit un seul service web allumé en permanence (le site statique ne compte pas). Ne pas créer d'autre service web gratuit sur le même compte.
+
+### Garder le serveur éveillé (UptimeRobot)
+
+1. Créer un compte gratuit sur https://uptimerobot.com.
+2. **New monitor** → type **HTTP(s)**, URL `https://humanity-2046-api.onrender.com/api/health`, intervalle **5 minutes**.
+3. Le serveur ne s'endort plus (il s'endort après 15 min sans visite) et la base Turso reste active. UptimeRobot envoie aussi un e-mail si le serveur tombe.
+
+Même si le serveur dort, le site l'appelle dès l'arrivée du visiteur et affiche « Le serveur se réveille… ».
+
+### Sauvegarde
+
+Depuis le tableau de bord Turso, ou avec l'outil `turso` : `turso db shell humanity-2046 .dump > sauvegarde.sql`.
 
 ## 6. Secrets
 

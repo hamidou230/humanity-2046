@@ -12,6 +12,10 @@ const app = createApp({ config, logger, db })
 const server = app.listen(config.port, () => {
   // The database URL is logged without its token (the token is never logged).
   logger.info({ port: config.port, env: config.env, corsOrigins: config.corsOrigins, database: config.database.url.split('?')[0] }, 'HUMANITY 2046 API listening')
+  if (config.isProduction && config.database.url.startsWith('file:')) {
+    // On Render's free plan the disk is wiped at every restart: contributions would be lost.
+    logger.warn('DATABASE_URL is a local file in production: set the Turso URL and token (docs/DEPLOIEMENT.md §5)')
+  }
 })
 
 // Graceful shutdown: hosting platforms send SIGTERM before replacing the instance.
