@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { NavLink } from 'react-router-dom'
-import { BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, Orbit, X, ShieldAlert, Sparkles } from 'lucide-react'
+import { Award, BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, Orbit, X, ShieldAlert, Sparkles } from 'lucide-react'
 import { HALLS } from '../../data/halls'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
@@ -15,6 +15,7 @@ const SECONDARY_LINKS = [
   { to: '/lab', key: 'nav.futureLab', icon: FlaskConical },
   { to: '/legacy', key: 'nav.legacy', icon: MessageSquareHeart },
   { to: '/passport', key: 'nav.passport', icon: IdCard },
+  { to: '/certificat', key: 'nav.certificate', icon: Award },
   { to: '/credits', key: 'nav.credits', icon: BookOpen },
 ]
 

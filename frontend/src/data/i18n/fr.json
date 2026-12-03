@@ -28,7 +28,8 @@
     "fullMotion": "Activer les animations",
     "skipToContent": "Aller au contenu",
     "memory": "Mission mémoire",
-    "exhibition": "Expo temporaire"
+    "exhibition": "Expo temporaire",
+    "certificate": "Certificat"
   },
   "status": {
     "server": "Serveur des contributions",
@@ -689,7 +690,7 @@
     },
     "a": {
       "where": "Je vous conseille la salle {hall} : {tagline}.",
-      "whereDone": "Vous avez visité les six salles, bravo ! Voyagez maintenant entre 2006 et 2046 avec la Machine temporelle.",
+      "whereDone": "Vous avez visité les six salles, bravo ! Votre certificat d'explorateur est débloqué. Vous pouvez aussi voyager entre 2006 et 2046 avec la Machine temporelle.",
       "surprise": "Le saviez-vous ? {name} ({year}) : {description}",
       "controlsTouch": "Sur téléphone : le joystick à droite fait avancer, et glisser l’écran fait regarder autour. Touchez un objet pour ouvrir sa fiche.",
       "controlsDesktop": "Sur ordinateur : ZQSD ou les flèches pour marcher, Maj pour courir, et glisser avec la souris pour regarder. Approchez-vous d’un objet pour ouvrir sa fiche.",
@@ -716,7 +717,8 @@
       "goExhibition": "Visiter l'exposition",
       "readStory": "Lire la fiche",
       "goPassport": "Voir mon passeport",
-      "earnBadge": "J'y vais"
+      "earnBadge": "J'y vais",
+      "goCertificate": "Voir mon certificat"
     },
     "voiceOn": "Voix activée — touchez pour couper",
     "voiceOff": "Voix coupée — touchez pour entendre NOVA",
@@ -932,5 +934,26 @@
         "hint": "Pose une question au guide NOVA."
       }
     }
+  },
+  "certificate": {
+    "title": "Certificat d'explorateur",
+    "lead": "« HUMANITY 2046 – OFFICIAL EXPLORER » : ton souvenir officiel de la visite, à télécharger ou à partager.",
+    "locked": "Visite les six salles du musée pour débloquer ton certificat.",
+    "lockedProgress": "{count}/{total} salles visitées",
+    "unlocked": "Certificat débloqué ! Il ne manque que ton pseudo.",
+    "nameLabel": "Ton pseudo (il apparaîtra sur le certificat)",
+    "namePlaceholder": "Ex. : Nova Explorer",
+    "nameHelp": "Seul un pseudo est demandé, 24 caractères au plus. Il reste sur cet appareil.",
+    "create": "Créer mon certificat",
+    "download": "Télécharger l'image",
+    "share": "Partager",
+    "changeName": "Changer le pseudo",
+    "shareText": "J'ai exploré HUMANITY 2046 – The Museum of Tomorrow !",
+    "awardedTo": "Ce certificat est décerné à",
+    "reason": "pour avoir exploré les six salles du Musée de Demain, de 2006 à 2046.",
+    "date": "Date",
+    "serial": "N° de certificat",
+    "progress": "Visite",
+    "alt": "Certificat HUMANITY 2046 – Official Explorer, décerné à {name}"
   }
 }

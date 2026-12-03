@@ -28,7 +28,8 @@
     "fullMotion": "Enable animations",
     "skipToContent": "Skip to content",
     "memory": "Memory mission",
-    "exhibition": "Temporary exhibition"
+    "exhibition": "Temporary exhibition",
+    "certificate": "Certificate"
   },
   "status": {
     "server": "Contributions server",
@@ -689,7 +690,7 @@
     },
     "a": {
       "where": "I suggest the {hall} hall: {tagline}.",
-      "whereDone": "You have visited all six halls, well done! Now travel between 2006 and 2046 with the Time Machine.",
+      "whereDone": "You have visited all six halls, well done! Your explorer certificate is unlocked. You can also travel between 2006 and 2046 with the Time Machine.",
       "surprise": "Did you know? {name} ({year}): {description}",
       "controlsTouch": "On a phone: the joystick on the right moves you forward, and dragging the screen looks around. Tap an object to open its card.",
       "controlsDesktop": "On a computer: WASD or the arrow keys to walk, Shift to run, and drag with the mouse to look around. Walk up to an object to open its card.",
@@ -716,7 +717,8 @@
       "goExhibition": "Visit the exhibition",
       "readStory": "Read the story",
       "goPassport": "See my passport",
-      "earnBadge": "Let's go"
+      "earnBadge": "Let's go",
+      "goCertificate": "See my certificate"
     },
     "voiceOn": "Voice on — tap to mute",
     "voiceOff": "Voice off — tap to hear NOVA",
@@ -932,5 +934,26 @@
         "hint": "Ask the guide NOVA a question."
       }
     }
+  },
+  "certificate": {
+    "title": "Explorer certificate",
+    "lead": "“HUMANITY 2046 – OFFICIAL EXPLORER”: your official keepsake of the visit, to download or share.",
+    "locked": "Visit the six halls of the museum to unlock your certificate.",
+    "lockedProgress": "{count}/{total} halls visited",
+    "unlocked": "Certificate unlocked! All it needs is your nickname.",
+    "nameLabel": "Your nickname (it will appear on the certificate)",
+    "namePlaceholder": "e.g. Nova Explorer",
+    "nameHelp": "Only a nickname is asked, 24 characters at most. It stays on this device.",
+    "create": "Create my certificate",
+    "download": "Download the image",
+    "share": "Share",
+    "changeName": "Change the nickname",
+    "shareText": "I explored HUMANITY 2046 – The Museum of Tomorrow!",
+    "awardedTo": "This certificate is awarded to",
+    "reason": "for exploring the six halls of the Museum of Tomorrow, from 2006 to 2046.",
+    "date": "Date",
+    "serial": "Certificate no.",
+    "progress": "Visit",
+    "alt": "HUMANITY 2046 – Official Explorer certificate, awarded to {name}"
   }
 }
