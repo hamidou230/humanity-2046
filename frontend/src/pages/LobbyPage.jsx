@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Box } from 'lucide-react'
+import { Box, Sparkles } from 'lucide-react'
 import { useSettings } from '../app/SettingsContext'
 import { useI18n } from '../i18n/I18nContext'
 import { Button } from '../components/common/Button'
@@ -28,6 +28,11 @@ function Lobby2D({ notice }) {
         )}
       </div>
       <HallDirectory className="mt-12" />
+      {/* The temporary exhibition, announced in the lobby (§6.1). */}
+      <Button to="/exposition" variant="ghost" className="mx-auto mt-8 flex w-fit !border-relic/50 !text-relic">
+        <Sparkles size={14} aria-hidden="true" />
+        {t('exhibition.sign')} · {t('exhibition.signTitle')}
+      </Button>
     </div>
   )
 }

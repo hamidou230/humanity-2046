@@ -27,7 +27,8 @@
     "reduceMotion": "Reduce motion",
     "fullMotion": "Enable animations",
     "skipToContent": "Skip to content",
-    "memory": "Memory mission"
+    "memory": "Memory mission",
+    "exhibition": "Temporary exhibition"
   },
   "status": {
     "server": "Contributions server",
@@ -82,7 +83,8 @@
     "notFoundTitle": "Unknown time coordinates",
     "notFoundLead": "This page does not exist in any year.",
     "creditsData": "Data and maps",
-    "creditsSources": "Sources of the exhibited objects"
+    "creditsSources": "Sources of the exhibited objects",
+    "creditsExhibition": "Sources of the temporary exhibition"
   },
   "lobby": {
     "progress": "Halls explored {count}/{total}",
@@ -770,5 +772,101 @@
         }
       }
     }
+  },
+  "exhibition": {
+    "eyebrow": "Temporary exhibition",
+    "title": "Inventions born by chance",
+    "lead": "A small room apart, in a lighter tone: discoveries made by accident, ideas born from failure, and the passionate people who knew how to see them. From 2006 to 2046.",
+    "count": "{count} stories",
+    "open": "Read the story",
+    "close": "Close",
+    "sign": "Temporary exhibition",
+    "signTitle": "Inventions born by chance",
+    "visit": "Visit the exhibition",
+    "since": "{year} → today",
+    "fields": {
+      "date": "Date",
+      "team": "Who?",
+      "accident": "The happy accident",
+      "story": "The human adventure",
+      "impact": "What it changed",
+      "source": "Source"
+    },
+    "fictionNotice": "This story never happened. It is a projection imagined by team VIKINGS, not a prediction.",
+    "items": {
+      "twitter": {
+        "name": "Twitter, born from a podcast start-up",
+        "date": "21 March 2006 (first message)",
+        "team": "Jack Dorsey, Noah Glass, Biz Stone, Evan Williams and the Odeo team",
+        "accident": "Odeo, a podcast start-up, could not find its audience. Its boss asked the team to look for a new direction. Jack Dorsey suggested a service to say in a few words \"what I am doing right now\".",
+        "story": "It started as a small side project. On 21 March 2006, Jack Dorsey sent the first message: \"just setting up my twttr\". Several team members contributed to the idea: it was a collective invention.",
+        "impact": "The short public message became a new way to share news live. It changed how people get informed… and how they debate."
+      },
+      "voorwerp": {
+        "name": "\"Hanny’s object\"",
+        "date": "2007",
+        "team": "Hanny van Arkel, a Dutch schoolteacher, and the Galaxy Zoo volunteers",
+        "accident": "On the Galaxy Zoo website, volunteers classify pictures of galaxies. Hanny van Arkel came across a strange green blob next to a galaxy. Unsure how to classify it, she posted it on the forum.",
+        "story": "Forum members named it \"Hanny’s Voorwerp\": \"Hanny’s object\" in Dutch. A teacher, not a professional astronomer, started a real scientific investigation, all the way to observations by the Hubble telescope.",
+        "impact": "It is a huge gas cloud lit up by a quasar (a very active black hole) that has almost switched off: a \"light echo\". Citizen science shows that anyone can make a discovery."
+      },
+      "frb": {
+        "name": "The radio burst from nowhere",
+        "date": "2007 (in data from 2001)",
+        "team": "Duncan Lorimer and his student David Narkevic",
+        "accident": "Going back over old data from the Parkes radio telescope (Australia), recorded in 2001, a student found a very powerful signal lasting only a few milliseconds.",
+        "story": "Nobody was looking for this kind of signal. The team spent a long time checking it was not an error, then published the discovery in 2007. At first, many astronomers were sceptical.",
+        "impact": "Today they are called \"fast radio bursts\". They come from other galaxies. Telescopes now detect many of them, and they help study the hidden matter between galaxies."
+      },
+      "instagram": {
+        "name": "Instagram, the app that kept just one idea",
+        "date": "October 2010",
+        "team": "Kevin Systrom and Mike Krieger",
+        "accident": "Burbn was a complicated app: you checked in, shared plans and photos. Watching their users, the founders noticed that almost everyone only used the photos.",
+        "story": "Instead of adding features, they removed almost everything. They kept photos, filters and likes. The new name blends \"instant\" and \"telegram\".",
+        "impact": "Phone photography became a way to tell the story of one’s life. An inventor’s lesson: sometimes success means daring to drop what does not work."
+      },
+      "slack": {
+        "name": "Slack, the gift of a failed video game",
+        "date": "2013",
+        "team": "Stewart Butterfield and the Tiny Speck team",
+        "accident": "The team was making an online game, Glitch. To work together, it built a small internal chat tool. The game did not attract enough players and closed in 2012.",
+        "story": "When shutting down, the team realised its best product was not the game but the tool it used every day. Fun fact: Stewart Butterfield had lived this before with Flickr, also born from an online game.",
+        "impact": "Slack became a team messaging app used all over the world, replacing part of e-mail at work. A failure can hide a success."
+      },
+      "petase": {
+        "name": "The plastic-eating enzyme",
+        "date": "April 2018",
+        "team": "John McGeehan (University of Portsmouth) and Gregg Beckham (NREL, USA)",
+        "accident": "The researchers were studying PETase, an enzyme from a bacterium found in a Japanese recycling centre. While modifying it to understand how it works, they accidentally obtained an even better version at breaking down PET bottle plastic.",
+        "story": "The bacterium, Ideonella sakaiensis, had been described in 2016. The team only wanted to see its exact shape, atom by atom. The surprise launched a lot of work to improve these enzymes.",
+        "impact": "Such enzymes could one day help recycle plastic far better than today. Research goes on: it is not yet a miracle cure for pollution."
+      },
+      "lepine": {
+        "name": "The Concours Lépine, the inventors’ festival",
+        "date": "Since 1901, still held today",
+        "team": "Created by Louis Lépine, prefect of police of Paris",
+        "accident": "In 1901, Louis Lépine wanted to help the small Parisian makers of toys and everyday objects. He organised an exhibition of their creations, which quickly became the great meeting place of inventors.",
+        "story": "Each edition brings together amateur and professional inventors, often alone with an idea and a lot of passion. It shows that invention is not reserved for big laboratories.",
+        "impact": "More than a century later, the contest still exists. It reminds us that a good idea can come from anyone, at any age."
+      },
+      "moonalgae": {
+        "name": "The forgotten greenhouse of the Moon base",
+        "date": "2036 (projection)",
+        "team": "An imaginary technician of the Moon base",
+        "accident": "A technician forgot a tray of microalgae under the light of a screen left on all through the lunar night. In the morning, the algae had produced far more oxygen than expected.",
+        "story": "Instead of throwing away the \"failed\" experiment, the team looked for the reason: the screen’s colour suited the algae better than the greenhouse lamps.",
+        "impact": "In this imagined future, Moon bases light their greenhouses with that light. A mistake, well observed, becomes an idea."
+      },
+      "whales": {
+        "name": "The bug that talked to whales",
+        "date": "2046 (projection)",
+        "team": "An imaginary team of researchers… and a machine translator",
+        "accident": "A bug in a translation software mixed whale songs with the music of a boat’s radio. The whales seemed to answer the new sounds.",
+        "story": "The researchers kept the bug, studied it, and found patterns that repeat in the songs.",
+        "impact": "In this imagined future, we better understand how whales communicate, and ships avoid their migration routes."
+      }
+    },
+    "signShort": "Exhibition"
   }
 }

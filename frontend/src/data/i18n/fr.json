@@ -27,7 +27,8 @@
     "reduceMotion": "Réduire les animations",
     "fullMotion": "Activer les animations",
     "skipToContent": "Aller au contenu",
-    "memory": "Mission mémoire"
+    "memory": "Mission mémoire",
+    "exhibition": "Expo temporaire"
   },
   "status": {
     "server": "Serveur des contributions",
@@ -82,7 +83,8 @@
     "notFoundTitle": "Coordonnées temporelles inconnues",
     "notFoundLead": "Cette page n'existe dans aucune année.",
     "creditsData": "Données et cartes",
-    "creditsSources": "Sources des objets exposés"
+    "creditsSources": "Sources des objets exposés",
+    "creditsExhibition": "Sources de l’exposition temporaire"
   },
   "lobby": {
     "progress": "Salles explorées {count}/{total}",
@@ -770,5 +772,101 @@
         }
       }
     }
+  },
+  "exhibition": {
+    "eyebrow": "Exposition temporaire",
+    "title": "Inventions nées du hasard",
+    "lead": "Une petite salle à part, au ton plus léger : des découvertes faites par accident, des idées nées d'un échec, et les personnes passionnées qui ont su les voir. De 2006 à 2046.",
+    "count": "{count} histoires",
+    "open": "Lire l'histoire",
+    "close": "Fermer",
+    "sign": "Exposition temporaire",
+    "signTitle": "Inventions nées du hasard",
+    "visit": "Visiter l'exposition",
+    "since": "{year} → aujourd'hui",
+    "fields": {
+      "date": "Date",
+      "team": "Qui ?",
+      "accident": "Le hasard heureux",
+      "story": "L'aventure humaine",
+      "impact": "Ce que ça a changé",
+      "source": "Source"
+    },
+    "fictionNotice": "Cette histoire n'a pas eu lieu. C'est une projection imaginée par l'équipe VIKINGS, pas une prédiction.",
+    "items": {
+      "twitter": {
+        "name": "Twitter, né d'une start-up de podcasts",
+        "date": "21 mars 2006 (premier message)",
+        "team": "Jack Dorsey, Noah Glass, Biz Stone, Evan Williams et l'équipe d'Odeo",
+        "accident": "Odeo, une start-up de podcasts, ne trouvait pas son public. Son patron demande à l'équipe de chercher une nouvelle direction. Jack Dorsey propose un service pour dire en quelques mots « ce que je fais maintenant ».",
+        "story": "C'est d'abord un petit projet à côté. Le 21 mars 2006, Jack Dorsey envoie le premier message : « just setting up my twttr ». Plusieurs membres de l'équipe ont contribué à l'idée : c'est une invention collective.",
+        "impact": "Le message court et public devient une nouvelle façon de partager l'actualité en direct. Il change la manière de s'informer… et de débattre."
+      },
+      "voorwerp": {
+        "name": "« L’objet de Hanny »",
+        "date": "2007",
+        "team": "Hanny van Arkel, enseignante néerlandaise, et les bénévoles de Galaxy Zoo",
+        "accident": "Sur le site Galaxy Zoo, des volontaires classent des photos de galaxies. Hanny van Arkel tombe sur une étrange tache verte près d'une galaxie. Elle ne sait pas la classer, alors elle la signale sur le forum.",
+        "story": "Les membres du forum l'appellent « Hanny's Voorwerp » : « l'objet de Hanny » en néerlandais. Une enseignante, qui n'est pas astronome de métier, lance une vraie enquête scientifique, jusqu'aux observations du télescope Hubble.",
+        "impact": "C'est un immense nuage de gaz éclairé par un quasar (un trou noir très actif) qui s'est presque éteint : un « écho lumineux ». La science participative montre que tout le monde peut faire une découverte."
+      },
+      "frb": {
+        "name": "Le sursaut radio venu de nulle part",
+        "date": "2007 (dans des données de 2001)",
+        "team": "Duncan Lorimer et son étudiant David Narkevic",
+        "accident": "En relisant de vieilles données du radiotélescope de Parkes (Australie), enregistrées en 2001, un étudiant trouve un signal très puissant qui ne dure que quelques millisecondes.",
+        "story": "Personne ne cherchait ce genre de signal. L'équipe vérifie longtemps que ce n'est pas une erreur, puis publie sa découverte en 2007. Au début, beaucoup d'astronomes restent sceptiques.",
+        "impact": "On les appelle aujourd'hui des « sursauts radio rapides ». Ils viennent d'autres galaxies. Les télescopes en détectent désormais beaucoup, et ils aident à étudier la matière cachée entre les galaxies."
+      },
+      "instagram": {
+        "name": "Instagram, l'appli qui n'a gardé qu'une idée",
+        "date": "Octobre 2010",
+        "team": "Kevin Systrom et Mike Krieger",
+        "accident": "Burbn est une application compliquée : on y indique où l'on est, on partage ses projets et des photos. En observant les utilisateurs, les fondateurs remarquent que presque tout le monde ne se sert que des photos.",
+        "story": "Au lieu d'ajouter des fonctions, ils enlèvent presque tout. Ils gardent les photos, les filtres et les « j'aime ». Le nouveau nom mélange « instant » et « télégramme ».",
+        "impact": "La photo prise au téléphone devient une façon de raconter sa vie. Leçon d'inventeur : parfois, réussir, c'est oser abandonner ce qui ne marche pas."
+      },
+      "slack": {
+        "name": "Slack, le cadeau d'un jeu vidéo raté",
+        "date": "2013",
+        "team": "Stewart Butterfield et l'équipe de Tiny Speck",
+        "accident": "L'équipe crée un jeu en ligne, Glitch. Pour travailler ensemble, elle se fabrique un petit outil de discussion interne. Le jeu n'attire pas assez de joueurs et ferme en 2012.",
+        "story": "Au moment d'arrêter, l'équipe comprend que son meilleur produit n'est pas le jeu, mais l'outil qu'elle utilisait tous les jours. Détail amusant : Stewart Butterfield avait déjà vécu cela avec Flickr, né lui aussi d'un jeu en ligne.",
+        "impact": "Slack devient une messagerie d'équipe utilisée dans le monde entier et remplace une partie des e-mails au travail. Un échec peut cacher une réussite."
+      },
+      "petase": {
+        "name": "L'enzyme qui mange le plastique",
+        "date": "Avril 2018",
+        "team": "John McGeehan (Université de Portsmouth) et Gregg Beckham (NREL, États-Unis)",
+        "accident": "Les chercheurs étudient la PETase, une enzyme d'une bactérie découverte au Japon dans un centre de recyclage. En la modifiant pour comprendre son fonctionnement, ils obtiennent par hasard une version encore meilleure pour dégrader le plastique PET des bouteilles.",
+        "story": "La bactérie, Ideonella sakaiensis, avait été décrite en 2016. L'équipe voulait seulement voir sa forme exacte, atome par atome. La surprise a lancé de nombreux travaux pour améliorer ces enzymes.",
+        "impact": "Ces enzymes pourraient un jour aider à recycler le plastique beaucoup mieux qu'aujourd'hui. La recherche continue : ce n'est pas encore une solution miracle contre la pollution."
+      },
+      "lepine": {
+        "name": "Le concours Lépine, la fête des inventeurs",
+        "date": "Depuis 1901, toujours organisé aujourd'hui",
+        "team": "Créé par Louis Lépine, préfet de police de Paris",
+        "accident": "En 1901, Louis Lépine veut aider les petits fabricants parisiens de jouets et d'objets du quotidien. Il organise une exposition de leurs créations, qui devient vite le grand rendez-vous des inventeurs.",
+        "story": "Chaque édition réunit des inventeurs amateurs et professionnels, souvent seuls avec une idée et beaucoup de passion. Il montre que l'invention n'est pas réservée aux grands laboratoires.",
+        "impact": "Plus d'un siècle plus tard, le concours existe toujours. Il rappelle qu'une bonne idée peut venir de n'importe qui, à n'importe quel âge."
+      },
+      "moonalgae": {
+        "name": "La serre oubliée de la base lunaire",
+        "date": "2036 (projection)",
+        "team": "Une technicienne imaginaire de la base lunaire",
+        "accident": "Une technicienne oublie un bac de microalgues sous la lumière d'un écran resté allumé toute la nuit lunaire. Le matin, les algues ont produit bien plus d'oxygène que prévu.",
+        "story": "Au lieu de jeter l'expérience « ratée », l'équipe cherche pourquoi : la couleur de l'écran convenait mieux aux algues que les lampes de la serre.",
+        "impact": "Dans ce futur imaginé, les bases lunaires éclairent leurs serres avec cette lumière. Une erreur, bien observée, devient une idée."
+      },
+      "whales": {
+        "name": "Le bug qui parlait aux baleines",
+        "date": "2046 (projection)",
+        "team": "Une équipe imaginaire de chercheurs… et un traducteur automatique",
+        "accident": "Un bug dans un logiciel de traduction mélange des chants de baleines avec la musique de la radio d’un bateau. Les baleines semblent répondre aux nouveaux sons.",
+        "story": "Les chercheurs gardent le bug, l'étudient, et découvrent des motifs qui se répètent dans les chants.",
+        "impact": "Dans ce futur imaginé, on comprend mieux comment les baleines communiquent, et les bateaux évitent leurs routes de migration."
+      }
+    },
+    "signShort": "Expo"
   }
 }

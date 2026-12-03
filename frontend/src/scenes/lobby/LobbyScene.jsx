@@ -6,6 +6,7 @@ import { HoloEarth } from './HoloEarth'
 import { LobbyRoom } from './LobbyRoom'
 import { TimelineRing } from './TimelineRing'
 import { DOORS, LOBBY_BOUNDS } from './layout'
+import { ExhibitionSign } from './ExhibitionSign'
 
 const DOOR_POINTS = DOORS.map((door) => ({ x: door.x, z: door.z }))
 
@@ -39,6 +40,8 @@ export function LobbyScene({
   onHoverHall,
   onSelectHall,
   onSelectYear,
+  onOpenExhibition,
+  onHoverExhibition,
   enterTarget,
   onEnterComplete,
 }) {
@@ -58,6 +61,7 @@ export function LobbyScene({
       <LobbyRoom reducedMotion={reducedMotion} lowPower={lowPower || mobile} />
       <HoloEarth reducedMotion={reducedMotion} lowPower={lowPower || mobile} />
       <TimelineRing onSelectYear={onSelectYear} />
+      <ExhibitionSign t={t} lang={lang} dir={dir} reducedMotion={reducedMotion} mobile={mobile} onOpen={onOpenExhibition} onHover={onHoverExhibition} />
 
       {DOORS.map((door) => (
         <HallDoor

@@ -18,7 +18,7 @@ export function ContentBadge({ type, className = '' }) {
   const Icon = config.icon
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-tech text-[0.6rem] uppercase tracking-[0.16em] ${config.className} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-tech text-[0.6rem] uppercase tracking-[0.16em] ${config.className} ${className}`}
     >
       <Icon aria-hidden="true" size={12} />
       {t(`content.${type}`)}
