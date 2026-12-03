@@ -272,7 +272,7 @@ export default function TimeMachinePage() {
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 md:min-h-[calc(100svh-11rem)] md:grid-cols-[1fr_24rem] md:grid-rows-[1fr_auto] lg:grid-cols-[1fr_28rem]">
         {/* Year, era and tagline */}
-        <header className="md:col-start-1 md:row-start-1">
+        <header className="order-1 md:order-none md:col-start-1 md:row-start-1">
           <p className="font-tech text-[0.7rem] uppercase tracking-[0.35em] text-neon">{t('timeMachine.eyebrow')}</p>
           <h1 className="mt-2 font-tech text-6xl font-bold leading-none tracking-[0.08em] sm:text-7xl lg:text-8xl" style={{ color: entry.accent, textShadow: `0 0 40px ${entry.accent}88` }}>
             <RollingYear year={entry.year} reducedMotion={reducedMotion} />
@@ -300,7 +300,7 @@ export default function TimeMachinePage() {
         </header>
 
         {/* Four cards: event, innovation, discovery, society */}
-        <section aria-label={t(`timeMachine.years.${entry.year}.era`)} className="mt-[22svh] md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:max-h-[calc(100svh-11rem)] md:overflow-y-auto md:pe-1">
+        <section aria-label={t(`timeMachine.years.${entry.year}.era`)} className="order-3 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:max-h-[calc(100svh-11rem)] md:overflow-y-auto md:pe-1">
           <AnimatePresence mode="wait">
             <motion.div key={entry.year} className="grid gap-3" variants={listMotion} initial="initial" animate="animate" exit="exit">
               {KINDS.map((kind) => (
@@ -310,8 +310,8 @@ export default function TimeMachinePage() {
           </AnimatePresence>
         </section>
 
-        {/* Year dial: stays reachable at the bottom on phones */}
-        <div className="sticky bottom-20 z-20 md:static md:col-start-1 md:row-start-2 md:self-end">
+        {/* Year dial: on phones it sits above the cards (never over the text), with the city visible above it */}
+        <div className="order-2 mt-[18svh] md:order-none md:col-start-1 md:row-start-2 md:mt-0 md:self-end">
           <YearDial index={index} onChange={go} t={t} rtl={dir === 'rtl'} />
         </div>
       </div>
