@@ -3,14 +3,19 @@
  * project MUST be listed here with its licence and source.
  */
 import { ARTIFACTS } from './artifacts'
+import { EXHIBITS } from './exhibition'
 
 /** Sources of the historical objects exhibited in the halls (§9.3). */
 const SOURCES = Object.values(ARTIFACTS)
   .flat()
   .flatMap((artifact) => [artifact.source, artifact.extraSource].filter(Boolean).map((source) => ({ name: source.label, license: String(artifact.year), url: source.url })))
 
+/** Sources of the temporary exhibition « Inventions nées du hasard » (§6.1). */
+const EXHIBITION_SOURCES = EXHIBITS.filter((item) => item.source).map((item) => ({ name: item.source.label, license: String(item.year), url: item.source.url }))
+
 export const CREDITS = {
   sources: SOURCES,
+  exhibition: EXHIBITION_SOURCES,
   fonts: [
     { name: 'Space Grotesk', author: 'Florian Karsten', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Space+Grotesk' },
     { name: 'Inter', author: 'Rasmus Andersson', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Inter' },

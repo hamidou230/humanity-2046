@@ -27,9 +27,18 @@ export const DOORS = HALLS.map((hall, index) => {
   }
 })
 
+/**
+ * Sign of the temporary exhibition (§6.1): front-left of the start point,
+ * turned towards it, so it is seen on arrival (on wide screens).
+ */
+export const EXHIBITION_SIGN = { x: -5.6, z: 2.2, rotationY: Math.atan2(5.6, 8.8) }
+
 export const LOBBY_BOUNDS = {
   radius: ROOM_RADIUS - 0.4,
-  obstacles: [{ x: 0, z: 0, radius: TIMELINE_RADIUS + 0.3 }],
+  obstacles: [
+    { x: 0, z: 0, radius: TIMELINE_RADIUS + 0.3 },
+    { x: EXHIBITION_SIGN.x, z: EXHIBITION_SIGN.z, radius: 0.7 },
+  ],
 }
 
 export const DEFAULT_SPAWN = { x: 0, z: 11, yaw: 0 }

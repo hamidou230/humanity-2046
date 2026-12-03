@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { LayoutGrid, MonitorOff, Move, X } from 'lucide-react'
+import { LayoutGrid, MonitorOff, Move, Sparkles, X } from 'lucide-react'
 import { useProgress } from '../../app/ProgressContext'
 import { useSettings } from '../../app/SettingsContext'
 import { findHall } from '../../data/halls'
@@ -38,6 +38,7 @@ export default function LobbyExperience() {
 
   const [nearHallId, setNearHallId] = useState(null)
   const [hoveredHallId, setHoveredHallId] = useState(null)
+  const [signHovered, setSignHovered] = useState(false)
   const [selectedHallId, setSelectedHallId] = useState(null)
   const [directoryOpen, setDirectoryOpen] = useState(false)
   const [showHint, setShowHint] = useState(true)
@@ -75,11 +76,11 @@ export default function LobbyExperience() {
   }, [])
 
   useEffect(() => {
-    document.body.style.cursor = hoveredHallId ? 'pointer' : ''
+    document.body.style.cursor = hoveredHallId || signHovered ? 'pointer' : ''
     return () => {
       document.body.style.cursor = ''
     }
-  }, [hoveredHallId])
+  }, [hoveredHallId, signHovered])
 
   useEffect(() => {
     if (!directoryOpen) return undefined
@@ -108,6 +109,8 @@ export default function LobbyExperience() {
           onHoverHall={setHoveredHallId}
           onSelectHall={setSelectedHallId}
           onSelectYear={(year) => navigate(`/time-machine?year=${year}`)}
+          onOpenExhibition={() => navigate('/exposition')}
+          onHoverExhibition={setSignHovered}
           enterTarget={entering?.target ?? null}
           onEnterComplete={finishEntering}
         />
@@ -133,6 +136,12 @@ export default function LobbyExperience() {
       <div className={`pointer-events-none absolute inset-x-0 top-16 transition-opacity duration-300 ${entering ? 'opacity-0' : ''} flex flex-wrap items-start justify-between gap-3 px-4 sm:top-24 sm:px-8`}>
         <ProgressIndicator className="pointer-events-auto" />
         <div className="pointer-events-auto flex gap-2">
+          {/* The temporary exhibition is announced in the lobby (§6.1). */}
+          <Button to="/exposition" variant="ghost" size="sm" className="glass !border-relic/50 !text-relic" title={t('exhibition.sign')}>
+            <Sparkles size={14} aria-hidden="true" />
+            <span className="hidden sm:inline">{t('exhibition.sign')}</span>
+            <span className="sm:hidden">{t('exhibition.signShort')}</span>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setDirectoryOpen(true)} className="glass">
             <LayoutGrid size={14} aria-hidden="true" />
             <span className="hidden sm:inline">{t('lobby.directAccess')}</span>

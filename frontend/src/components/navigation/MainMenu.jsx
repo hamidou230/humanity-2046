@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { NavLink } from 'react-router-dom'
-import { BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, Orbit, X, ShieldAlert } from 'lucide-react'
+import { BookOpen, Clock, FlaskConical, Home, IdCard, MessageSquareHeart, Orbit, X, ShieldAlert, Sparkles } from 'lucide-react'
 import { HALLS } from '../../data/halls'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
@@ -11,6 +11,7 @@ import { BackendStatus } from './BackendStatus'
 const SECONDARY_LINKS = [
   { to: '/time-machine', key: 'nav.timeMachine', icon: Clock },
   { to: '/mission', key: 'nav.memory', icon: ShieldAlert },
+  { to: '/exposition', key: 'nav.exhibition', icon: Sparkles },
   { to: '/lab', key: 'nav.futureLab', icon: FlaskConical },
   { to: '/legacy', key: 'nav.legacy', icon: MessageSquareHeart },
   { to: '/passport', key: 'nav.passport', icon: IdCard },

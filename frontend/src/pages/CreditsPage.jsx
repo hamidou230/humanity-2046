@@ -33,6 +33,7 @@ export default function CreditsPage() {
       <PageHeader eyebrow={t('brand.team')} title={t('pages.creditsTitle')} lead={t('pages.creditsLead')} />
       <div className="mt-12 grid gap-6">
         <CreditList title={t('pages.creditsSources')} items={CREDITS.sources} />
+        <CreditList title={t('pages.creditsExhibition')} items={CREDITS.exhibition} />
         <CreditList title={t('pages.creditsFonts')} items={CREDITS.fonts} />
         <CreditList title={t('pages.creditsData')} items={CREDITS.data} />
         <CreditList title={t('pages.creditsLibraries')} items={CREDITS.libraries} />

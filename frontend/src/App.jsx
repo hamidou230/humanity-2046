@@ -8,6 +8,7 @@ const LobbyPage = lazy(() => import('./pages/LobbyPage'))
 const HallPage = lazy(() => import('./pages/HallPage'))
 const TimeMachinePage = lazy(() => import('./pages/TimeMachinePage'))
 const MissionPage = lazy(() => import('./pages/MissionPage'))
+const ExhibitionPage = lazy(() => import('./pages/ExhibitionPage'))
 const PlannedModulePage = lazy(() => import('./pages/PlannedModulePage'))
 const CreditsPage = lazy(() => import('./pages/CreditsPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/hall/:hallId" element={<HallPage />} />
         <Route path="/time-machine" element={<TimeMachinePage />} />
         <Route path="/mission" element={<MissionPage />} />
+        <Route path="/exposition" element={<ExhibitionPage />} />
         <Route path="/lab" element={<PlannedModulePage titleKey="nav.futureLab" leadKey="pages.futureLabLead" />} />
         <Route path="/legacy" element={<PlannedModulePage titleKey="nav.legacy" leadKey="pages.legacyLead" />} />
         <Route path="/passport" element={<PlannedModulePage titleKey="nav.passport" leadKey="pages.passportLead" />} />

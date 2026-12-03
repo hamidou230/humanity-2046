@@ -204,6 +204,75 @@
   }
 }
 
+/* Temporary exhibition: animated line drawings (components/exhibition/ExhibitArt.jsx).
+   Without animation each drawing keeps a readable still state. */
+.xa-spin,
+.xa-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.xa-spin {
+  animation: guide-spin 26s linear infinite;
+}
+.xa-pulse {
+  animation: xa-pulse 2.8s ease-in-out infinite;
+}
+.xa-rise {
+  animation: xa-rise 3.6s ease-in-out infinite both;
+}
+.xa-trace {
+  stroke-dasharray: 260;
+  animation: xa-trace 3.2s ease-out infinite;
+}
+.xa-swap-a {
+  animation: xa-swap 6s ease-in-out infinite;
+}
+.xa-swap-b {
+  opacity: 0;
+  animation: xa-swap 6s ease-in-out -3s infinite;
+}
+.xa-eat {
+  animation: xa-eat 7s ease-in-out infinite;
+}
+.xa-orbit {
+  transform-box: view-box;
+  transform-origin: 100px 70px;
+  animation: guide-spin 6s linear infinite;
+}
+.xa-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: xa-wave 2.4s ease-out infinite;
+}
+
+@keyframes xa-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes xa-rise {
+  0% { transform: translateY(12px); opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes xa-trace {
+  0% { stroke-dashoffset: 260; }
+  65%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes xa-swap {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes xa-eat {
+  0%, 10% { stroke-dasharray: 300 0; }
+  60%, 75% { stroke-dasharray: 60 240; }
+  100% { stroke-dasharray: 300 0; }
+}
+@keyframes xa-wave {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(1.5) translateX(8px); }
+}
+
 /* Reduced motion: honoured from the OS setting AND from the in-app toggle. */
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion='full']) *,
