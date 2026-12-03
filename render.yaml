@@ -13,6 +13,8 @@ services:
     name: humanity-2046-api
     runtime: node
     plan: free
+    # Europe: closest to the visitors (France) and to the Turso database.
+    region: frankfurt
     rootDir: backend
     branch: main
     buildCommand: npm ci --omit=dev
