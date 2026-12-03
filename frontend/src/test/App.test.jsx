@@ -59,7 +59,7 @@ describe('Hall 01 — Artificial Intelligence (2D mode, no WebGL in tests)', () 
     const card = await screen.findByRole('dialog')
     expect(card).toHaveTextContent(/Lee Sedol/)
     expect(card).toHaveTextContent(/2016/)
-    expect(screen.getByRole('link', { name: /DeepMind/ })).toHaveAttribute('href', 'https://deepmind.google/research/breakthroughs/alphago/')
+    expect(screen.getByRole('link', { name: /AlphaGo’s ultimate challenge/ })).toHaveAttribute('href', 'https://blog.google/technology/ai/alphagos-ultimate-challenge/')
   })
 
   it('clearly labels the imagined object as fiction, without a source', async () => {

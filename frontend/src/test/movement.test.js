@@ -60,4 +60,10 @@ describe('nearestPoint', () => {
   it('returns null when nothing is in range', () => {
     expect(nearestPoint({ x: 20, z: 0 }, points, 3)).toBeNull()
   })
+
+  it('measures the distance to the edge of a large object', () => {
+    const big = [{ x: 0, z: 0, radius: 2 }]
+    expect(nearestPoint({ x: 4.5, z: 0 }, big, 3)).toEqual({ index: 0, distance: 2.5 })
+    expect(nearestPoint({ x: 6, z: 0 }, big, 3)).toBeNull()
+  })
 })

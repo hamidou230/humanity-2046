@@ -126,7 +126,11 @@
     "exitPortal": "HALL PRINCIPAL",
     "nearHint": "Ouvrir la fiche",
     "fallback3d": "La 3D n'a pas pu démarrer : voici les objets de la salle.",
-    "list": "Liste des objets"
+    "list": "Liste des objets",
+    "interactive": "Expérience interactive",
+    "discover": "Explorer",
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "artifacts": {
     "alphago": {
@@ -168,6 +172,361 @@
       "impact": "Imaginé : voyager, étudier ou se soigner partout sans interprète, et sauver des langues menacées en les rendant utiles au quotidien.",
       "before": "2006 — Lancement de Google Traduction, qui traduit du texte écrit.",
       "after": "2038 (imaginé) — Babel traduit la voix en direct, dans l'oreille, sans décalage."
+    },
+    "curiosity": {
+      "name": "Rover Curiosity",
+      "date": "5 août 2012 (heure du Pacifique) — atterrissage dans le cratère Gale",
+      "team": "NASA / Jet Propulsion Laboratory (JPL)",
+      "description": "Un laboratoire mobile de la taille d'une voiture (près de 900 kg), déposé en douceur sur Mars par une « grue céleste » suspendue à des câbles.",
+      "problem": "Savoir si Mars a pu un jour abriter la vie : il fallait analyser ses roches sur place.",
+      "impact": "Curiosity a montré que le cratère Gale abritait autrefois un lac aux conditions favorables à la vie microbienne. Il a ensuite parcouru plus de 30 km.",
+      "before": "1997 — Sojourner, premier rover martien, pèse à peine 11 kg.",
+      "after": "2021 — Perseverance prélève des échantillons destinés à revenir un jour sur Terre."
+    },
+    "blackhole": {
+      "name": "Première image d'un trou noir (M87*)",
+      "date": "10 avril 2019",
+      "team": "Collaboration Event Horizon Telescope (plus de 200 chercheurs)",
+      "description": "Huit radiotélescopes répartis sur la planète, synchronisés pour former un télescope virtuel de la taille de la Terre, ont photographié l'ombre du trou noir au cœur de la galaxie M87.",
+      "problem": "Un trou noir n'émet aucune lumière : on n'en avait jamais vu, on ne faisait que déduire sa présence.",
+      "impact": "Une confirmation visuelle des prédictions de la relativité générale d'Einstein, et une prouesse de coopération mondiale.",
+      "before": "1915 — Einstein publie la relativité générale, qui prévoit l’existence des trous noirs.",
+      "after": "2022 — Première image de Sagittarius A*, le trou noir au centre de notre galaxie."
+    },
+    "webb": {
+      "name": "Télescope spatial James Webb",
+      "date": "Lancé le 25 décembre 2021 ; premières images le 12 juillet 2022",
+      "team": "NASA, ESA (Agence spatiale européenne) et ASC (Agence spatiale canadienne)",
+      "description": "Un miroir doré de 6,5 m formé de 18 segments hexagonaux, protégé du Soleil par un pare-soleil grand comme un court de tennis, à 1,5 million de km de la Terre.",
+      "problem": "Voir les toutes premières galaxies : leur lumière, étirée par l'expansion de l'Univers, nous arrive dans l'infrarouge.",
+      "impact": "Il observe des galaxies nées quelques centaines de millions d'années après le Big Bang et analyse l'atmosphère de planètes autour d'autres étoiles.",
+      "before": "1990 — Lancement du télescope spatial Hubble (miroir de 2,4 m).",
+      "after": "2022 — Premières images, dont le champ profond de l'amas SMACS 0723."
+    },
+    "selene": {
+      "name": "Séléné, habitat lunaire",
+      "date": "2042 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Des dômes imprimés en 3D avec la poussière de la Lune (le régolithe), où vivent et travaillent en permanence douze astronautes.",
+      "problem": "Vivre durablement loin de la Terre : radiations, froid extrême, et tout le matériel à faire venir par fusée.",
+      "impact": "Imaginé : une base scientifique permanente et une escale vers Mars, qui fabrique son oxygène et son eau à partir de la glace des pôles lunaires.",
+      "before": "1969 — Apollo 11 : premiers pas sur la Lune, une sortie d’environ 2 h 30.",
+      "after": "2042 (imaginé) — Séléné accueille sa première équipe pour une mission d’un an."
+    },
+    "oceancleanup": {
+      "name": "The Ocean Cleanup",
+      "date": "Fondée en 2013",
+      "team": "Organisation à but non lucratif fondée par Boyan Slat (Pays-Bas)",
+      "description": "Des barrières flottantes en forme de U, tractées lentement par deux navires, rassemblent le plastique à la surface ; des barrières fixes, les Interceptors, le capturent dans les rivières.",
+      "problem": "Les déchets plastiques s'accumulent dans les grands tourbillons océaniques, comme la grande zone d'ordures du Pacifique Nord.",
+      "impact": "L'organisation a déjà retiré plusieurs millions de kilos de déchets et vise à éliminer 90 % du plastique flottant des océans.",
+      "before": "1997 — Charles Moore révèle l'ampleur de la grande zone d'ordures du Pacifique.",
+      "after": "2021 — System 002, la barrière de deuxième génération, entre en service."
+    },
+    "parisagreement": {
+      "name": "Accord de Paris sur le climat",
+      "date": "Adopté le 12 décembre 2015 (COP21)",
+      "team": "196 parties (195 pays et l’Union européenne), sous l’égide de la CCNUCC (ONU)",
+      "description": "Le premier accord universel sur le climat : chaque pays fixe lui-même ses engagements pour réduire ses émissions de gaz à effet de serre.",
+      "problem": "Le réchauffement climatique causé par les gaz à effet de serre menace les écosystèmes et les sociétés humaines.",
+      "impact": "Un objectif commun : contenir le réchauffement nettement en dessous de 2 °C, en visant 1,5 °C. Les engagements sont revus tous les 5 ans.",
+      "before": "1997 — Protocole de Kyoto : seuls les pays industrialisés devaient réduire leurs émissions.",
+      "after": "2016 — Entrée en vigueur de l'accord, le 4 novembre."
+    },
+    "hywind": {
+      "name": "Hywind Scotland",
+      "date": "Mise en service le 18 octobre 2017",
+      "team": "Equinor (anciennement Statoil), avec Masdar",
+      "description": "Le premier parc éolien flottant au monde : 5 éoliennes de 6 MW montées sur des flotteurs et ancrées au fond de la mer, au large de l'Écosse.",
+      "problem": "Les éoliennes en mer classiques sont fixées au fond : impossible là où la mer est profonde, alors que les vents y sont les plus forts et réguliers.",
+      "impact": "Il ouvre l'éolien aux eaux profondes, qui couvrent la majorité des côtes du monde ; ses performances ont dépassé les prévisions.",
+      "before": "1991 — Vindeby (Danemark) : premier parc éolien en mer, fixé au fond.",
+      "after": "2023 — Hywind Tampen (Norvège), plus grand parc flottant, alimente des plateformes pétrolières en électricité."
+    },
+    "sylva": {
+      "name": "Sylva, robot de reforestation",
+      "date": "2034 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Un robot à six pattes qui analyse le sol, plante des graines d’espèces locales dans des capsules nutritives et revient arroser les jeunes pousses.",
+      "problem": "Les forêts disparaissent plus vite qu’on ne les replante, surtout sur les terrains pentus, brûlés ou difficiles d’accès.",
+      "impact": "Imaginé : des équipes de Sylva replantent des forêts variées, guidées par des écologues, là où l’humain peut difficilement aller.",
+      "before": "1977 — Wangari Maathai fonde le Green Belt Movement : des dizaines de millions d’arbres plantés à la main au Kenya.",
+      "after": "2034 (imaginé) — Les premiers Sylva reboisent des collines ravagées par les incendies."
+    },
+    "crispr": {
+      "name": "CRISPR-Cas9, les ciseaux génétiques",
+      "date": "Découvert en 2012 ; prix Nobel de chimie 2020",
+      "team": "Emmanuelle Charpentier et Jennifer Doudna",
+      "description": "Un outil emprunté au système immunitaire des bactéries : une molécule guide repère une séquence précise d'ADN, et la protéine Cas9 la coupe pour la modifier.",
+      "problem": "Modifier l'ADN était lent, coûteux et imprécis.",
+      "impact": "Une révolution dans les laboratoires du monde entier, de la recherche sur les maladies à l'agriculture.",
+      "before": "2003 — Fin du séquençage du génome humain : on sait lire l'ADN, pas encore le corriger facilement.",
+      "after": "2023 — Casgevy, premier traitement fondé sur CRISPR, autorisé contre la drépanocytose."
+    },
+    "mrna": {
+      "name": "Premier vaccin à ARNm contre la COVID-19",
+      "date": "11 décembre 2020 (autorisation d'urgence de la FDA)",
+      "team": "Pfizer et BioNTech",
+      "description": "Au lieu d'injecter un virus affaibli, on donne aux cellules une « recette », l'ARN messager, pour fabriquer une protéine du virus et entraîner le système immunitaire.",
+      "problem": "La pandémie de COVID-19 exigeait un vaccin efficace en un temps record.",
+      "impact": "Mis au point en moins d'un an, il a ouvert la voie aux vaccins à ARNm contre d'autres maladies.",
+      "before": "1796 — Edward Jenner réalise la première vaccination, contre la variole.",
+      "after": "2023 — Prix Nobel de médecine pour Katalin Karikó et Drew Weissman, pionniers de l’ARNm."
+    },
+    "rtss": {
+      "name": "Vaccin antipaludique RTS,S",
+      "date": "Recommandé par l'OMS le 6 octobre 2021",
+      "team": "GSK, avec l'ONG PATH et l'Organisation mondiale de la santé",
+      "description": "Le premier vaccin contre le paludisme, une maladie transmise par les moustiques ; il cible le parasite Plasmodium falciparum.",
+      "problem": "Le paludisme tue des centaines de milliers de personnes chaque année, surtout des enfants africains de moins de 5 ans.",
+      "impact": "Après un programme pilote au Ghana, au Kenya et au Malawi auprès de plus de 800 000 enfants, l'OMS recommande son usage dans les régions à risque.",
+      "before": "1897 — Ronald Ross montre que le paludisme est transmis par les moustiques.",
+      "after": "2023 — L'OMS recommande un second vaccin antipaludique, le R21/Matrix-M."
+    },
+    "asclepios": {
+      "name": "Asclépios, assistant médical personnel",
+      "date": "2036 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Une IA qui veille sur la santé de chacun grâce à un bracelet et à des capteurs discrets : elle repère les signaux faibles et prévient le médecin.",
+      "problem": "Beaucoup de maladies sont détectées trop tard, et les médecins manquent dans de nombreuses régions.",
+      "impact": "Imaginé : une prévention au quotidien et un suivi des maladies chroniques à la maison. La décision reste toujours au médecin et au patient.",
+      "before": "2018 — La FDA autorise un premier système d'IA capable de détecter seul une maladie de l'œil liée au diabète.",
+      "after": "2036 (imaginé) — Asclépios accompagne les patients chez eux, en lien avec leur médecin."
+    },
+    "kiva": {
+      "name": "Robots d'entrepôt Kiva",
+      "date": "Rachat par Amazon en mars 2012",
+      "team": "Kiva Systems, rachetée par Amazon pour 775 millions de dollars",
+      "description": "De petits robots orange se glissent sous les étagères et les apportent aux préparateurs de commandes : ce sont les rayons qui viennent à l’humain.",
+      "problem": "Dans les entrepôts géants, les employés parcouraient des kilomètres chaque jour pour aller chercher les articles.",
+      "impact": "Devenus Amazon Robotics, ces robots se comptent aujourd'hui par centaines de milliers dans les entrepôts.",
+      "before": "2003 — Fondation de Kiva Systems, près de Boston.",
+      "after": "2015 — Kiva Systems devient Amazon Robotics."
+    },
+    "atlas": {
+      "name": "Robot humanoïde Atlas",
+      "date": "Présenté le 11 juillet 2013",
+      "team": "Boston Dynamics, pour la DARPA (agence de recherche du ministère américain de la Défense)",
+      "description": "Un robot humanoïde de 1,88 m conçu pour le DARPA Robotics Challenge : marcher sur des décombres, ouvrir des portes, utiliser des outils.",
+      "problem": "Après la catastrophe de Fukushima (2011), il fallait des robots capables d'intervenir là où l'humain est en danger.",
+      "impact": "Une référence pour la marche des robots ; ses successeurs courent, sautent et font même des saltos.",
+      "before": "2000 — ASIMO, de Honda, marche sur deux jambes.",
+      "after": "2024 — Boston Dynamics dévoile un nouvel Atlas entièrement électrique."
+    },
+    "waymo": {
+      "name": "Waymo One sans conducteur",
+      "date": "Ouvert au public le 8 octobre 2020 (Phoenix)",
+      "team": "Waymo (issue du projet de voiture autonome lancé par Google en 2009)",
+      "description": "Un service de taxis entièrement autonomes, sans personne au volant : la voiture perçoit son environnement grâce à des lidars, des radars et des caméras.",
+      "problem": "Les accidents de la route tuent environ 1,2 million de personnes par an, en grande partie à cause d’erreurs humaines.",
+      "impact": "Le premier service public de taxis sans conducteur de sécurité, étendu ensuite à d’autres villes américaines.",
+      "before": "2004 — DARPA Grand Challenge : aucun véhicule autonome ne termine la course dans le désert.",
+      "after": "2024 — Le service est ouvert à tous à San Francisco."
+    },
+    "ruche": {
+      "name": "La Ruche, essaim de drones de secours",
+      "date": "2037 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Des dizaines de petits drones coopèrent comme des abeilles : ils cartographient une zone sinistrée, repèrent les victimes à leur chaleur et livrent eau et trousses de secours.",
+      "problem": "Après un séisme ou une inondation, les premières heures sont décisives et l'accès au terrain est souvent bloqué.",
+      "impact": "Imaginé : les secouristes savent en quelques minutes où intervenir en priorité, sans risquer leur vie.",
+      "before": "2016 — Zipline commence à livrer des poches de sang par drone au Rwanda.",
+      "after": "2037 (imaginé) — La Ruche intervient après un séisme, en appui des équipes de secours."
+    },
+    "iphone": {
+      "name": "iPhone",
+      "date": "Présenté le 9 janvier 2007",
+      "team": "Apple, présentation par Steve Jobs à la Macworld de San Francisco",
+      "description": "Un téléphone, un baladeur et un navigateur internet réunis dans un seul appareil, piloté au doigt sur un écran tactile multipoint.",
+      "problem": "Les téléphones de l'époque avaient des claviers physiques et un accès à internet très limité.",
+      "impact": "Il a popularisé le smartphone tactile ; avec l'App Store, il a fait naître l'économie des applications.",
+      "before": "1994 — IBM Simon, premier téléphone à écran tactile.",
+      "after": "2008 — Ouverture de l'App Store et premiers téléphones Android."
+    },
+    "fiveg": {
+      "name": "Premiers réseaux 5G commerciaux",
+      "date": "3 avril 2019 (Corée du Sud et États-Unis)",
+      "team": "Opérateurs sud-coréens et américains (dont Verizon), avec des équipementiers comme Ericsson",
+      "description": "La cinquième génération de réseaux mobiles : des débits bien plus élevés, un temps de réponse très court et des milliers d’objets connectés par zone.",
+      "problem": "La 4G saturait face à l’explosion de la vidéo et des objets connectés.",
+      "impact": "Une base pour les villes intelligentes, l’industrie connectée et la télémédecine.",
+      "before": "2009 — Premiers réseaux 4G commerciaux, à Stockholm et à Oslo.",
+      "after": "Années 2030 — Les chercheurs préparent déjà la 6G."
+    },
+    "starlink": {
+      "name": "Premiers satellites Starlink",
+      "date": "60 satellites lancés le 23 mai 2019",
+      "team": "SpaceX",
+      "description": "Une constellation de satellites en orbite basse, à quelques centaines de kilomètres d'altitude, pour apporter internet haut débit partout sur Terre.",
+      "problem": "Des milliards de personnes n'ont pas d'accès fiable à internet, notamment dans les zones rurales et isolées.",
+      "impact": "Internet arrive dans des régions isolées, mais la constellation soulève aussi des questions : encombrement de l’orbite et gêne pour les astronomes.",
+      "before": "1962 — Telstar, premier satellite à relayer la télévision entre deux continents.",
+      "after": "Années 2020 — Plusieurs milliers de satellites Starlink en orbite."
+    },
+    "helios": {
+      "name": "Helios City, ville autonome en énergie",
+      "date": "2046 (projection)",
+      "team": "Projection imaginée par l'équipe VIKINGS",
+      "description": "Une ville où les toits, les fenêtres et les routes produisent de l’énergie, stockée dans des batteries de quartier et partagée par un réseau intelligent.",
+      "problem": "Les villes consomment environ les deux tiers de l'énergie mondiale et émettent la majorité du CO₂.",
+      "impact": "Imaginé : zéro émission, un air pur, des rues rendues aux piétons et à la nature.",
+      "before": "2006 — Lancement de Masdar City (Abou Dhabi), projet de ville durable.",
+      "after": "2046 (imaginé) — Helios City produit plus d'énergie qu'elle n'en consomme."
+    }
+  },
+  "centerpiece": {
+    "space": {
+      "title": "Système solaire",
+      "hint": "Touchez une planète ou le Soleil pour découvrir son exploration."
+    },
+    "green": {
+      "title": "Planète interactive",
+      "hint": "Comparez la planète polluée et la planète durable, puis touchez une solution.",
+      "modesLabel": "État de la planète",
+      "modes": {
+        "polluted": "Polluée",
+        "sustainable": "Durable"
+      }
+    },
+    "medical": {
+      "title": "Corps humain holographique",
+      "hint": "Touchez une partie du corps pour voir les innovations associées."
+    },
+    "robotics": {
+      "title": "Robot de démonstration",
+      "hint": "Touchez une zone du robot pour comprendre comment il fonctionne."
+    },
+    "civilization": {
+      "title": "Ville du futur",
+      "hint": "Touchez un bâtiment pour découvrir les technologies utilisées."
+    }
+  },
+  "hotspots": {
+    "space": {
+      "sun": {
+        "title": "Le Soleil",
+        "text": "Notre étoile. La sonde Parker Solar Probe, lancée en 2018, est l'objet humain qui s'en est le plus approché, à travers sa couronne."
+      },
+      "mercury": {
+        "title": "Mercure",
+        "text": "La planète la plus proche du Soleil. La mission européenne et japonaise BepiColombo, lancée en 2018, a été envoyée pour l’étudier."
+      },
+      "venus": {
+        "title": "Vénus",
+        "text": "Une atmosphère épaisse de CO₂ et plus de 460 °C en surface : un effet de serre emballé qui aide à comprendre le climat."
+      },
+      "earth": {
+        "title": "La Terre",
+        "text": "Notre planète. Depuis novembre 2000, la Station spatiale internationale est habitée en permanence au-dessus de nos têtes."
+      },
+      "mars": {
+        "title": "Mars",
+        "text": "Curiosity (2012) et Perseverance (2021) parcourent sa surface ; en 2021, l'hélicoptère Ingenuity y a réalisé le premier vol motorisé sur une autre planète."
+      },
+      "jupiter": {
+        "title": "Jupiter",
+        "text": "La plus grande planète. La sonde Juno l'étudie depuis 2016, et Europa Clipper, lancée en 2024, part explorer sa lune Europe."
+      },
+      "saturn": {
+        "title": "Saturne",
+        "text": "Ses anneaux sont faits de glace et de roche. La sonde Cassini l’a étudiée de 2004 à 2017 et a déposé le module Huygens sur sa lune Titan."
+      },
+      "uranus": {
+        "title": "Uranus",
+        "text": "Une géante de glace qui tourne couchée sur le côté. Seule la sonde Voyager 2 l’a survolée, en 1986."
+      },
+      "neptune": {
+        "title": "Neptune",
+        "text": "Les vents les plus rapides du système solaire. Survolée par Voyager 2 en 1989 ; le télescope James Webb a photographié ses anneaux en 2022."
+      }
+    },
+    "green": {
+      "solar": {
+        "title": "Énergie solaire",
+        "text": "Le coût de l'électricité photovoltaïque a baissé de près de 90 % entre 2010 et 2020. Impact : une électricité propre, produite au plus près des besoins."
+      },
+      "wind": {
+        "title": "Éolien en mer",
+        "text": "Posées ou flottantes comme Hywind, les éoliennes en mer captent des vents forts et réguliers. Impact : une électricité sans émission de CO₂."
+      },
+      "forest": {
+        "title": "Forêts",
+        "text": "Les forêts absorbent une grande partie du CO₂ émis par l'humanité. Impact : les protéger et les restaurer freine le réchauffement et préserve la biodiversité."
+      },
+      "ocean": {
+        "title": "Océans",
+        "text": "Des millions de tonnes de plastique arrivent chaque année dans l'océan. Impact : collecter les déchets et surtout réduire le plastique à la source protège la vie marine."
+      },
+      "mobility": {
+        "title": "Mobilité douce",
+        "text": "Transports en commun, vélo et véhicules électriques. Impact : moins d'émissions et un air plus sain dans les villes."
+      }
+    },
+    "medical": {
+      "brain": {
+        "title": "Cerveau — interfaces neuronales",
+        "text": "Des implants cérébraux permettent déjà à des personnes paralysées de contrôler un curseur ou un bras robotisé par la pensée."
+      },
+      "eye": {
+        "title": "Yeux — IA de diagnostic",
+        "text": "Des algorithmes analysent des photos du fond de l'œil pour détecter une maladie liée au diabète ; la FDA a autorisé un premier système autonome en 2018."
+      },
+      "heart": {
+        "title": "Cœur — implants miniatures",
+        "text": "Des stimulateurs cardiaques sans fil, de la taille d’une grosse gélule, sont implantés directement dans le cœur."
+      },
+      "arm": {
+        "title": "Bras — prothèses bioniques",
+        "text": "Des prothèses pilotées par les signaux électriques des muscles ; certaines redonnent même une sensation de toucher."
+      },
+      "dna": {
+        "title": "ADN — génomique",
+        "text": "Lire un génome humain a coûté des milliards de dollars en 2003, quelques centaines aujourd'hui ; CRISPR permet de corriger certaines mutations."
+      }
+    },
+    "robotics": {
+      "head": {
+        "title": "Tête — capteurs",
+        "text": "Caméras, lidar et centrale inertielle donnent au robot une perception 3D de son environnement et de sa propre position."
+      },
+      "arm": {
+        "title": "Bras — actionneurs",
+        "text": "Des moteurs électriques et des réducteurs à chaque articulation, comme les bras industriels qui assemblent des voitures depuis Unimate, en 1961."
+      },
+      "hand": {
+        "title": "Main — préhension",
+        "text": "Des capteurs de force permettent de saisir un objet fragile ; les « cobots » travaillent ainsi à côté des humains en sécurité."
+      },
+      "core": {
+        "title": "Torse — énergie et calcul",
+        "text": "Batteries et ordinateur embarqué : le robot recalcule son équilibre des centaines de fois par seconde."
+      },
+      "legs": {
+        "title": "Jambes — locomotion",
+        "text": "La marche dynamique garde l’équilibre sur un sol accidenté ou dans un escalier, là où les roues échouent."
+      }
+    },
+    "civilization": {
+      "tower": {
+        "title": "Tour en bois — architecture",
+        "text": "Des immeubles en bois massif et des façades végétalisées stockent du carbone au lieu d'en émettre et rafraîchissent la ville."
+      },
+      "transit": {
+        "title": "Gare — transports",
+        "text": "Métros automatiques sans conducteur et trains à sustentation magnétique, comme le maglev de Shanghai, en service depuis 2004."
+      },
+      "school": {
+        "title": "École — éducation",
+        "text": "Classes connectées, réalité virtuelle et tuteurs numériques : apprendre partout, à son rythme, avec l'enseignant au centre."
+      },
+      "farm": {
+        "title": "Ferme verticale — alimentation",
+        "text": "Des cultures en étages éclairées par LED, au cœur de la ville, qui consomment beaucoup moins d'eau que les champs."
+      },
+      "energy": {
+        "title": "Réseau intelligent — énergie",
+        "text": "Panneaux solaires, batteries de quartier et compteurs connectés équilibrent en temps réel la production et la consommation."
+      }
     }
   }
 }

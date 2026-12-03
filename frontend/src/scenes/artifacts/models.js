@@ -1,7 +1,15 @@
 import { AttentionSculpture } from './AttentionSculpture'
 import { BabelEarpiece } from './BabelEarpiece'
+import { BlackHole } from './BlackHole'
 import { ChatHologram } from './ChatHologram'
+import { FloatingTurbine } from './FloatingTurbine'
 import { GoBoard } from './GoBoard'
+import { OceanBarrier } from './OceanBarrier'
+import { ParisAccord } from './ParisAccord'
+import { Rover } from './Rover'
+import { SeleneHabitat } from './SeleneHabitat'
+import { SylvaRobot } from './SylvaRobot'
+import { WebbTelescope } from './WebbTelescope'
 
 /**
  * 3D models of the exhibited objects, by key (see data/artifacts.js).
@@ -13,4 +21,14 @@ export const MODELS = {
   attention: AttentionSculpture,
   chat: ChatHologram,
   babel: BabelEarpiece,
+  // Hall 02 — Space
+  rover: Rover,
+  blackHole: BlackHole,
+  webb: WebbTelescope,
+  selene: SeleneHabitat,
+  // Hall 03 — Green Planet
+  oceanCleanup: OceanBarrier,
+  paris: ParisAccord,
+  hywind: FloatingTurbine,
+  sylva: SylvaRobot,
 }

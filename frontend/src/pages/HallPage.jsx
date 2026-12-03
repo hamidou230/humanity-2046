@@ -19,9 +19,6 @@ import NotFoundPage from './NotFoundPage'
 // Three.js is only downloaded when a hall is actually visited in 3D.
 const HallExperience = lazy(() => import('../components/museum/HallExperience'))
 
-/** Halls that already have their walkable 3D scene (see HallExperience). */
-const WALKABLE_HALLS = new Set(['ai'])
-
 /** 2D hall: header + list of objects with their cards (no WebGL, by choice, or 3D failure). */
 function Hall2D({ hall, notice }) {
   const { t } = useI18n()
@@ -43,7 +40,7 @@ function Hall2D({ hall, notice }) {
           <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
           {t('nav.lobby')}
         </Button>
-        {webglAvailable && !notice && WALKABLE_HALLS.has(hall.id) && (
+        {webglAvailable && !notice && hall.walkable && (
           <Button variant="ghost" size="sm" onClick={() => setView3D(true)}>
             <Box size={14} aria-hidden="true" />
             {t('lobby.view3d')}
@@ -60,6 +57,26 @@ function Hall2D({ hall, notice }) {
         <GlassPanel className="mt-12 p-8 text-center">
           <p className="text-ink-dim">{t('pages.underConstruction')}</p>
         </GlassPanel>
+      )}
+
+      {hall.hotspots && (
+        <section className="mt-12">
+          <h2 className="font-tech text-xs uppercase tracking-[0.3em] text-ink-dim">
+            {t('hall.interactive')} — {t(`centerpiece.${hall.id}.title`)}
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {hall.hotspots.map((id) => (
+              <li key={id}>
+                <GlassPanel className="h-full p-4">
+                  <h3 className="font-display font-semibold" style={{ color: hall.accent }}>
+                    {t(`hotspots.${hall.id}.${id}.title`)}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-dim">{t(`hotspots.${hall.id}.${id}.text`)}</p>
+                </GlassPanel>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <AnimatePresence>
@@ -82,7 +99,7 @@ export default function HallPage() {
   }, [hall, markHallVisited])
 
   if (!hall) return <NotFoundPage />
-  if (!view3D || !WALKABLE_HALLS.has(hall.id)) return <Hall2D hall={hall} />
+  if (!view3D || !hall.walkable) return <Hall2D hall={hall} />
 
   return (
     <ErrorBoundary fallback={<Hall2D hall={hall} notice={t('hall.fallback3d')} />}>

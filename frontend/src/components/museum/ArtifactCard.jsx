@@ -142,10 +142,15 @@ export function ArtifactCard({ artifact, accent, onClose }) {
           {artifact.source && (
             <p className="text-xs text-ink-dim">
               {t('artifact.source')} :{' '}
-              <a href={artifact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-neon underline-offset-2 hover:underline">
-                {artifact.source.label}
-                <ExternalLink size={12} aria-hidden="true" />
-              </a>
+              {[artifact.source, artifact.extraSource].filter(Boolean).map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && ' · '}
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-neon underline-offset-2 hover:underline">
+                    {source.label}
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </span>
+              ))}
             </p>
           )}
         </div>

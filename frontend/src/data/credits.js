@@ -7,8 +7,7 @@ import { ARTIFACTS } from './artifacts'
 /** Sources of the historical objects exhibited in the halls (§9.3). */
 const SOURCES = Object.values(ARTIFACTS)
   .flat()
-  .filter((artifact) => artifact.source)
-  .map((artifact) => ({ name: artifact.source.label, license: String(artifact.year), url: artifact.source.url }))
+  .flatMap((artifact) => [artifact.source, artifact.extraSource].filter(Boolean).map((source) => ({ name: source.label, license: String(artifact.year), url: source.url })))
 
 export const CREDITS = {
   sources: SOURCES,
