@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ExternalLink, Landmark, Lightbulb, Sparkles, Telescope, Users } from 'lucide-react'
+import { useProgress } from '../app/ProgressContext'
 import { useSettings } from '../app/SettingsContext'
 import { findArtifact } from '../data/artifacts'
 import { findHall } from '../data/halls'
@@ -225,6 +226,11 @@ export default function TimeMachinePage() {
   const lowPower = useMemo(() => (navigator.hardwareConcurrency ?? 8) <= 2, [])
   const opened = openArtifactId ? findArtifact(openArtifactId) : null
   const go = (next) => setIndex(Math.min(YEARS.length - 1, Math.max(0, next)))
+  // Museum Passport: each year visited counts for the « Voyageur du temps » badge.
+  const { trackYear } = useProgress()
+  useEffect(() => {
+    trackYear(entry.year)
+  }, [entry.year, trackYear])
 
   return (
     <div className="relative">

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { CalendarDays, ExternalLink, Lightbulb, Sparkles, TrendingUp, Users, X, Dices } from 'lucide-react'
+import { useProgress } from '../../app/ProgressContext'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
 import { Button } from '../common/Button'
@@ -44,6 +45,11 @@ export function ExhibitDialog({ exhibit, onClose }) {
   const { t } = useI18n()
   const key = `exhibition.items.${exhibit.id}`
   const { accent } = exhibit
+  // Museum Passport: stories read count for the « Esprit du hasard » badge.
+  const { trackExhibit } = useProgress()
+  useEffect(() => {
+    trackExhibit(exhibit.id)
+  }, [exhibit.id, trackExhibit])
 
   useEffect(() => {
     const onKey = (event) => event.key === 'Escape' && onClose()

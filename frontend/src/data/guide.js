@@ -2,6 +2,7 @@ import { ARTIFACTS, artifactsOf } from './artifacts'
 import { HALLS, findHall } from './halls'
 import { EXHIBITS } from './exhibition'
 import { MEMORIES } from './memoryCrisis'
+import { nextBadge } from './passport'
 
 /**
  * NOVA, the scripted virtual guide (EF-09, decision: option A).
@@ -46,7 +47,7 @@ export function questionsFor(context, t) {
     list.push({ id: 'exhibitStory', label: t('guide.q.exhibitStory') })
   }
   if (context.kind === 'timeMachine') list.push({ id: 'timeMachine', label: t('guide.q.timeMachine') })
-  for (const id of ['where', 'mission', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
+  for (const id of ['where', 'mission', 'badges', 'surprise', 'controls', 'real', 'about']) list.push({ id, label: t(`guide.q.${id}`) })
   return list
 }
 
@@ -56,9 +57,10 @@ const allArtifacts = () => Object.entries(ARTIFACTS).flatMap(([hallId, list]) =>
  * Answer to a question: `{ text, badge?, actions: [{ label, to }] }`.
  * `options.visitedHalls`: ids already visited; `options.touch`: phone controls;
  * `options.random`: () => [0, 1) (injected so tests are deterministic);
- * `options.crisis`: `{ started, saved }` of the Memory Crisis.
+ * `options.crisis`: `{ started, saved }` of the Memory Crisis;
+ * `options.visit`: the Museum Passport state (hooks/usePassport.js).
  */
-export function answer(question, context, t, { visitedHalls = [], touch = false, random = Math.random, crisis = { started: false, saved: [] } } = {}) {
+export function answer(question, context, t, { visitedHalls = [], touch = false, random = Math.random, crisis = { started: false, saved: [] }, visit = null } = {}) {
   const hallAction = (hallId) => ({ label: t('guide.actions.goHall', { hall: t(`halls.${hallId}.name`) }), to: `/hall/${hallId}` })
   switch (question.id) {
     case 'where': {
@@ -90,6 +92,18 @@ export function answer(question, context, t, { visitedHalls = [], touch = false,
           hall: t(`halls.${first.hallId}.name`),
         }),
         actions: [...(first.hallId === context.hallId ? [] : [hallAction(first.hallId)]), missionAction],
+      }
+    }
+    // Museum Passport (EF-13): the next badge to earn.
+    case 'badges': {
+      const passportAction = { label: t('guide.actions.goPassport'), to: '/passport' }
+      const state = visit ?? { visitedHalls, years: [], artifacts: [], exhibits: [], novaAsked: true, savedMemories: crisis.saved }
+      const badge = nextBadge(state)
+      if (!badge) return { text: t('guide.a.badgesDone'), actions: [passportAction] }
+      const key = `passport.badges.${badge.id}`
+      return {
+        text: t('guide.a.badgeNext', { name: t(`${key}.name`), hint: t(`${key}.hint`, { goal: badge.goal }), current: badge.current, goal: badge.goal }),
+        actions: [...(badge.to && badge.to !== '/lobby' ? [{ label: t('guide.actions.earnBadge'), to: badge.to }] : []), passportAction],
       }
     }
     case 'controls':

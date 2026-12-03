@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, CalendarDays, CheckCircle2, ExternalLink, RotateCcw, ScrollText, Sparkles, Target, TrendingUp, Users, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useMemoryCrisis } from '../../app/MemoryCrisisContext'
+import { useProgress } from '../../app/ProgressContext'
 import { useSettings } from '../../app/SettingsContext'
 import { findMemory } from '../../data/memoryCrisis'
 import { useI18n } from '../../i18n/I18nContext'
@@ -110,6 +111,11 @@ export function ArtifactCard({ artifact, accent, onClose }) {
   const corrupted = crisis.isCorrupted(artifact.id)
   const integrity = crisis.integrity(artifact.id)
   const [challengeOpen, setChallengeOpen] = useState(false)
+  // Museum Passport: objects looked at count for the « Curieux » badge.
+  const { trackArtifact } = useProgress()
+  useEffect(() => {
+    trackArtifact(artifact.id)
+  }, [artifact.id, trackArtifact])
 
   useEffect(() => {
     // While a challenge is open, Escape closes the challenge only.

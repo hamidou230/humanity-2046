@@ -684,7 +684,8 @@
       "mission": "Help me with the mission",
       "exhibition": "What is the temporary exhibition?",
       "exhibitionIntro": "What is this exhibition about?",
-      "exhibitStory": "Tell me a random story"
+      "exhibitStory": "Tell me a random story",
+      "badges": "Which badge am I missing?"
     },
     "a": {
       "where": "I suggest the {hall} hall: {tagline}.",
@@ -703,7 +704,9 @@
       "missionLeft": "{count} memory(ies) still to save: {list}. Start with the {hall} hall. In each challenge, tap \"NOVA’s help\" if you get stuck.",
       "missionDone": "All six memories are saved, well done! The museum owes you its memory.",
       "exhibition": "The exhibition “Inventions born by chance” tells {count} stories: {real} true ones, with their sources, and {imagined} imagined for 2036 and 2046. What they share: an accident or a failure that someone looked at differently.",
-      "exhibitStory": "{name} — {date}. The accident: {accident} What it changed: {impact}"
+      "exhibitStory": "{name} — {date}. The accident: {accident} What it changed: {impact}",
+      "badgeNext": "Next badge: “{name}” ({current}/{goal}). {hint}",
+      "badgesDone": "You have earned every badge, well done! Your passport is complete."
     },
     "actions": {
       "goHall": "Go to the {hall} hall",
@@ -711,7 +714,9 @@
       "goLobby": "Back to the lobby",
       "goMission": "See the mission",
       "goExhibition": "Visit the exhibition",
-      "readStory": "Read the story"
+      "readStory": "Read the story",
+      "goPassport": "See my passport",
+      "earnBadge": "Let's go"
     },
     "voiceOn": "Voice on — tap to mute",
     "voiceOff": "Voice off — tap to hear NOVA",
@@ -876,5 +881,56 @@
       }
     },
     "signShort": "Exhibition"
+  },
+  "passport": {
+    "title": "Museum Passport",
+    "lead": "Your visit log: halls discovered, badges earned, memories saved and your progress.",
+    "progress": "Visit {percent}% complete",
+    "privacy": "Your progress stays on this device. No personal data is asked for or sent.",
+    "stats": {
+      "halls": "Halls",
+      "badges": "Badges",
+      "memories": "Memories",
+      "objects": "Cards read"
+    },
+    "stamps": "Halls discovered",
+    "visited": "visited",
+    "notVisited": "to discover",
+    "badgesTitle": "Badges",
+    "earn": "Earn it",
+    "memories": "Memories collected",
+    "memoriesNone": "No memory saved yet.",
+    "reset": "Start the visit again",
+    "resetConfirm": "Erase all progress (halls, badges, memories) on this device?",
+    "resetYes": "Yes, erase everything",
+    "resetNo": "Cancel",
+    "unlocked": "Badge unlocked!",
+    "see": "See my passport",
+    "badges": {
+      "explorer": {
+        "name": "Explorer",
+        "hint": "Visit the 6 halls of the museum."
+      },
+      "timeTraveler": {
+        "name": "Time traveller",
+        "hint": "Visit the 5 years of the Time Machine."
+      },
+      "guardian": {
+        "name": "Memory guardian",
+        "hint": "Save the 6 memories of the memory mission."
+      },
+      "curious": {
+        "name": "Curious mind",
+        "hint": "Open the cards of {goal} museum objects."
+      },
+      "serendipity": {
+        "name": "Spirit of chance",
+        "hint": "Read 3 stories of the temporary exhibition."
+      },
+      "novaFriend": {
+        "name": "Friend of NOVA",
+        "hint": "Ask the guide NOVA a question."
+      }
+    }
   }
 }

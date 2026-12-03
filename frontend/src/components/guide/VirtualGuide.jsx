@@ -7,6 +7,7 @@ import { useProgress } from '../../app/ProgressContext'
 import { useSettings } from '../../app/SettingsContext'
 import { answer, greeting, guideContext, questionsFor } from '../../data/guide'
 import { useI18n } from '../../i18n/I18nContext'
+import { usePassport } from '../../hooks/usePassport'
 import { useSpeech } from '../../hooks/useSpeech'
 import { DURATION, EASE } from '../../animations/tokens'
 import { readStorage, writeStorage } from '../../utils/storage'
@@ -78,8 +79,10 @@ function TypeText({ text, instant, onDone }) {
 export function VirtualGuide({ hidden = false }) {
   const { t, lang } = useI18n()
   const { reducedMotion } = useSettings()
-  const { visitedHalls } = useProgress()
+  const progress = useProgress()
+  const { visitedHalls } = progress
   const crisis = useMemoryCrisis()
+  const { visit } = usePassport()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const context = useMemo(() => guideContext(pathname), [pathname])
@@ -154,8 +157,9 @@ export function VirtualGuide({ hidden = false }) {
   }
 
   const ask = (question) => {
+    progress.trackNova() // Museum Passport: « Ami de NOVA » badge
     // The random pick is made now and stored, so the message never changes afterwards.
-    const reply = { from: 'guide', question, context, snapshot: { visitedHalls, pick: randomPick(), crisis: { started: crisis.started, saved: crisis.saved } } }
+    const reply = { from: 'guide', question, context, snapshot: { visitedHalls, pick: randomPick(), crisis: { started: crisis.started, saved: crisis.saved }, visit: { ...visit, novaAsked: true } } }
     push({ from: 'visitor', question, context }, reply)
     say(render(reply).text)
   }
@@ -190,6 +194,7 @@ export function VirtualGuide({ hidden = false }) {
       touch,
       random: () => message.snapshot.pick,
       crisis: message.snapshot.crisis,
+      visit: message.snapshot.visit,
     })
   }
   const labelOf = (question, ctx) => questionsFor(ctx, t).find((q) => q.id === question.id && q.artifactId === question.artifactId)?.label
