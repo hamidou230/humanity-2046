@@ -66,7 +66,8 @@
   "content": {
     "historical": "Historique documenté",
     "verifiable": "Évolution vérifiable",
-    "fiction": "Projection imaginée"
+    "fiction": "Projection imaginée",
+    "visitor": "Idée imaginée par un visiteur"
   },
   "pages": {
     "lobbyTitle": "Le Hall du musée",
@@ -670,7 +671,8 @@
       "hall": "Vous êtes dans la salle {hall}. {tagline}. Approchez-vous d’un objet pour ouvrir sa fiche.",
       "timeMachine": "Choisissez une année sur le cadran : la ville change avec elle. Attention, 2036 et 2046 sont imaginées !",
       "other": "Je suis NOVA, votre guide. Touchez-moi si vous voulez une idée de visite.",
-      "exhibition": "Bienvenue dans l'exposition temporaire ! Ici, des inventions sont nées d'un accident, d'une erreur ou d'un échec. Touchez une histoire pour la lire."
+      "exhibition": "Bienvenue dans l'exposition temporaire ! Ici, des inventions sont nées d'un accident, d'une erreur ou d'un échec. Touchez une histoire pour la lire.",
+      "lab": "Bienvenue au Future Lab ! Décris un problème, imagine l'invention qui le résout, et envoie-la dans la galerie : tous les visiteurs pourront la voir."
     },
     "q": {
       "where": "Où aller ensuite ?",
@@ -955,5 +957,57 @@
     "serial": "N° de certificat",
     "progress": "Visite",
     "alt": "Certificat HUMANITY 2046 – Official Explorer, décerné à {name}"
+  },
+  "lab": {
+    "title": "Le laboratoire des inventions de demain",
+    "lead": "Quel problème voudrais-tu résoudre d'ici 2046 ? Imagine l'invention, donne-lui un nom, explique comment elle marche… et partage-la avec tous les visiteurs.",
+    "fields": {
+      "problem": "Le problème à résoudre",
+      "name": "Le nom de ton invention",
+      "description": "Ton invention en quelques mots",
+      "howItWorks": "Comment ça marche ?",
+      "author": "Ton pseudo"
+    },
+    "placeholders": {
+      "problem": "Ex. : les forêts brûlent de plus en plus souvent.",
+      "name": "Ex. : Sentinelle verte",
+      "description": "Ex. : un réseau de petits capteurs posés sur les arbres.",
+      "howItWorks": "Ex. : ils mesurent la chaleur et alertent les pompiers en quelques secondes.",
+      "author": "Ex. : Nova"
+    },
+    "optional": "facultatif",
+    "authorHelp": "Aucune autre donnée n'est demandée. Sans pseudo, l'idée est anonyme.",
+    "tooShort": "Au moins {min} caractères.",
+    "rules": "Ton idée sera visible par tous les visiteurs. Les mots inappropriés sont refusés, et chaque idée peut être signalée.",
+    "send": "Envoyer vers 2046",
+    "sending": "Envoi…",
+    "sent": "Ton invention est dans la galerie, merci !",
+    "preview": "Aperçu de ta carte",
+    "galleryLead": "Les idées imaginées par les visiteurs du musée.",
+    "sortLabel": "Trier les inventions",
+    "sort": {
+      "recent": "Les plus récentes",
+      "popular": "Les plus appréciées"
+    },
+    "loading": "Chargement de la galerie…",
+    "waking": "Le serveur se réveille… cela peut prendre jusqu'à une minute.",
+    "offline": "La galerie est indisponible pour le moment. Le reste du musée fonctionne normalement.",
+    "retry": "Réessayer",
+    "empty": "Aucune invention pour l'instant : sois le premier ou la première à en proposer une !",
+    "by": "Par {author}",
+    "anonymous": "un visiteur anonyme",
+    "like": "J'apprécie",
+    "liked": "Appréciée",
+    "report": "Signaler",
+    "reportConfirm": "Signaler cette idée ?",
+    "reportYes": "Oui",
+    "reportNo": "Non",
+    "reported": "Signalée, merci.",
+    "errors": {
+      "words": "Certains mots ne sont pas acceptés. Modifie le texte surligné et réessaie.",
+      "tooMany": "Tu as envoyé beaucoup de choses : attends quelques minutes avant de réessayer.",
+      "invalid": "Vérifie les champs surlignés.",
+      "offline": "Le serveur ne répond pas. Réessaie dans un instant."
+    }
   }
 }

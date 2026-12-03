@@ -13,6 +13,12 @@ const schema = z.object({
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   // Max API requests per IP per 15 minutes.
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
+  // Max contributions / likes / reports per IP per 15 minutes (Future Lab, Hall of Legacy).
+  WRITE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
+  // libSQL database: a local SQLite file in development, Turso in production
+  // (libsql://…). The token is a SECRET: only in .env or the host's dashboard.
+  DATABASE_URL: z.string().min(1).default('file:data/humanity-2046.db'),
+  DATABASE_AUTH_TOKEN: z.string().optional(),
 })
 
 export function loadConfig(source = process.env) {
@@ -31,5 +37,8 @@ export function loadConfig(source = process.env) {
       .filter(Boolean),
     logLevel: env.NODE_ENV === 'test' ? 'silent' : env.LOG_LEVEL,
     rateLimitMax: env.RATE_LIMIT_MAX,
+    writeLimitMax: env.WRITE_LIMIT_MAX,
+    // Tests always use a throw-away in-memory database.
+    database: { url: env.NODE_ENV === 'test' ? ':memory:' : env.DATABASE_URL, authToken: env.DATABASE_AUTH_TOKEN || undefined },
   }
 }
