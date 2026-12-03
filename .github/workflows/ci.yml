@@ -13,6 +13,8 @@ on:
   push:
     branches: [main, develop]
   pull_request:
+  # Lets the team re-run the checks by hand from the Actions tab.
+  workflow_dispatch:
 
 # A newer push on the same branch cancels the previous, now-useless run.
 concurrency:

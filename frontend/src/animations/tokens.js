@@ -45,6 +45,9 @@ export const pageVariants = {
     y: 0,
     filter: 'blur(0px)',
     transition: { duration: DURATION.page, ease: EASE.portal },
+    // Remove the filter once done: a lingering filter/transform would break
+    // position:fixed children (full-screen 3D scenes).
+    transitionEnd: { filter: 'none' },
   },
   exit: { opacity: 0, y: -12, filter: 'blur(6px)', transition: { duration: DURATION.ui, ease: EASE.inOut } },
 }

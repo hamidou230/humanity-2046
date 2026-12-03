@@ -35,6 +35,13 @@
 }
 
 @layer base {
+  /* Letter-spacing breaks the joining of Arabic letters: never apply it in RTL. */
+  [dir='rtl'] *,
+  [dir='rtl'] *::before,
+  [dir='rtl'] *::after {
+    letter-spacing: 0 !important;
+  }
+
   html {
     background: var(--color-void);
     color: var(--color-ink);
@@ -73,9 +80,217 @@
   .text-glow {
     text-shadow: 0 0 18px rgb(46 230 255 / 0.55);
   }
+
+  /* Artifact card frame: a glow that travels slowly around the border.
+     Set --accent on the element; the content sits on .card-frame-inner. */
+  .card-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1px;
+  }
+  .card-frame::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 62%, var(--accent) 78%, #ffffff 82%, var(--accent) 86%, transparent 100%);
+    animation: card-frame-spin 7s linear infinite;
+  }
+  .card-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .card-frame-inner {
+    border-radius: calc(1.5rem - 1px);
+    background: linear-gradient(160deg, #0d1736 0%, #070b19 55%, #05070f 100%);
+  }
+
+  /* Holographic grid behind the 3D viewer. */
+  .holo-grid {
+    background-color: #060914;
+    background-image:
+      radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      linear-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+  }
+
+  /* Imagined content (Time Machine 2036 / 2046): faint hologram scan lines. */
+  .holo-stripes {
+    background-image: repeating-linear-gradient(0deg, rgb(181 140 255 / 0.06) 0 1px, transparent 1px 4px);
+  }
+}
+
+/* Memory Crisis (EF-10): a fragmenting memory. The effect sits on top in a
+   separate layer and stays faint (--glitch from 0 to 1), so the text is
+   always readable. */
+.memory-glitch {
+  position: relative;
+}
+.memory-glitch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 95 122 / 0.07) 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, transparent 0 30%, rgb(46 230 255 / 0.08) 30% 31%, transparent 31% 68%, rgb(255 95 122 / 0.08) 68% 69%, transparent 69%);
+  opacity: calc(0.35 + var(--glitch, 0.5) * 0.65);
+  mix-blend-mode: screen;
+  animation: memory-bands 3.2s steps(6) infinite;
+}
+.memory-glitch-title {
+  text-shadow:
+    calc(var(--glitch, 0.5) * 2.5px) 0 rgb(255 95 122 / 0.55),
+    calc(var(--glitch, 0.5) * -2.5px) 0 rgb(46 230 255 / 0.55);
+  animation: memory-jitter 4s steps(1) infinite;
+}
+.memory-alert {
+  animation: memory-pulse 2.4s ease-in-out infinite;
+}
+@keyframes memory-bands {
+  0% { background-position: 0 0, 0 0; }
+  50% { background-position: 0 12px, 40px 0; }
+  100% { background-position: 0 0, -30px 0; }
+}
+@keyframes memory-jitter {
+  0%, 88%, 100% { transform: none; }
+  90% { transform: translateX(2px); }
+  94% { transform: translateX(-1px) skewX(-4deg); }
+}
+@keyframes memory-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgb(245 178 107 / 0); }
+  50% { box-shadow: 0 0 28px rgb(245 178 107 / 0.35); }
+}
+
+/* NOVA, the virtual guide: blinking eyes, talking mouth, turning ring. */
+.guide-eye,
+.guide-mouth,
+.guide-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.guide-eye {
+  animation: guide-blink 5s infinite;
+}
+.guide-mouth[data-speaking='true'] {
+  animation: guide-talk 0.26s ease-in-out infinite alternate;
+}
+.guide-ring {
+  animation: guide-spin 14s linear infinite;
+}
+@keyframes guide-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes guide-talk {
+  from { transform: scale(0.5, 1); }
+  to { transform: scale(1, 2.4); }
+}
+@keyframes guide-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes card-frame-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Temporary exhibition: animated line drawings (components/exhibition/ExhibitArt.jsx).
+   Without animation each drawing keeps a readable still state. */
+.xa-spin,
+.xa-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.xa-spin {
+  animation: guide-spin 26s linear infinite;
+}
+.xa-pulse {
+  animation: xa-pulse 2.8s ease-in-out infinite;
+}
+.xa-rise {
+  animation: xa-rise 3.6s ease-in-out infinite both;
+}
+.xa-trace {
+  stroke-dasharray: 260;
+  animation: xa-trace 3.2s ease-out infinite;
+}
+.xa-swap-a {
+  animation: xa-swap 6s ease-in-out infinite;
+}
+.xa-swap-b {
+  opacity: 0;
+  animation: xa-swap 6s ease-in-out -3s infinite;
+}
+.xa-eat {
+  animation: xa-eat 7s ease-in-out infinite;
+}
+.xa-orbit {
+  transform-box: view-box;
+  transform-origin: 100px 70px;
+  animation: guide-spin 6s linear infinite;
+}
+.xa-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: xa-wave 2.4s ease-out infinite;
+}
+
+@keyframes xa-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes xa-rise {
+  0% { transform: translateY(12px); opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes xa-trace {
+  0% { stroke-dashoffset: 260; }
+  65%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes xa-swap {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes xa-eat {
+  0%, 10% { stroke-dasharray: 300 0; }
+  60%, 75% { stroke-dasharray: 60 240; }
+  100% { stroke-dasharray: 300 0; }
+}
+@keyframes xa-wave {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(1.5) translateX(8px); }
 }
 
 /* Reduced motion: honoured from the OS setting AND from the in-app toggle. */
+/* Hall of Legacy: the digital wall and its floating notes */
+.legacy-wall {
+  background:
+    radial-gradient(circle at 20% 0%, rgb(46 230 255 / 0.08), transparent 55%),
+    radial-gradient(circle at 90% 100%, rgb(181 140 255 / 0.1), transparent 50%),
+    linear-gradient(rgb(46 230 255 / 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(46 230 255 / 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+    rgb(4 6 13 / 0.6);
+}
+.legacy-float {
+  animation: legacy-float 7s ease-in-out infinite;
+}
+@keyframes legacy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion='full']) *,
   html:not([data-motion='full']) *::before,

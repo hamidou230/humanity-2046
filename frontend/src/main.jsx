@@ -12,6 +12,10 @@ import './styles/index.css'
 
 import App from './App.jsx'
 import { AppProviders } from './app/AppProviders.jsx'
+import { wakeApi } from './services/api.js'
+
+// Wake the API (free hosting sleeps when idle) while the visitor watches the intro.
+wakeApi()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

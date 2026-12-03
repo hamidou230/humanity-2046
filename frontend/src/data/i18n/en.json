@@ -8,13 +8,15 @@
   "intro": {
     "enter": "ENTER THE MUSEUM",
     "skip": "Skip the introduction",
-    "pending": "The cinematic Time Portal sequence arrives in phase 3."
+    "countdown": "Time jump in",
+    "replay": "Replay the introduction"
   },
   "nav": {
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "lobby": "Back to the lobby",
+    "portal": "Replay the Time Portal",
     "halls": "The six halls",
     "timeMachine": "Time Machine",
     "futureLab": "Future Lab",
@@ -24,7 +26,10 @@
     "language": "Language",
     "reduceMotion": "Reduce motion",
     "fullMotion": "Enable animations",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "memory": "Memory mission",
+    "exhibition": "Temporary exhibition",
+    "certificate": "Certificate"
   },
   "status": {
     "server": "Contributions server",
@@ -33,17 +38,36 @@
     "checking": "checking…"
   },
   "halls": {
-    "ai": { "name": "Artificial Intelligence", "tagline": "The awakening of thinking machines" },
-    "space": { "name": "Space Exploration", "tagline": "Beyond our sky" },
-    "green": { "name": "Green Planet", "tagline": "Repairing our common home" },
-    "medical": { "name": "Medical Revolution", "tagline": "A new way to heal" },
-    "robotics": { "name": "Robotics & Automation", "tagline": "Machines by our side" },
-    "civilization": { "name": "Future Civilization", "tagline": "Cities and societies of tomorrow" }
+    "ai": {
+      "name": "Artificial Intelligence",
+      "tagline": "The awakening of thinking machines"
+    },
+    "space": {
+      "name": "Space Exploration",
+      "tagline": "Beyond our sky"
+    },
+    "green": {
+      "name": "Green Planet",
+      "tagline": "Repairing our common home"
+    },
+    "medical": {
+      "name": "Medical Revolution",
+      "tagline": "A new way to heal"
+    },
+    "robotics": {
+      "name": "Robotics & Automation",
+      "tagline": "Machines by our side"
+    },
+    "civilization": {
+      "name": "Future Civilization",
+      "tagline": "Cities and societies of tomorrow"
+    }
   },
   "content": {
     "historical": "Documented history",
     "verifiable": "Verifiable evolution",
-    "fiction": "Imagined projection"
+    "fiction": "Imagined projection",
+    "visitor": "Idea imagined by a visitor"
   },
   "pages": {
     "lobbyTitle": "The Museum Lobby",
@@ -51,15 +75,968 @@
     "hallLead": "Hall {number}",
     "explore": "Explore",
     "underConstruction": "This hall is under construction (phase 3).",
-    "timeMachineLead": "Travel between 2006, 2016, 2026, 2036 and 2046. Planned for phase 4.",
     "futureLabLead": "Propose the invention that will change 2046. Planned for phase 6.",
-    "legacyLead": "Leave a message for future generations. Planned for phase 6.",
     "passportLead": "Your progress, badges and explorer certificate. Planned for phase 6.",
     "creditsTitle": "Credits and sources",
     "creditsLead": "Every resource used is royalty-free; its licence is listed here.",
     "creditsFonts": "Fonts",
     "creditsLibraries": "Libraries",
     "notFoundTitle": "Unknown time coordinates",
-    "notFoundLead": "This page does not exist in any year."
+    "notFoundLead": "This page does not exist in any year.",
+    "creditsData": "Data and maps",
+    "creditsSources": "Sources of the exhibited objects",
+    "creditsExhibition": "Sources of the temporary exhibition"
+  },
+  "lobby": {
+    "progress": "Halls explored {count}/{total}",
+    "visited": "explored",
+    "pressE": "or press",
+    "close": "Close",
+    "directAccess": "Direct access to the halls",
+    "view2d": "View without 3D",
+    "view3d": "Explore the lobby in 3D",
+    "hintDesktop": "WASD or arrows to walk · drag to look · Shift to run",
+    "hintTouch": "Joystick to walk · drag to look",
+    "joystick": "Movement joystick",
+    "loading": "Opening the lobby",
+    "fallback3d": "3D could not start on this device: here is direct access to the six halls."
+  },
+  "artifact": {
+    "date": "Date",
+    "team": "Inventor / team",
+    "description": "Description",
+    "problem": "Problem solved",
+    "impact": "Impact",
+    "compare": "Before / after",
+    "before": "Before",
+    "after": "After",
+    "source": "Source",
+    "open": "Open the card",
+    "close": "Close the card",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view",
+    "viewerHint": "Drag to rotate · scroll or pinch to zoom",
+    "viewerLive": "Holographic preview",
+    "fictionNotice": "This object does not exist. It is a projection imagined by team VIKINGS, not a prediction.",
+    "noViewer": "The 3D preview is not available on this device.",
+    "exhibits": "Exhibits"
+  },
+  "hall": {
+    "loading": "Opening the hall…",
+    "hintDesktop": "WASD / arrows to walk · drag to look · walk up to an object",
+    "hintTouch": "Joystick to walk · drag to look · tap an object",
+    "exit": "Back to the lobby",
+    "exitPortal": "MAIN LOBBY",
+    "nearHint": "Open the card",
+    "fallback3d": "The 3D view could not start: here are the objects of this hall.",
+    "list": "List of objects",
+    "interactive": "Interactive experience",
+    "discover": "Explore",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "artifacts": {
+    "alphago": {
+      "name": "AlphaGo beats Lee Sedol",
+      "date": "9–15 March 2016, Seoul",
+      "team": "DeepMind (Google), team led by Demis Hassabis and David Silver",
+      "description": "The AlphaGo program plays five games against Lee Sedol, one of the best Go players in the world, and wins 4 games to 1. Its 37th move in game two, which no expert expected, became famous.",
+      "problem": "Go has more possible positions than there are atoms in the observable universe: computing everything is impossible. It needed a machine capable of a kind of \"intuition\".",
+      "impact": "AlphaGo combines neural networks and reinforcement learning (it trains by playing against itself). The same team later built AlphaFold, which predicts the 3D shape of proteins.",
+      "before": "1997 — Deep Blue (IBM) beats Garry Kasparov at chess, mostly through raw computing power.",
+      "after": "2016 — AlphaGo wins at Go by learning from millions of positions and from games played against itself."
+    },
+    "transformer": {
+      "name": "The Transformer architecture",
+      "date": "12 June 2017 (paper \"Attention Is All You Need\")",
+      "team": "Ashish Vaswani and 7 co-authors, Google Brain and Google Research",
+      "description": "A research paper proposes a new way to process language: the \"attention\" mechanism. The machine looks at every word of a sentence at once and finds which ones are related.",
+      "problem": "Earlier models (recurrent networks) read text word by word: they were slow to train and forgot the beginning of long sentences.",
+      "impact": "The Transformer is the basis of almost every large language model today (the \"T\" in GPT stands for Transformer) and of modern machine translation.",
+      "before": "Before 2017 — Recurrent networks read a sentence one word after another.",
+      "after": "2017 — The Transformer reads the whole sentence at once and computes the links between all the words."
+    },
+    "chatgpt": {
+      "name": "ChatGPT is launched",
+      "date": "30 November 2022",
+      "team": "OpenAI",
+      "description": "OpenAI opens a free conversational assistant to the public. You write to it in everyday language; it answers, explains, summarises, translates or helps write code.",
+      "problem": "Using artificial intelligence required technical skills. ChatGPT makes it available to everyone through a simple conversation.",
+      "impact": "More than one million people try it within five days. Generative AI enters schools, workplaces and public debate, with new questions: mistakes, copyright, cheating.",
+      "before": "1966 — ELIZA (Joseph Weizenbaum, MIT) imitates a psychotherapist with hand-written rules.",
+      "after": "2022 — ChatGPT generates its answers with a large language model trained on huge amounts of text."
+    },
+    "babel": {
+      "name": "Babel, the universal translator",
+      "date": "2038 (projection)",
+      "team": "Projection imagined by team VIKINGS",
+      "description": "A light earpiece translates every language in real time, even the rarest ones, keeping the tone and emotion of each person's voice.",
+      "problem": "More than 7,000 languages are spoken in the world: the language barrier still isolates millions of people.",
+      "impact": "Imagined: travel, study or get medical care anywhere without an interpreter, and save endangered languages by making them useful every day.",
+      "before": "2006 — Google Translate is launched and translates written text.",
+      "after": "2038 (imagined) — Babel translates speech live, in your ear, with no delay."
+    },
+    "curiosity": {
+      "name": "Curiosity rover",
+      "date": "5 August 2012 (Pacific time) — landing in Gale crater",
+      "team": "NASA / Jet Propulsion Laboratory (JPL)",
+      "description": "A car-sized mobile laboratory (nearly 900 kg), gently lowered onto Mars by a \"sky crane\" hanging from cables.",
+      "problem": "Finding out whether Mars could once have hosted life meant analysing its rocks on site.",
+      "impact": "Curiosity showed that Gale crater once held a lake with conditions suitable for microbial life. It has since driven more than 30 km.",
+      "before": "1997 — Sojourner, the first Mars rover, weighs barely 11 kg.",
+      "after": "2021 — Perseverance collects samples meant to return to Earth one day."
+    },
+    "blackhole": {
+      "name": "First image of a black hole (M87*)",
+      "date": "10 April 2019",
+      "team": "Event Horizon Telescope Collaboration (over 200 researchers)",
+      "description": "Eight radio telescopes around the planet, synchronised into an Earth-sized virtual telescope, imaged the shadow of the black hole at the heart of galaxy M87.",
+      "problem": "A black hole emits no light: none had ever been seen, only inferred.",
+      "impact": "A visual confirmation of the predictions of Einstein's general relativity, and a feat of worldwide cooperation.",
+      "before": "1915 — Einstein publishes general relativity, which predicts black holes.",
+      "after": "2022 — First image of Sagittarius A*, the black hole at the centre of our galaxy."
+    },
+    "webb": {
+      "name": "James Webb Space Telescope",
+      "date": "Launched 25 December 2021; first images 12 July 2022",
+      "team": "NASA, ESA (European Space Agency) and CSA (Canadian Space Agency)",
+      "description": "A 6.5 m golden mirror made of 18 hexagonal segments, shielded from the Sun by a tennis-court-sized sunshield, 1.5 million km from Earth.",
+      "problem": "Seeing the very first galaxies: their light, stretched by the expansion of the Universe, reaches us in the infrared.",
+      "impact": "It observes galaxies born a few hundred million years after the Big Bang and analyses the atmospheres of planets around other stars.",
+      "before": "1990 — Launch of the Hubble Space Telescope (2.4 m mirror).",
+      "after": "2022 — First images, including the deep field of galaxy cluster SMACS 0723."
+    },
+    "selene": {
+      "name": "Selene, lunar habitat",
+      "date": "2042 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "Domes 3D-printed from the Moon's own dust (regolith), where twelve astronauts live and work permanently.",
+      "problem": "Living far from Earth for good: radiation, extreme cold, and every piece of equipment brought by rocket.",
+      "impact": "Imagined: a permanent science base and a stopover towards Mars, making its own oxygen and water from the ice at the lunar poles.",
+      "before": "1969 — Apollo 11: first steps on the Moon, a moonwalk of about 2.5 hours.",
+      "after": "2042 (imagined) — Selene welcomes its first crew for a one-year mission."
+    },
+    "oceancleanup": {
+      "name": "The Ocean Cleanup",
+      "date": "Founded in 2013",
+      "team": "Non-profit organisation founded by Boyan Slat (Netherlands)",
+      "description": "U-shaped floating barriers, slowly towed by two ships, gather plastic at the surface; fixed barriers, the Interceptors, catch it in rivers.",
+      "problem": "Plastic waste piles up in the great ocean gyres, such as the Great Pacific Garbage Patch.",
+      "impact": "The organisation has already removed several million kilos of trash and aims to remove 90% of floating ocean plastic.",
+      "before": "1997 — Charles Moore reveals the scale of the Great Pacific Garbage Patch.",
+      "after": "2021 — System 002, the second-generation barrier, goes into service."
+    },
+    "parisagreement": {
+      "name": "Paris Climate Agreement",
+      "date": "Adopted 12 December 2015 (COP21)",
+      "team": "196 parties (195 countries and the European Union), under the UNFCCC (United Nations)",
+      "description": "The first universal climate agreement: each country sets its own commitments to cut its greenhouse gas emissions.",
+      "problem": "Global warming caused by greenhouse gases threatens ecosystems and human societies.",
+      "impact": "A shared goal: keep warming well below 2 °C, aiming for 1.5 °C. Commitments are reviewed every 5 years.",
+      "before": "1997 — Kyoto Protocol: only industrialised countries had to cut their emissions.",
+      "after": "2016 — The agreement enters into force on 4 November."
+    },
+    "hywind": {
+      "name": "Hywind Scotland",
+      "date": "Commissioned 18 October 2017",
+      "team": "Equinor (formerly Statoil), with Masdar",
+      "description": "The world's first floating wind farm: 5 turbines of 6 MW on floating structures moored to the seabed off Scotland.",
+      "problem": "Conventional offshore turbines are fixed to the seabed: impossible where the sea is deep, yet that is where winds are strongest and steadiest.",
+      "impact": "It opens wind power to deep waters, which line most of the world's coasts; its performance has beaten expectations.",
+      "before": "1991 — Vindeby (Denmark): the first offshore wind farm, fixed to the seabed.",
+      "after": "2023 — Hywind Tampen (Norway), the largest floating farm, powers oil platforms."
+    },
+    "sylva": {
+      "name": "Sylva, reforestation robot",
+      "date": "2034 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "A six-legged robot that analyses the soil, plants seeds of local species in nutrient pods and comes back to water the seedlings.",
+      "problem": "Forests disappear faster than they are replanted, especially on steep, burnt or hard-to-reach land.",
+      "impact": "Imagined: teams of Sylva robots, guided by ecologists, replant diverse forests where people can hardly go.",
+      "before": "1977 — Wangari Maathai founds the Green Belt Movement: tens of millions of trees planted by hand in Kenya.",
+      "after": "2034 (imagined) — The first Sylva robots reforest hills ravaged by wildfires."
+    },
+    "crispr": {
+      "name": "CRISPR-Cas9, the genetic scissors",
+      "date": "Discovered in 2012; Nobel Prize in Chemistry 2020",
+      "team": "Emmanuelle Charpentier and Jennifer Doudna",
+      "description": "A tool borrowed from bacteria's immune system: a guide molecule finds a precise DNA sequence, and the Cas9 protein cuts it so it can be changed.",
+      "problem": "Editing DNA was slow, expensive and imprecise.",
+      "impact": "A revolution in laboratories worldwide, from disease research to agriculture.",
+      "before": "2003 — The human genome is fully sequenced: we can read DNA, but not yet easily correct it.",
+      "after": "2023 — Casgevy, the first CRISPR-based treatment, is approved for sickle cell disease."
+    },
+    "mrna": {
+      "name": "First mRNA COVID-19 vaccine",
+      "date": "11 December 2020 (FDA emergency use authorization)",
+      "team": "Pfizer and BioNTech",
+      "description": "Instead of injecting a weakened virus, cells receive a \"recipe\", messenger RNA, to make a viral protein and train the immune system.",
+      "problem": "The COVID-19 pandemic called for an effective vaccine in record time.",
+      "impact": "Developed in under a year, it paved the way for mRNA vaccines against other diseases.",
+      "before": "1796 — Edward Jenner performs the first vaccination, against smallpox.",
+      "after": "2023 — Nobel Prize in Medicine for Katalin Karikó and Drew Weissman, mRNA pioneers."
+    },
+    "rtss": {
+      "name": "RTS,S malaria vaccine",
+      "date": "Recommended by WHO on 6 October 2021",
+      "team": "GSK, with the NGO PATH and the World Health Organization",
+      "description": "The first vaccine against malaria, a disease spread by mosquitoes; it targets the Plasmodium falciparum parasite.",
+      "problem": "Malaria kills hundreds of thousands of people each year, mostly African children under 5.",
+      "impact": "After a pilot programme in Ghana, Kenya and Malawi reaching over 800,000 children, WHO recommends its use in at-risk regions.",
+      "before": "1897 — Ronald Ross shows that malaria is spread by mosquitoes.",
+      "after": "2023 — WHO recommends a second malaria vaccine, R21/Matrix-M."
+    },
+    "asclepios": {
+      "name": "Asclepios, personal medical assistant",
+      "date": "2036 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "An AI that looks after everyone's health through a wristband and discreet sensors: it spots weak signals and alerts the doctor.",
+      "problem": "Many diseases are detected too late, and doctors are scarce in many regions.",
+      "impact": "Imagined: everyday prevention and home monitoring of chronic illness. The decision always stays with the doctor and the patient.",
+      "before": "2018 — The FDA authorises the first AI system able to detect a diabetes-related eye disease on its own.",
+      "after": "2036 (imagined) — Asclepios supports patients at home, in touch with their doctor."
+    },
+    "kiva": {
+      "name": "Kiva warehouse robots",
+      "date": "Acquired by Amazon in March 2012",
+      "team": "Kiva Systems, bought by Amazon for 775 million dollars",
+      "description": "Small orange robots slide under shelves and carry them to the pickers: the shelves come to the people.",
+      "problem": "In giant warehouses, workers walked kilometres every day to fetch items.",
+      "impact": "Renamed Amazon Robotics, these robots now number in the hundreds of thousands in Amazon's warehouses.",
+      "before": "2003 — Kiva Systems is founded near Boston.",
+      "after": "2015 — Kiva Systems becomes Amazon Robotics."
+    },
+    "atlas": {
+      "name": "Atlas humanoid robot",
+      "date": "Unveiled 11 July 2013",
+      "team": "Boston Dynamics, for DARPA (the US Defense research agency)",
+      "description": "A 1.88 m humanoid robot built for the DARPA Robotics Challenge: walking over rubble, opening doors, using tools.",
+      "problem": "After the Fukushima disaster (2011), robots were needed that could step in where humans are in danger.",
+      "impact": "A benchmark for robot walking; its successors run, jump and even do backflips.",
+      "before": "2000 — Honda's ASIMO walks on two legs.",
+      "after": "2024 — Boston Dynamics unveils a new, fully electric Atlas."
+    },
+    "waymo": {
+      "name": "Driverless Waymo One",
+      "date": "Opened to the public 8 October 2020 (Phoenix)",
+      "team": "Waymo (born from Google's self-driving car project, started in 2009)",
+      "description": "A fully autonomous taxi service with nobody at the wheel: the car senses its surroundings with lidars, radars and cameras.",
+      "problem": "Road crashes kill about 1.2 million people a year, largely because of human error.",
+      "impact": "The first public taxi service with no safety driver, later expanded to other US cities.",
+      "before": "2004 — DARPA Grand Challenge: no autonomous vehicle finishes the desert race.",
+      "after": "2024 — The service opens to everyone in San Francisco."
+    },
+    "ruche": {
+      "name": "The Hive, rescue drone swarm",
+      "date": "2037 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "Dozens of small drones cooperate like bees: they map a disaster zone, find victims by their body heat and deliver water and first-aid kits.",
+      "problem": "After an earthquake or a flood, the first hours are critical and access to the area is often blocked.",
+      "impact": "Imagined: rescuers know within minutes where to act first, without risking their lives.",
+      "before": "2016 — Zipline starts delivering blood by drone in Rwanda.",
+      "after": "2037 (imagined) — The Hive supports rescue teams after an earthquake."
+    },
+    "iphone": {
+      "name": "iPhone",
+      "date": "Unveiled 9 January 2007",
+      "team": "Apple, presented by Steve Jobs at Macworld San Francisco",
+      "description": "A phone, a music player and a web browser in one device, controlled with a finger on a multi-touch screen.",
+      "problem": "Phones of the time had physical keyboards and very limited internet access.",
+      "impact": "It popularised the touchscreen smartphone; with the App Store, it gave birth to the app economy.",
+      "before": "1994 — IBM Simon, the first touchscreen phone.",
+      "after": "2008 — The App Store opens and the first Android phones arrive."
+    },
+    "fiveg": {
+      "name": "First commercial 5G networks",
+      "date": "3 April 2019 (South Korea and United States)",
+      "team": "South Korean and US operators (including Verizon), with equipment makers such as Ericsson",
+      "description": "The fifth generation of mobile networks: much higher speeds, very short response times and thousands of connected devices per area.",
+      "problem": "4G was saturating under the boom of video and connected devices.",
+      "impact": "A foundation for smart cities, connected industry and telemedicine.",
+      "before": "2009 — First commercial 4G networks, in Stockholm and Oslo.",
+      "after": "2030s — Researchers are already preparing 6G."
+    },
+    "starlink": {
+      "name": "First Starlink satellites",
+      "date": "60 satellites launched on 23 May 2019",
+      "team": "SpaceX",
+      "description": "A constellation of satellites in low orbit, a few hundred kilometres up, bringing broadband internet everywhere on Earth.",
+      "problem": "Billions of people lack reliable internet access, especially in rural and remote areas.",
+      "impact": "Internet reaches remote regions, but the constellation also raises questions: crowded orbits and trouble for astronomers.",
+      "before": "1962 — Telstar, the first satellite to relay television between two continents.",
+      "after": "2020s — Several thousand Starlink satellites in orbit."
+    },
+    "helios": {
+      "name": "Helios City, energy-autonomous city",
+      "date": "2046 (projection)",
+      "team": "Imagined projection by team VIKINGS",
+      "description": "A city whose roofs, windows and roads produce energy, stored in neighbourhood batteries and shared through a smart grid.",
+      "problem": "Cities use about two thirds of the world's energy and emit most of its CO₂.",
+      "impact": "Imagined: zero emissions, clean air, streets given back to pedestrians and nature.",
+      "before": "2006 — Launch of Masdar City (Abu Dhabi), a sustainable city project.",
+      "after": "2046 (imagined) — Helios City produces more energy than it uses."
+    }
+  },
+  "centerpiece": {
+    "space": {
+      "title": "Solar system",
+      "hint": "Tap a planet or the Sun to discover how it was explored."
+    },
+    "green": {
+      "title": "Interactive planet",
+      "hint": "Compare the polluted planet and the sustainable planet, then tap a solution.",
+      "modesLabel": "State of the planet",
+      "modes": {
+        "polluted": "Polluted",
+        "sustainable": "Sustainable"
+      }
+    },
+    "medical": {
+      "title": "Holographic human body",
+      "hint": "Tap a body part to see the related innovations."
+    },
+    "robotics": {
+      "title": "Demonstration robot",
+      "hint": "Tap a part of the robot to understand how it works."
+    },
+    "civilization": {
+      "title": "City of the future",
+      "hint": "Tap a building to discover the technologies it uses."
+    }
+  },
+  "hotspots": {
+    "space": {
+      "sun": {
+        "title": "The Sun",
+        "text": "Our star. The Parker Solar Probe, launched in 2018, is the human-made object that has come closest to it, flying through its corona."
+      },
+      "mercury": {
+        "title": "Mercury",
+        "text": "The planet closest to the Sun. The European–Japanese BepiColombo mission, launched in 2018, was sent to study it."
+      },
+      "venus": {
+        "title": "Venus",
+        "text": "A thick CO₂ atmosphere and over 460 °C at the surface: a runaway greenhouse effect that helps us understand climate."
+      },
+      "earth": {
+        "title": "Earth",
+        "text": "Our planet. Since November 2000, the International Space Station has been continuously inhabited above our heads."
+      },
+      "mars": {
+        "title": "Mars",
+        "text": "Curiosity (2012) and Perseverance (2021) roam its surface; in 2021 the Ingenuity helicopter made the first powered flight on another planet."
+      },
+      "jupiter": {
+        "title": "Jupiter",
+        "text": "The largest planet. The Juno probe has studied it since 2016, and Europa Clipper, launched in 2024, is heading to its moon Europa."
+      },
+      "saturn": {
+        "title": "Saturn",
+        "text": "Its rings are made of ice and rock. The Cassini probe studied it from 2004 to 2017 and landed the Huygens probe on its moon Titan."
+      },
+      "uranus": {
+        "title": "Uranus",
+        "text": "An ice giant that spins on its side. Only Voyager 2 has flown past it, in 1986."
+      },
+      "neptune": {
+        "title": "Neptune",
+        "text": "The fastest winds in the solar system. Visited by Voyager 2 in 1989; the James Webb telescope imaged its rings in 2022."
+      }
+    },
+    "green": {
+      "solar": {
+        "title": "Solar power",
+        "text": "The cost of solar electricity fell by nearly 90% between 2010 and 2020. Impact: clean electricity, produced close to where it is needed."
+      },
+      "wind": {
+        "title": "Offshore wind",
+        "text": "Fixed or floating like Hywind, offshore turbines catch strong, steady winds. Impact: electricity with no CO₂ emissions."
+      },
+      "forest": {
+        "title": "Forests",
+        "text": "Forests absorb a large share of the CO₂ emitted by humanity. Impact: protecting and restoring them slows warming and preserves biodiversity."
+      },
+      "ocean": {
+        "title": "Oceans",
+        "text": "Millions of tonnes of plastic reach the ocean every year. Impact: collecting waste, and above all cutting plastic at the source, protects marine life."
+      },
+      "mobility": {
+        "title": "Clean mobility",
+        "text": "Public transport, cycling and electric vehicles. Impact: fewer emissions and healthier air in cities."
+      }
+    },
+    "medical": {
+      "brain": {
+        "title": "Brain — neural interfaces",
+        "text": "Brain implants already let paralysed people control a cursor or a robotic arm with their thoughts."
+      },
+      "eye": {
+        "title": "Eyes — diagnostic AI",
+        "text": "Algorithms analyse photos of the back of the eye to detect a diabetes-related disease; the FDA authorised a first autonomous system in 2018."
+      },
+      "heart": {
+        "title": "Heart — tiny implants",
+        "text": "Leadless pacemakers, the size of a large capsule, are implanted directly inside the heart."
+      },
+      "arm": {
+        "title": "Arm — bionic prostheses",
+        "text": "Prostheses driven by the muscles' electrical signals; some even restore a sense of touch."
+      },
+      "dna": {
+        "title": "DNA — genomics",
+        "text": "Reading a human genome cost billions of dollars in 2003 and a few hundred today; CRISPR can correct some mutations."
+      }
+    },
+    "robotics": {
+      "head": {
+        "title": "Head — sensors",
+        "text": "Cameras, lidar and an inertial unit give the robot a 3D perception of its surroundings and of its own position."
+      },
+      "arm": {
+        "title": "Arm — actuators",
+        "text": "Electric motors and gearboxes at every joint, like the industrial arms that have built cars since Unimate in 1961."
+      },
+      "hand": {
+        "title": "Hand — grasping",
+        "text": "Force sensors let it pick up fragile objects; \"cobots\" can thus work safely alongside people."
+      },
+      "core": {
+        "title": "Torso — power and computing",
+        "text": "Batteries and an onboard computer: the robot recalculates its balance hundreds of times per second."
+      },
+      "legs": {
+        "title": "Legs — locomotion",
+        "text": "Dynamic walking keeps its balance on rough ground or stairs, where wheels fail."
+      }
+    },
+    "civilization": {
+      "tower": {
+        "title": "Timber tower — architecture",
+        "text": "Mass-timber buildings and green façades store carbon instead of emitting it, and cool the city."
+      },
+      "transit": {
+        "title": "Station — transport",
+        "text": "Driverless automatic metros and magnetic levitation trains, like Shanghai's maglev, running since 2004."
+      },
+      "school": {
+        "title": "School — education",
+        "text": "Connected classrooms, virtual reality and digital tutors: learning anywhere, at your own pace, with the teacher at the centre."
+      },
+      "farm": {
+        "title": "Vertical farm — food",
+        "text": "Crops grown on stacked floors under LED light, right in the city, using far less water than fields."
+      },
+      "energy": {
+        "title": "Smart grid — energy",
+        "text": "Solar panels, neighbourhood batteries and smart meters balance production and consumption in real time."
+      }
+    }
+  },
+  "timeMachine": {
+    "eyebrow": "Time Machine",
+    "lead": "Pick a year: the world transforms before your eyes.",
+    "chooseYear": "Choose a year",
+    "today": "Today",
+    "legendReal": "Documented reality",
+    "legendFiction": "Imagined projection",
+    "fictionBanner": "This future is imagined by team VIKINGS: it is not a prediction.",
+    "jumping": "Time jump to {year}",
+    "openArtifact": "See the exhibited object",
+    "previous": "Previous year",
+    "next": "Next year",
+    "kinds": {
+      "event": "Event",
+      "innovation": "Innovation",
+      "discovery": "Discovery",
+      "society": "Society"
+    },
+    "years": {
+      "2006": {
+        "era": "The dawn of the social web",
+        "tagline": "Phones still have keypads, but the Internet becomes a place where everyone publishes.",
+        "event": {
+          "title": "Pluto becomes a dwarf planet",
+          "text": "In August 2006 the International Astronomical Union redefines the word \"planet\": Pluto is reclassified as a dwarf planet and the Solar System now has eight planets."
+        },
+        "innovation": {
+          "title": "The cloud opens to everyone",
+          "text": "In March 2006 Amazon launches S3, online storage rented on demand. No need to own servers anymore: cloud computing begins."
+        },
+        "discovery": {
+          "title": "Reprogramming a cell",
+          "text": "Shinya Yamanaka and Kazutoshi Takahashi show that an adult mouse cell can be turned back into a stem cell able to become anything (iPS cells). Yamanaka receives the 2012 Nobel Prize in Medicine."
+        },
+        "society": {
+          "title": "Video becomes everyone’s medium",
+          "text": "Founded in 2005, YouTube is bought by Google in October 2006. Anyone can now broadcast a video to the whole world, without a TV channel."
+        }
+      },
+      "2016": {
+        "era": "The world in your pocket",
+        "tagline": "Smartphones are everywhere; artificial intelligence leaves the lab.",
+        "event": {
+          "title": "The Paris Agreement enters into force",
+          "text": "Adopted at the end of 2015 by almost every country, the agreement aiming to keep warming well below 2 °C enters into force on 4 November 2016."
+        },
+        "innovation": {
+          "title": "AlphaGo beats Lee Sedol",
+          "text": "In March 2016 DeepMind’s program beats one of the world’s best Go players, 4 games to 1: a feat thought to be years away."
+        },
+        "discovery": {
+          "title": "Hearing the Universe vibrate",
+          "text": "On 11 February 2016 LIGO announces the first direct detection of gravitational waves, caught in September 2015 and born from two merging black holes. Einstein had predicted them a century earlier."
+        },
+        "society": {
+          "title": "Augmented reality in the street",
+          "text": "In July 2016 Pokémon Go sends millions of players outdoors: the game uses the phone’s geolocation and overlays virtual creatures on the real world."
+        }
+      },
+      "2026": {
+        "era": "Today: the age of AI",
+        "tagline": "We are here. AI enters everyday life and the world learns to regulate it.",
+        "event": {
+          "title": "Europe regulates AI",
+          "text": "In force since 1 August 2024, the European AI Act has applied for the most part since 2 August 2026: it classifies AI systems by their risks."
+        },
+        "innovation": {
+          "title": "Cars with no driver",
+          "text": "Robotaxis with nobody at the wheel carry passengers in several cities, such as Waymo’s, open to the public in Phoenix since 2020."
+        },
+        "discovery": {
+          "title": "The sky photographed night after night",
+          "text": "The Vera C. Rubin Observatory in Chile revealed its first images on 23 June 2025 and began a ten-year survey of the southern sky in 2026."
+        },
+        "society": {
+          "title": "Six billion people online",
+          "text": "In 2025 about 6 billion people, 74% of humanity, use the Internet. Yet more than a quarter of the world’s population remains offline."
+        }
+      },
+      "2036": {
+        "era": "The decade of transition",
+        "tagline": "Projection: cities grow green, drones and care robots become familiar.",
+        "event": {
+          "title": "First humans in Mars orbit",
+          "text": "Imagined: an international crew enters orbit around Mars and remotely drives robots exploring its surface."
+        },
+        "innovation": {
+          "title": "Asclepios, medical assistant",
+          "text": "Imagined: an AI that watches over everyone’s health and alerts the doctor at the first signs. Its card is exhibited in the Medical Revolution hall."
+        },
+        "discovery": {
+          "title": "The first fusion power",
+          "text": "Imagined: a nuclear fusion plant powers an electricity grid for the first time, for several months without interruption."
+        },
+        "society": {
+          "title": "The four-day week",
+          "text": "Imagined: automating repetitive tasks lets many countries adopt the four-day working week."
+        }
+      },
+      "2046": {
+        "era": "The future we build",
+        "tagline": "Projection: energy-autonomous cities, forests on the roofs, a sky given back to the stars.",
+        "event": {
+          "title": "HUMANITY 2046 opens its doors",
+          "text": "Imagined: the Museum of Tomorrow welcomes its first visitors to tell forty years of inventions… the one you are visiting right now."
+        },
+        "innovation": {
+          "title": "Helios City, the solar city",
+          "text": "Imagined: a city whose roofs, windows and roads produce energy, shared through a smart grid. Its card is exhibited in the Future Civilization hall."
+        },
+        "discovery": {
+          "title": "Life under Europa’s ice?",
+          "text": "Imagined: a probe detects, in the ocean hidden under the ice of Europa, a moon of Jupiter, molecules that only life seems able to produce."
+        },
+        "society": {
+          "title": "Streets given back to nature",
+          "text": "Imagined: without private cars, cities turn their roads into gardens, cycle lanes and urban forests."
+        }
+      }
+    }
+  },
+  "guide": {
+    "name": "NOVA",
+    "role": "Museum guide",
+    "open": "Talk to NOVA, the guide",
+    "close": "Close the guide",
+    "disclaimer": "Scripted guide: my answers are written in advance, I am not a conversational AI.",
+    "bubblesOn": "Automatic tips on",
+    "bubblesOff": "Automatic tips off",
+    "dismiss": "Hide the tip",
+    "askTitle": "Ask me a question",
+    "you": "You",
+    "greet": {
+      "lobby": "Welcome to HUMANITY 2046! I am NOVA, your guide. Six halls surround this lobby: walk up to a door to enter. A temporary exhibition is waiting for you too: look for the golden sign.",
+      "hall": "You are in the {hall} hall. {tagline}. Walk up to an object to open its card.",
+      "timeMachine": "Pick a year on the dial: the city changes with it. Careful, 2036 and 2046 are imagined!",
+      "other": "I am NOVA, your guide. Tap me if you want an idea for your visit.",
+      "exhibition": "Welcome to the temporary exhibition! Here, inventions were born from an accident, a mistake or a failure. Touch a story to read it.",
+      "lab": "Welcome to the Future Lab! Describe a problem, imagine the invention that solves it, and send it to the gallery: every visitor will see it.",
+      "legacy": "Welcome to the Hall of Legacy, the last room! Leave a message, a wish or an idea for 2046: it will shine on the wall for every visitor."
+    },
+    "q": {
+      "where": "Where should I go next?",
+      "surprise": "Surprise me",
+      "controls": "How do I move?",
+      "real": "How do I tell real from imagined?",
+      "about": "Who are you?",
+      "halls": "What are the halls?",
+      "hallIntro": "What is in this hall?",
+      "artifact": "Tell me about: {name}",
+      "timeMachine": "How does the Time Machine work?",
+      "mission": "Help me with the mission",
+      "exhibition": "What is the temporary exhibition?",
+      "exhibitionIntro": "What is this exhibition about?",
+      "exhibitStory": "Tell me a random story",
+      "badges": "Which badge am I missing?"
+    },
+    "a": {
+      "where": "I suggest the {hall} hall: {tagline}.",
+      "whereDone": "You have visited all six halls, well done! Your explorer certificate is unlocked. You can also travel between 2006 and 2046 with the Time Machine.",
+      "surprise": "Did you know? {name} ({year}): {description}",
+      "controlsTouch": "On a phone: the joystick on the right moves you forward, and dragging the screen looks around. Tap an object to open its card.",
+      "controlsDesktop": "On a computer: WASD or the arrow keys to walk, Shift to run, and drag with the mouse to look around. Walk up to an object to open its card.",
+      "real": "Look at the badges: \"Documented history\" for a real fact with its source, \"Verifiable evolution\" for today’s world, and \"Imagined projection\" for an invention made up by team VIKINGS.",
+      "about": "I am NOVA, the guide imagined by team VIKINGS. My answers are written in advance: I do not understand free questions, but I know the museum well.",
+      "halls": "Six halls await you: artificial intelligence, space, green planet, medicine, robotics and future civilization. Which one tempts you?",
+      "hallIntro": "This hall exhibits {count} objects, one of them imagined. In the centre: {centerpiece}. {hint}",
+      "artifact": "{name} — {date}. {description} Its impact: {impact}",
+      "timeMachine": "Pick 2006, 2016, 2026, 2036 or 2046: the city and the four cards change with the year. Past years have sources; 2036 and 2046 are imagined projections.",
+      "hallIntroSimple": "This hall exhibits {count} objects, one of them imagined. {tagline}. Walk around and approach each display case.",
+      "missionNotStarted": "The memory crisis has not started yet. When it breaks out, one object per hall will fragment: I will help you restore them.",
+      "missionLeft": "{count} memory(ies) still to save: {list}. Start with the {hall} hall. In each challenge, tap \"NOVA’s help\" if you get stuck.",
+      "missionDone": "All six memories are saved, well done! The museum owes you its memory.",
+      "exhibition": "The exhibition “Inventions born by chance” tells {count} stories: {real} true ones, with their sources, and {imagined} imagined for 2036 and 2046. What they share: an accident or a failure that someone looked at differently.",
+      "exhibitStory": "{name} — {date}. The accident: {accident} What it changed: {impact}",
+      "badgeNext": "Next badge: “{name}” ({current}/{goal}). {hint}",
+      "badgesDone": "You have earned every badge, well done! Your passport is complete."
+    },
+    "actions": {
+      "goHall": "Go to the {hall} hall",
+      "goTimeMachine": "Open the Time Machine",
+      "goLobby": "Back to the lobby",
+      "goMission": "See the mission",
+      "goExhibition": "Visit the exhibition",
+      "readStory": "Read the story",
+      "goPassport": "See my passport",
+      "earnBadge": "Let's go",
+      "goCertificate": "See my certificate"
+    },
+    "voiceOn": "Voice on — tap to mute",
+    "voiceOff": "Voice off — tap to hear NOVA",
+    "voiceUnavailable": "No voice available for this language on this device"
+  },
+  "memory": {
+    "slogan": "SAVE HUMANITY'S MEMORIES BEFORE THEY DISAPPEAR",
+    "title": "Memory mission",
+    "lead": "Humanity's memories are fragmenting. Restore them before they disappear.",
+    "notStarted": "The crisis has not started yet: it breaks out during your visit… or right now, if you are ready.",
+    "startNow": "Start the mission",
+    "alertTitle": "MEMORY ALERT",
+    "alertText": "{count} of humanity's memories are fragmenting!",
+    "seeMission": "See the mission",
+    "dismissAlert": "Close the alert",
+    "progress": "{saved} / {total} memories saved",
+    "integrity": "Integrity {value}%",
+    "corrupted": "Corrupted memory",
+    "savedLabel": "Memory saved",
+    "restore": "Restore this memory",
+    "goHall": "Go to the hall",
+    "cardNotice": "This memory is fragmenting. The text stays readable, but it must be restored.",
+    "successTitle": "Mission accomplished!",
+    "successText": "You saved all six of humanity's memories. The museum is intact thanks to you.",
+    "replay": "Play the mission again",
+    "challengeTypes": {
+      "order": "Chronological order",
+      "quiz": "Question",
+      "sequence": "Light sequence"
+    },
+    "challenge": {
+      "title": "Restore: {name}",
+      "close": "Close the challenge",
+      "help": "NOVA’s help",
+      "showSolution": "Show me the solution",
+      "restored": "Memory restored!",
+      "restoredText": "Well done! \"{name}\" is whole again.",
+      "done": "Continue the visit",
+      "noLimit": "No limit: you can make mistakes and try again as many times as you like.",
+      "order": {
+        "intro": "Tap the objects of the hall, from the oldest to the most recent.",
+        "wrong": "Not yet: that is not the oldest of the remaining objects.",
+        "hint": "Hint: the oldest remaining object is \"{name}\".",
+        "solution": "Here is the order: {list}. Tap them in this order."
+      },
+      "quiz": {
+        "intro": "Which problem did \"{name}\" help solve?",
+        "wrong": "No: this problem belongs to another object of the museum.",
+        "hint": "Hint: I remove a wrong answer.",
+        "hintNone": "Only two answers are left: your turn!",
+        "solution": "The right answer is framed. Tap it."
+      },
+      "sequence": {
+        "intro": "Watch the sequence of lights, then repeat it.",
+        "watch": "Watch the sequence",
+        "watching": "Watch…",
+        "yourTurn": "Your turn! ({step} / {total})",
+        "wrong": "Missed! Watch the sequence again.",
+        "hint": "I replay it slowly: {list}.",
+        "solution": "I guide you: tap the light that shines.",
+        "colors": {
+          "cyan": "cyan",
+          "violet": "violet",
+          "gold": "gold",
+          "green": "green"
+        }
+      }
+    }
+  },
+  "exhibition": {
+    "eyebrow": "Temporary exhibition",
+    "title": "Inventions born by chance",
+    "lead": "A small room apart, in a lighter tone: discoveries made by accident, ideas born from failure, and the passionate people who knew how to see them. From 2006 to 2046.",
+    "count": "{count} stories",
+    "open": "Read the story",
+    "close": "Close",
+    "sign": "Temporary exhibition",
+    "signTitle": "Inventions born by chance",
+    "visit": "Visit the exhibition",
+    "since": "{year} → today",
+    "fields": {
+      "date": "Date",
+      "team": "Who?",
+      "accident": "The happy accident",
+      "story": "The human adventure",
+      "impact": "What it changed",
+      "source": "Source"
+    },
+    "fictionNotice": "This story never happened. It is a projection imagined by team VIKINGS, not a prediction.",
+    "items": {
+      "twitter": {
+        "name": "Twitter, born from a podcast start-up",
+        "date": "21 March 2006 (first message)",
+        "team": "Jack Dorsey, Noah Glass, Biz Stone, Evan Williams and the Odeo team",
+        "accident": "Odeo, a podcast start-up, could not find its audience. Its boss asked the team to look for a new direction. Jack Dorsey suggested a service to say in a few words \"what I am doing right now\".",
+        "story": "It started as a small side project. On 21 March 2006, Jack Dorsey sent the first message: \"just setting up my twttr\". Several team members contributed to the idea: it was a collective invention.",
+        "impact": "The short public message became a new way to share news live. It changed how people get informed… and how they debate."
+      },
+      "voorwerp": {
+        "name": "\"Hanny’s object\"",
+        "date": "2007",
+        "team": "Hanny van Arkel, a Dutch schoolteacher, and the Galaxy Zoo volunteers",
+        "accident": "On the Galaxy Zoo website, volunteers classify pictures of galaxies. Hanny van Arkel came across a strange green blob next to a galaxy. Unsure how to classify it, she posted it on the forum.",
+        "story": "Forum members named it \"Hanny’s Voorwerp\": \"Hanny’s object\" in Dutch. A teacher, not a professional astronomer, started a real scientific investigation, all the way to observations by the Hubble telescope.",
+        "impact": "It is a huge gas cloud lit up by a quasar (a very active black hole) that has almost switched off: a \"light echo\". Citizen science shows that anyone can make a discovery."
+      },
+      "frb": {
+        "name": "The radio burst from nowhere",
+        "date": "2007 (in data from 2001)",
+        "team": "Duncan Lorimer and his student David Narkevic",
+        "accident": "Going back over old data from the Parkes radio telescope (Australia), recorded in 2001, a student found a very powerful signal lasting only a few milliseconds.",
+        "story": "Nobody was looking for this kind of signal. The team spent a long time checking it was not an error, then published the discovery in 2007. At first, many astronomers were sceptical.",
+        "impact": "Today they are called \"fast radio bursts\". They come from other galaxies. Telescopes now detect many of them, and they help study the hidden matter between galaxies."
+      },
+      "instagram": {
+        "name": "Instagram, the app that kept just one idea",
+        "date": "October 2010",
+        "team": "Kevin Systrom and Mike Krieger",
+        "accident": "Burbn was a complicated app: you checked in, shared plans and photos. Watching their users, the founders noticed that almost everyone only used the photos.",
+        "story": "Instead of adding features, they removed almost everything. They kept photos, filters and likes. The new name blends \"instant\" and \"telegram\".",
+        "impact": "Phone photography became a way to tell the story of one’s life. An inventor’s lesson: sometimes success means daring to drop what does not work."
+      },
+      "slack": {
+        "name": "Slack, the gift of a failed video game",
+        "date": "2013",
+        "team": "Stewart Butterfield and the Tiny Speck team",
+        "accident": "The team was making an online game, Glitch. To work together, it built a small internal chat tool. The game did not attract enough players and closed in 2012.",
+        "story": "When shutting down, the team realised its best product was not the game but the tool it used every day. Fun fact: Stewart Butterfield had lived this before with Flickr, also born from an online game.",
+        "impact": "Slack became a team messaging app used all over the world, replacing part of e-mail at work. A failure can hide a success."
+      },
+      "petase": {
+        "name": "The plastic-eating enzyme",
+        "date": "April 2018",
+        "team": "John McGeehan (University of Portsmouth) and Gregg Beckham (NREL, USA)",
+        "accident": "The researchers were studying PETase, an enzyme from a bacterium found in a Japanese recycling centre. While modifying it to understand how it works, they accidentally obtained an even better version at breaking down PET bottle plastic.",
+        "story": "The bacterium, Ideonella sakaiensis, had been described in 2016. The team only wanted to see its exact shape, atom by atom. The surprise launched a lot of work to improve these enzymes.",
+        "impact": "Such enzymes could one day help recycle plastic far better than today. Research goes on: it is not yet a miracle cure for pollution."
+      },
+      "lepine": {
+        "name": "The Concours Lépine, the inventors’ festival",
+        "date": "Since 1901, still held today",
+        "team": "Created by Louis Lépine, prefect of police of Paris",
+        "accident": "In 1901, Louis Lépine wanted to help the small Parisian makers of toys and everyday objects. He organised an exhibition of their creations, which quickly became the great meeting place of inventors.",
+        "story": "Each edition brings together amateur and professional inventors, often alone with an idea and a lot of passion. It shows that invention is not reserved for big laboratories.",
+        "impact": "More than a century later, the contest still exists. It reminds us that a good idea can come from anyone, at any age."
+      },
+      "moonalgae": {
+        "name": "The forgotten greenhouse of the Moon base",
+        "date": "2036 (projection)",
+        "team": "An imaginary technician of the Moon base",
+        "accident": "A technician forgot a tray of microalgae under the light of a screen left on all through the lunar night. In the morning, the algae had produced far more oxygen than expected.",
+        "story": "Instead of throwing away the \"failed\" experiment, the team looked for the reason: the screen’s colour suited the algae better than the greenhouse lamps.",
+        "impact": "In this imagined future, Moon bases light their greenhouses with that light. A mistake, well observed, becomes an idea."
+      },
+      "whales": {
+        "name": "The bug that talked to whales",
+        "date": "2046 (projection)",
+        "team": "An imaginary team of researchers… and a machine translator",
+        "accident": "A bug in a translation software mixed whale songs with the music of a boat’s radio. The whales seemed to answer the new sounds.",
+        "story": "The researchers kept the bug, studied it, and found patterns that repeat in the songs.",
+        "impact": "In this imagined future, we better understand how whales communicate, and ships avoid their migration routes."
+      }
+    },
+    "signShort": "Exhibition"
+  },
+  "passport": {
+    "title": "Museum Passport",
+    "lead": "Your visit log: halls discovered, badges earned, memories saved and your progress.",
+    "progress": "Visit {percent}% complete",
+    "privacy": "Your progress stays on this device. No personal data is asked for or sent.",
+    "stats": {
+      "halls": "Halls",
+      "badges": "Badges",
+      "memories": "Memories",
+      "objects": "Cards read"
+    },
+    "stamps": "Halls discovered",
+    "visited": "visited",
+    "notVisited": "to discover",
+    "badgesTitle": "Badges",
+    "earn": "Earn it",
+    "memories": "Memories collected",
+    "memoriesNone": "No memory saved yet.",
+    "reset": "Start the visit again",
+    "resetConfirm": "Erase all progress (halls, badges, memories) on this device?",
+    "resetYes": "Yes, erase everything",
+    "resetNo": "Cancel",
+    "unlocked": "Badge unlocked!",
+    "see": "See my passport",
+    "badges": {
+      "explorer": {
+        "name": "Explorer",
+        "hint": "Visit the 6 halls of the museum."
+      },
+      "timeTraveler": {
+        "name": "Time traveller",
+        "hint": "Visit the 5 years of the Time Machine."
+      },
+      "guardian": {
+        "name": "Memory guardian",
+        "hint": "Save the 6 memories of the memory mission."
+      },
+      "curious": {
+        "name": "Curious mind",
+        "hint": "Open the cards of {goal} museum objects."
+      },
+      "serendipity": {
+        "name": "Spirit of chance",
+        "hint": "Read 3 stories of the temporary exhibition."
+      },
+      "novaFriend": {
+        "name": "Friend of NOVA",
+        "hint": "Ask the guide NOVA a question."
+      }
+    }
+  },
+  "certificate": {
+    "title": "Explorer certificate",
+    "lead": "“HUMANITY 2046 – OFFICIAL EXPLORER”: your official keepsake of the visit, to download or share.",
+    "locked": "Visit the six halls of the museum to unlock your certificate.",
+    "lockedProgress": "{count}/{total} halls visited",
+    "unlocked": "Certificate unlocked! All it needs is your nickname.",
+    "nameLabel": "Your nickname (it will appear on the certificate)",
+    "namePlaceholder": "e.g. Nova Explorer",
+    "nameHelp": "Only a nickname is asked, 24 characters at most. It stays on this device.",
+    "create": "Create my certificate",
+    "download": "Download the image",
+    "share": "Share",
+    "changeName": "Change the nickname",
+    "shareText": "I explored HUMANITY 2046 – The Museum of Tomorrow!",
+    "awardedTo": "This certificate is awarded to",
+    "reason": "for exploring the six halls of the Museum of Tomorrow, from 2006 to 2046.",
+    "date": "Date",
+    "serial": "Certificate no.",
+    "progress": "Visit",
+    "alt": "HUMANITY 2046 – Official Explorer certificate, awarded to {name}"
+  },
+  "lab": {
+    "title": "The lab of tomorrow's inventions",
+    "lead": "Which problem would you like to solve by 2046? Imagine the invention, name it, explain how it works… and share it with every visitor.",
+    "fields": {
+      "problem": "The problem to solve",
+      "name": "The name of your invention",
+      "description": "Your invention in a few words",
+      "howItWorks": "How does it work?",
+      "author": "Your nickname"
+    },
+    "placeholders": {
+      "problem": "e.g. forests burn more and more often.",
+      "name": "e.g. Green Sentinel",
+      "description": "e.g. a network of small sensors placed on trees.",
+      "howItWorks": "e.g. they measure heat and alert firefighters within seconds.",
+      "author": "e.g. Nova"
+    },
+    "optional": "optional",
+    "authorHelp": "No other data is asked. Without a nickname, the idea is anonymous.",
+    "tooShort": "At least {min} characters.",
+    "rules": "Your idea will be visible to every visitor. Inappropriate words are refused, and every idea can be reported.",
+    "send": "Send it to 2046",
+    "sending": "Sending…",
+    "sent": "Your invention is in the gallery, thank you!",
+    "preview": "Preview of your card",
+    "galleryLead": "Ideas imagined by the museum's visitors.",
+    "sortLabel": "Sort the inventions",
+    "sort": {
+      "recent": "Most recent",
+      "popular": "Most appreciated"
+    },
+    "loading": "Loading the gallery…",
+    "waking": "The server is waking up… this can take up to a minute.",
+    "offline": "The gallery is unavailable for now. The rest of the museum works normally.",
+    "retry": "Try again",
+    "empty": "No invention yet: be the first to propose one!",
+    "by": "By {author}",
+    "anonymous": "an anonymous visitor",
+    "like": "I like it",
+    "liked": "Appreciated",
+    "report": "Report",
+    "reportConfirm": "Report this idea?",
+    "reportYes": "Yes",
+    "reportNo": "No",
+    "reported": "Reported, thank you.",
+    "errors": {
+      "words": "Some words are not accepted. Change the highlighted text and try again.",
+      "tooMany": "You have sent a lot: wait a few minutes before trying again.",
+      "invalid": "Check the highlighted fields.",
+      "offline": "The server does not answer. Try again in a moment."
+    }
+  },
+  "legacy": {
+    "title": "The wall of messages for 2046",
+    "lead": "What would you like to tell the people of 2046? Leave a message, a wish or an idea: it will join the wall, seen by every visitor.",
+    "kindLabel": "What you leave",
+    "kinds": {
+      "message": "Message",
+      "wish": "Wish",
+      "idea": "Idea"
+    },
+    "contentLabel": "Your text for 2046",
+    "placeholders": {
+      "message": "E.g.: take care of the oceans, we started for you.",
+      "wish": "E.g.: I hope that in 2046 every child can go to school.",
+      "idea": "E.g.: rooftop gardens in every city."
+    },
+    "authorHelp": "No other data is asked. Without a nickname, the message is anonymous.",
+    "rules": "Your message will be visible to every visitor. Inappropriate words are refused, and every message can be reported.",
+    "send": "Engrave on the wall",
+    "sent": "Your message now shines on the wall, thank you!",
+    "wallTitle": "THE WALL OF 2046",
+    "wallLead": "Messages left by the museum's visitors.",
+    "loading": "Loading the wall…",
+    "offline": "The wall is unavailable for now. The rest of the museum works normally.",
+    "empty": "The wall is still empty: leave the very first message!",
+    "reportConfirm": "Report this message?",
+    "finalKicker": "The museum's last message",
+    "finalTranslation": "",
+    "goCertificate": "My certificate"
   }
 }

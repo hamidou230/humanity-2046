@@ -12,6 +12,11 @@ export default defineConfig({
       '/api': 'http://localhost:3001',
     },
   },
+  build: {
+    // The 3D chunk (Three.js + R3F, ~250 kB gzipped) is lazy-loaded with the
+    // lobby, so a larger limit is expected there.
+    chunkSizeWarningLimit: 1100,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',

@@ -4,6 +4,10 @@ import cors from 'cors'
 import { rateLimit } from 'express-rate-limit'
 import { pinoHttp } from 'pino-http'
 import { healthRouter } from './routes/health.js'
+import { inventionsRouter } from './routes/inventions.js'
+import { inventionsService } from './services/inventions.js'
+import { messagesRouter } from './routes/messages.js'
+import { messagesService } from './services/messages.js'
 import { errorHandler, notFound } from './middleware/errors.js'
 import { HttpError } from './utils/HttpError.js'
 
@@ -11,7 +15,7 @@ import { HttpError } from './utils/HttpError.js'
  * Builds the Express application without starting it, so tests can drive it
  * with supertest. Order matters: security → logging → parsing → routes → errors.
  */
-export function createApp({ config, logger }) {
+export function createApp({ config, logger, db }) {
   const app = express()
 
   // Behind Render's proxy: trust it so rate limiting sees the real client IP.
@@ -45,7 +49,9 @@ export function createApp({ config, logger }) {
     }),
   )
 
-  app.use('/api/health', healthRouter())
+  app.use('/api/health', healthRouter({ db }))
+  app.use('/api/inventions', inventionsRouter({ service: inventionsService(db), config }))
+  app.use('/api/messages', messagesRouter({ service: messagesService(db), config }))
 
   app.use(notFound)
   app.use(errorHandler)
