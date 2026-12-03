@@ -65,7 +65,11 @@ export function answer(question, context, t, { visitedHalls = [], touch = false,
   switch (question.id) {
     case 'where': {
       const next = HALLS.find((hall) => !visitedHalls.includes(hall.id) && hall.id !== context.hallId)
-      if (!next) return { text: t('guide.a.whereDone'), actions: context.kind === 'timeMachine' ? [] : [{ label: t('guide.actions.goTimeMachine'), to: '/time-machine' }] }
+      // Six halls visited: the certificate (EF-14) is unlocked.
+      if (!next) {
+        const certificate = { label: t('guide.actions.goCertificate'), to: '/certificat' }
+        return { text: t('guide.a.whereDone'), actions: context.kind === 'timeMachine' ? [certificate] : [{ label: t('guide.actions.goTimeMachine'), to: '/time-machine' }, certificate] }
+      }
       return { text: t('guide.a.where', { hall: t(`halls.${next.id}.name`), tagline: t(`halls.${next.id}.tagline`) }), actions: [hallAction(next.id)] }
     }
     case 'surprise': {

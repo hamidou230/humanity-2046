@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Lock, RotateCcw, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Award, CheckCircle2, Lock, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { findArtifact } from '../data/artifacts'
 import { HALLS } from '../data/halls'
@@ -196,6 +196,25 @@ export default function PassportPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      {/* Certificate (EF-14): unlocked with the six halls */}
+      <section className="mt-12">
+        <Link
+          to="/certificat"
+          className={`glass flex items-center gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-0.5 ${visit.visitedHalls.length >= HALLS.length ? '!border-relic/60 shadow-[0_0_30px_rgb(233_185_73/0.18)]' : ''}`}
+        >
+          <span className={`grid size-12 shrink-0 place-items-center rounded-xl border ${visit.visitedHalls.length >= HALLS.length ? 'border-relic text-relic' : 'border-ink/15 text-ink-dim'}`}>
+            {visit.visitedHalls.length >= HALLS.length ? <Award size={24} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
+          </span>
+          <span className="flex-1">
+            <span className="block font-display font-semibold">{t('certificate.title')}</span>
+            <span className="block text-sm text-ink-dim">
+              {visit.visitedHalls.length >= HALLS.length ? t('certificate.unlocked') : t('certificate.lockedProgress', { count: visit.visitedHalls.length, total: HALLS.length })}
+            </span>
+          </span>
+          <ArrowRight size={16} aria-hidden="true" className="text-ink-dim rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Start the visit again: asks for confirmation first */}
