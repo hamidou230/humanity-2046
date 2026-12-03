@@ -114,6 +114,7 @@
     "zoomOut": "Zoom out",
     "reset": "Reset view",
     "viewerHint": "Drag to rotate · scroll or pinch to zoom",
+    "viewerLive": "Holographic preview",
     "fictionNotice": "This object does not exist. It is a projection imagined by team VIKINGS, not a prediction.",
     "noViewer": "The 3D preview is not available on this device.",
     "exhibits": "Exhibits"

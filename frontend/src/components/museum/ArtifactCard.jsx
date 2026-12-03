@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { ExternalLink, RotateCcw, Sparkles, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { CalendarDays, ExternalLink, RotateCcw, ScrollText, Sparkles, Target, TrendingUp, Users, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useSettings } from '../../app/SettingsContext'
 import { useI18n } from '../../i18n/I18nContext'
 import { DURATION, EASE } from '../../animations/tokens'
@@ -13,12 +13,76 @@ import { Loader } from '../common/Loader'
 
 const ArtifactViewer = lazy(() => import('./ArtifactViewer'))
 
-function Field({ label, children }) {
+/* Opening: the card unfolds from a glowing line, then its content appears piece by piece. */
+const UNFOLD = 0.75
+// clip-path rather than scale: the 3D canvas measures its real size from the first frame.
+const LINE = 'inset(49.6% 32% 49.6% 32% round 24px)'
+const cardMotion = {
+  initial: { opacity: 0, clipPath: LINE },
+  animate: {
+    opacity: [0, 1, 1],
+    clipPath: [LINE, 'inset(49.6% 0% 49.6% 0% round 24px)', 'inset(0% 0% 0% 0% round 24px)'],
+    transition: { duration: UNFOLD, times: [0, 0.4, 1], ease: EASE.portal },
+  },
+  exit: { opacity: 0, clipPath: 'inset(49.6% 0% 49.6% 0% round 24px)', transition: { duration: DURATION.ui, ease: EASE.inOut } },
+}
+const contentMotion = {
+  animate: { transition: { staggerChildren: 0.07, delayChildren: UNFOLD - 0.1 } },
+}
+const itemMotion = {
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0, transition: { duration: DURATION.ui, ease: EASE.portal } },
+}
+
+/** The year counts up to its value, like a time machine dial. */
+function CountUp({ value, reducedMotion }) {
+  const [shown, setShown] = useState(reducedMotion ? value : value - 24)
+  useEffect(() => {
+    if (reducedMotion) return undefined
+    let frame = 0
+    let start = 0
+    const delay = setTimeout(() => {
+      const tick = (now) => {
+        start ||= now
+        const p = Math.min(1, (now - start) / 900)
+        setShown(Math.round(value - 24 * (1 - p) ** 3))
+        if (p < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }, UNFOLD * 1000)
+    return () => {
+      clearTimeout(delay)
+      cancelAnimationFrame(frame)
+    }
+  }, [value, reducedMotion])
+  return <span aria-hidden="true">{shown}</span>
+}
+
+function Field({ icon: Icon, label, accent, children }) {
   return (
-    <div>
-      <h3 className="font-tech text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim">{label}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-ink">{children}</p>
-    </div>
+    <motion.div variants={itemMotion} className="flex gap-3">
+      <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border" style={{ borderColor: `${accent}40`, background: `${accent}14`, color: accent }}>
+        <Icon size={15} aria-hidden="true" />
+      </span>
+      <div className="min-w-0">
+        <h3 className="font-tech text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim">{label}</h3>
+        <p className="mt-1 text-sm leading-relaxed text-ink">{children}</p>
+      </div>
+    </motion.div>
+  )
+}
+
+/** HUD corners around the 3D viewer. */
+function Corners({ accent }) {
+  const base = 'pointer-events-none absolute size-6 border-2'
+  const style = { borderColor: accent }
+  return (
+    <>
+      <span className={`${base} start-3 top-3 rounded-ss-lg border-e-0 border-b-0`} style={style} />
+      <span className={`${base} end-3 top-3 hidden rounded-se-lg md:block border-s-0 border-b-0`} style={style} />
+      <span className={`${base} start-3 bottom-3 rounded-es-lg border-e-0 border-t-0`} style={style} />
+      <span className={`${base} end-3 bottom-3 rounded-ee-lg border-s-0 border-t-0`} style={style} />
+    </>
   )
 }
 
@@ -27,13 +91,15 @@ function Field({ label, children }) {
  * problem solved, impact, before / after comparison, source, and the object
  * in 3D (rotate, zoom). Imagined objects carry the "Projection imaginée"
  * badge and an explicit notice, and have no source.
+ * Animated like a hologram switching on (skipped with reduced motion).
  */
 export function ArtifactCard({ artifact, accent, onClose }) {
-  const { t } = useI18n()
+  const { t, dir } = useI18n()
   const { reducedMotion, webglAvailable } = useSettings()
   const commandsRef = useRef(null)
   const fiction = artifact.type === 'fiction'
   const key = `artifacts.${artifact.id}`
+  const rtl = dir === 'rtl'
 
   useEffect(() => {
     const onKey = (event) => event.key === 'Escape' && onClose()
@@ -44,115 +110,183 @@ export function ArtifactCard({ artifact, accent, onClose }) {
   // Portal: above every layer of the page (top bar, 3D hall, language switcher).
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[60] overflow-y-auto bg-void/75 px-3 py-6 backdrop-blur-md sm:px-6 sm:py-12"
+      className="fixed inset-0 z-[60] overflow-y-auto bg-void/80 px-3 py-6 backdrop-blur-md sm:px-6 sm:py-12"
       role="dialog"
       aria-modal="true"
       aria-labelledby="artifact-title"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      exit={{ opacity: 0, transition: { delay: 0.1, duration: DURATION.ui } }}
       transition={{ duration: DURATION.ui }}
       onClick={onClose}
     >
       <motion.article
-        className="glass relative mx-auto grid max-w-5xl overflow-hidden rounded-3xl md:grid-cols-[1.1fr_1fr]"
-        style={{ borderColor: `${accent}66`, boxShadow: `0 0 60px ${accent}22` }}
-        initial={{ opacity: 0, y: 24, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.98 }}
-        transition={{ duration: DURATION.page, ease: EASE.portal }}
+        className="card-frame mx-auto max-w-5xl rounded-3xl"
+        style={{ '--accent': accent, boxShadow: `0 0 80px ${accent}26, 0 30px 80px rgb(0 0 0 / 0.5)` }}
+        {...cardMotion}
         onClick={(event) => event.stopPropagation()}
       >
-        <Button variant="icon" onClick={onClose} aria-label={t('artifact.close')} className="absolute end-3 top-3 z-10 bg-void/60" autoFocus>
-          <X size={20} aria-hidden="true" />
-        </Button>
+        <div className="card-frame-inner relative grid overflow-hidden md:grid-cols-[1.1fr_1fr]">
+          {/* Scan line sweeping once over the card as it switches on */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 z-20 h-16"
+            style={{ background: `linear-gradient(to bottom, transparent, ${accent}22 70%, ${accent}cc 98%, transparent)` }}
+            initial={{ top: '-10%', opacity: 1 }}
+            animate={{ top: '105%', opacity: [1, 1, 0], transition: { delay: UNFOLD - 0.15, duration: 1.1, ease: 'easeInOut' } }}
+          />
 
-        {/* 3D viewer */}
-        <div className="relative h-72 bg-[#070a18] sm:h-96 md:h-auto md:min-h-[34rem]">
-          {webglAvailable ? (
-            <ErrorBoundary fallback={<p className="p-8 text-center text-sm text-ink-dim">{t('artifact.noViewer')}</p>}>
-              <Suspense fallback={<Loader />}>
-                <ArtifactViewer model={artifact.model} reducedMotion={reducedMotion} mobile={isTouchDevice()} commandsRef={commandsRef} />
-              </Suspense>
-            </ErrorBoundary>
-          ) : (
-            <p className="p-8 text-center text-sm text-ink-dim">{t('artifact.noViewer')}</p>
-          )}
-          {webglAvailable && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-gradient-to-t from-void/80 to-transparent p-3">
-              <div className="pointer-events-auto flex gap-1.5">
-                <Button variant="icon" className="glass" onClick={() => commandsRef.current?.zoom(1.25)} aria-label={t('artifact.zoomOut')} title={t('artifact.zoomOut')}>
-                  <ZoomOut size={16} aria-hidden="true" />
-                </Button>
-                <Button variant="icon" className="glass" onClick={() => commandsRef.current?.reset()} aria-label={t('artifact.reset')} title={t('artifact.reset')}>
-                  <RotateCcw size={16} aria-hidden="true" />
-                </Button>
-                <Button variant="icon" className="glass" onClick={() => commandsRef.current?.zoom(0.8)} aria-label={t('artifact.zoomIn')} title={t('artifact.zoomIn')}>
-                  <ZoomIn size={16} aria-hidden="true" />
-                </Button>
-              </div>
-              <p className="text-[0.7rem] text-ink-dim">{t('artifact.viewerHint')}</p>
+          <Button variant="icon" onClick={onClose} aria-label={t('artifact.close')} className="absolute end-3 top-3 z-30 bg-void/60" autoFocus>
+            <X size={20} aria-hidden="true" />
+          </Button>
+
+          {/* 3D viewer */}
+          <div className="relative h-[22rem] sm:h-96 md:h-auto md:min-h-[36rem]" style={{ '--accent': accent }}>
+            <div className="holo-grid absolute inset-0">
+              {webglAvailable ? (
+                <ErrorBoundary fallback={<p className="p-8 text-center text-sm text-ink-dim">{t('artifact.noViewer')}</p>}>
+                  <Suspense fallback={<Loader />}>
+                    <ArtifactViewer model={artifact.model} accent={accent} reducedMotion={reducedMotion} mobile={isTouchDevice()} commandsRef={commandsRef} />
+                  </Suspense>
+                </ErrorBoundary>
+              ) : (
+                <p className="p-8 text-center text-sm text-ink-dim">{t('artifact.noViewer')}</p>
+              )}
             </div>
-          )}
-        </div>
-
-        {/* Card */}
-        <div className="flex flex-col gap-5 p-6 sm:p-8">
-          <div>
-            <ContentBadge type={artifact.type} />
-            <p className="mt-4 font-tech text-xs tracking-[0.3em]" style={{ color: accent }}>
-              {artifact.year}
+            <Corners accent={accent} />
+            <p className="pointer-events-none absolute start-12 top-4 font-tech text-[0.55rem] uppercase tracking-[0.3em]" style={{ color: accent }}>
+              <motion.span
+                aria-hidden="true"
+                className="me-1.5 inline-block size-1.5 rounded-full align-middle"
+                style={{ background: accent }}
+                animate={{ opacity: [1, 0.2, 1] }}
+                transition={{ duration: 1.6, repeat: Infinity }}
+              />
+              {t('artifact.viewerLive')}
             </p>
-            <h2 id="artifact-title" className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
-              {t(`${key}.name`)}
-            </h2>
+            {webglAvailable && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-gradient-to-t from-void/85 to-transparent p-4 pb-5">
+                <div className="pointer-events-auto flex gap-1.5">
+                  <Button variant="icon" className="glass" onClick={() => commandsRef.current?.zoom(1.25)} aria-label={t('artifact.zoomOut')} title={t('artifact.zoomOut')}>
+                    <ZoomOut size={16} aria-hidden="true" />
+                  </Button>
+                  <Button variant="icon" className="glass" onClick={() => commandsRef.current?.reset()} aria-label={t('artifact.reset')} title={t('artifact.reset')}>
+                    <RotateCcw size={16} aria-hidden="true" />
+                  </Button>
+                  <Button variant="icon" className="glass" onClick={() => commandsRef.current?.zoom(0.8)} aria-label={t('artifact.zoomIn')} title={t('artifact.zoomIn')}>
+                    <ZoomIn size={16} aria-hidden="true" />
+                  </Button>
+                </div>
+                <p className="text-[0.7rem] text-ink-dim">{t('artifact.viewerHint')}</p>
+              </div>
+            )}
           </div>
 
-          {fiction && (
-            <p className="flex gap-2 rounded-xl border border-plasma/50 bg-plasma/10 p-3 text-sm text-ink">
-              <Sparkles size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-plasma" />
-              {t('artifact.fictionNotice')}
-            </p>
-          )}
+          {/* Card */}
+          <motion.div className="flex flex-col gap-5 p-6 sm:p-8" variants={contentMotion} initial="initial" animate="animate">
+            <motion.div variants={itemMotion}>
+              <ContentBadge type={artifact.type} />
+              <p className="mt-5 font-tech text-4xl font-bold leading-none tracking-[0.12em] sm:text-5xl" style={{ color: accent, textShadow: `0 0 24px ${accent}88` }}>
+                <CountUp value={artifact.year} reducedMotion={reducedMotion} />
+                <span className="sr-only">{artifact.year}</span>
+              </p>
+              <motion.h2
+                id="artifact-title"
+                className="mt-3 font-display text-2xl font-semibold sm:text-3xl"
+                initial={{ clipPath: rtl ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
+                animate={{ clipPath: 'inset(0 0% 0 0%)', transition: { delay: UNFOLD + 0.1, duration: 0.7, ease: EASE.portal } }}
+              >
+                {t(`${key}.name`)}
+              </motion.h2>
+              <motion.div
+                aria-hidden="true"
+                className="mt-3 h-px"
+                style={{ background: `linear-gradient(${rtl ? 'to left' : 'to right'}, ${accent}, transparent)`, transformOrigin: rtl ? 'right' : 'left' }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1, transition: { delay: UNFOLD + 0.2, duration: 0.8, ease: EASE.portal } }}
+              />
+            </motion.div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t('artifact.date')}>{t(`${key}.date`)}</Field>
-            <Field label={t('artifact.team')}>{t(`${key}.team`)}</Field>
-          </div>
-          <Field label={t('artifact.description')}>{t(`${key}.description`)}</Field>
-          <Field label={t('artifact.problem')}>{t(`${key}.problem`)}</Field>
-          <Field label={t('artifact.impact')}>{t(`${key}.impact`)}</Field>
+            {fiction && (
+              <motion.p variants={itemMotion} className="relative flex gap-2 overflow-hidden rounded-xl border border-plasma/50 bg-plasma/10 p-3 text-sm text-ink">
+                <Sparkles size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-plasma" />
+                {t('artifact.fictionNotice')}
+                {/* Shimmer: this object is imagined */}
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-plasma/25 to-transparent"
+                  initial={{ left: '-35%' }}
+                  animate={{ left: '110%' }}
+                  transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.6, ease: 'easeInOut' }}
+                />
+              </motion.p>
+            )}
 
-          <section>
-            <h3 className="font-tech text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim">{t('artifact.compare')}</h3>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
-              <div className="rounded-xl border border-ink/10 bg-ink/5 p-3">
-                <p className="font-tech text-[0.6rem] uppercase tracking-[0.2em] text-ink-dim">{t('artifact.before')}</p>
-                <p className="mt-1 text-sm leading-relaxed">{t(`${key}.before`)}</p>
-              </div>
-              <div className="rounded-xl border p-3" style={{ borderColor: `${accent}55`, background: `${accent}14` }}>
-                <p className="font-tech text-[0.6rem] uppercase tracking-[0.2em]" style={{ color: accent }}>
-                  {t('artifact.after')}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed">{t(`${key}.after`)}</p>
-              </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field icon={CalendarDays} label={t('artifact.date')} accent={accent}>
+                {t(`${key}.date`)}
+              </Field>
+              <Field icon={Users} label={t('artifact.team')} accent={accent}>
+                {t(`${key}.team`)}
+              </Field>
             </div>
-          </section>
+            <Field icon={ScrollText} label={t('artifact.description')} accent={accent}>
+              {t(`${key}.description`)}
+            </Field>
+            <Field icon={Target} label={t('artifact.problem')} accent={accent}>
+              {t(`${key}.problem`)}
+            </Field>
+            <Field icon={TrendingUp} label={t('artifact.impact')} accent={accent}>
+              {t(`${key}.impact`)}
+            </Field>
 
-          {artifact.source && (
-            <p className="text-xs text-ink-dim">
-              {t('artifact.source')} :{' '}
-              {[artifact.source, artifact.extraSource].filter(Boolean).map((source, i) => (
-                <span key={source.url}>
-                  {i > 0 && ' · '}
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-neon underline-offset-2 hover:underline">
-                    {source.label}
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
+            {/* Before / after: a small timeline that draws itself */}
+            <motion.section variants={itemMotion}>
+              <h3 className="font-tech text-[0.6rem] uppercase tracking-[0.25em] text-ink-dim">{t('artifact.compare')}</h3>
+              <div className="mt-3 flex items-center gap-2" aria-hidden="true">
+                <span className="size-3 shrink-0 rounded-full border-2 border-ink-dim" />
+                <motion.span
+                  className="h-0.5 flex-1"
+                  style={{ background: `linear-gradient(${rtl ? 'to left' : 'to right'}, rgb(169 180 214 / 0.5), ${accent})`, transformOrigin: rtl ? 'right' : 'left' }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1, transition: { delay: UNFOLD + 0.7, duration: 0.9, ease: EASE.inOut } }}
+                />
+                <motion.span
+                  className="size-3 shrink-0 rounded-full"
+                  style={{ background: accent, boxShadow: `0 0 12px ${accent}` }}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: [0, 1.6, 1], transition: { delay: UNFOLD + 1.5, duration: 0.5 } }}
+                />
+              </div>
+              <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-ink/10 bg-ink/5 p-3">
+                  <p className="font-tech text-[0.6rem] uppercase tracking-[0.2em] text-ink-dim">{t('artifact.before')}</p>
+                  <p className="mt-1 text-sm leading-relaxed">{t(`${key}.before`)}</p>
+                </div>
+                <div className="rounded-xl border p-3" style={{ borderColor: `${accent}55`, background: `${accent}14` }}>
+                  <p className="font-tech text-[0.6rem] uppercase tracking-[0.2em]" style={{ color: accent }}>
+                    {t('artifact.after')}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed">{t(`${key}.after`)}</p>
+                </div>
+              </div>
+            </motion.section>
+
+            {artifact.source && (
+              <motion.p variants={itemMotion} className="border-t border-ink/10 pt-4 text-xs text-ink-dim">
+                {t('artifact.source')} :{' '}
+                {[artifact.source, artifact.extraSource].filter(Boolean).map((source, i) => (
+                  <span key={source.url}>
+                    {i > 0 && ' · '}
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-neon underline-offset-2 hover:underline">
+                      {source.label}
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </span>
+                ))}
+              </motion.p>
+            )}
+          </motion.div>
         </div>
       </motion.article>
     </motion.div>,
