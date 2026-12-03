@@ -192,8 +192,8 @@ export default function HallExperience({ hall }) {
         </div>
       </div>
 
-      {/* Focus panel: centrepiece info, nearest / hovered exhibit, or the exit */}
-      <div className="pointer-events-none absolute inset-x-0 top-36 flex justify-center px-4 sm:top-auto sm:bottom-10">
+      {/* Centrepiece point: at the bottom, so the centrepiece stays visible (the joystick hides meanwhile) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-20 flex justify-center px-4 sm:bottom-10">
         <AnimatePresence mode="wait">
           {!leaving && !openArtifact && hotspot && (
             <motion.section
@@ -226,6 +226,12 @@ export default function HallExperience({ hall }) {
               </div>
             </motion.section>
           )}
+        </AnimatePresence>
+      </div>
+
+      {/* Focus panel: nearest / hovered exhibit, centrepiece, or the exit (under the HUD on phones, above the joystick) */}
+      <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 sm:top-auto sm:bottom-10 ${hall.modes ? 'top-52' : 'top-36'}`}>
+        <AnimatePresence mode="wait">
           {!leaving && !openArtifact && !hotspot && centreFocused && (
             <motion.section key="center" aria-live="polite" className="glass pointer-events-auto w-[min(92vw,26rem)] rounded-2xl p-4" style={{ borderColor: `${hall.accent}66` }} {...panelMotion}>
               <p className="font-tech text-[0.6rem] uppercase tracking-[0.25em]" style={{ color: hall.accent }}>
@@ -299,7 +305,7 @@ export default function HallExperience({ hall }) {
       </div>
 
       {/* Joystick always on the right, whatever the language (physical "right", not "end"). */}
-      {touch && !openArtifact && (
+      {touch && !openArtifact && !hotspot && (
         <div className="pointer-events-none absolute bottom-20 right-5">
           <TouchJoystick input={input} label={t('lobby.joystick')} />
         </div>

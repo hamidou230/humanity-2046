@@ -31,9 +31,33 @@ export const HALLS = [
     hotspots: ['solar', 'wind', 'forest', 'ocean', 'mobility'],
     modes: ['polluted', 'sustainable'],
   },
-  { id: 'medical', number: '04', accent: '#f472b6', icon: HeartPulse, transition: 'holographic' },
-  { id: 'robotics', number: '05', accent: '#f59e0b', icon: Bot, transition: 'mechanical' },
-  { id: 'civilization', number: '06', accent: '#e9b949', icon: Building2, transition: 'architectural' },
+  {
+    id: 'medical',
+    number: '04',
+    accent: '#f472b6',
+    icon: HeartPulse,
+    transition: 'holographic',
+    walkable: true,
+    hotspots: ['brain', 'eye', 'heart', 'arm', 'dna'],
+  },
+  {
+    id: 'robotics',
+    number: '05',
+    accent: '#f59e0b',
+    icon: Bot,
+    transition: 'mechanical',
+    walkable: true,
+    hotspots: ['head', 'arm', 'hand', 'core', 'legs'],
+  },
+  {
+    id: 'civilization',
+    number: '06',
+    accent: '#e9b949',
+    icon: Building2,
+    transition: 'architectural',
+    walkable: true,
+    hotspots: ['tower', 'transit', 'school', 'farm', 'energy'],
+  },
 ]
 
 export function findHall(id) {

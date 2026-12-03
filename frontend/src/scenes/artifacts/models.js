@@ -1,14 +1,26 @@
+import { Antenna5G } from './Antenna5G'
+import { AsclepiosAssistant } from './AsclepiosAssistant'
+import { AtlasRobot } from './AtlasRobot'
 import { AttentionSculpture } from './AttentionSculpture'
 import { BabelEarpiece } from './BabelEarpiece'
 import { BlackHole } from './BlackHole'
 import { ChatHologram } from './ChatHologram'
+import { CrisprScissors } from './CrisprScissors'
+import { DroneSwarm } from './DroneSwarm'
 import { FloatingTurbine } from './FloatingTurbine'
 import { GoBoard } from './GoBoard'
+import { HeliosCity } from './HeliosCity'
+import { KivaRobot } from './KivaRobot'
+import { MalariaVaccine } from './MalariaVaccine'
+import { MrnaVaccine } from './MrnaVaccine'
 import { OceanBarrier } from './OceanBarrier'
 import { ParisAccord } from './ParisAccord'
 import { Rover } from './Rover'
 import { SeleneHabitat } from './SeleneHabitat'
+import { SmartPhone } from './SmartPhone'
+import { StarlinkSatellite } from './StarlinkSatellite'
 import { SylvaRobot } from './SylvaRobot'
+import { WaymoCar } from './WaymoCar'
 import { WebbTelescope } from './WebbTelescope'
 
 /**
@@ -31,4 +43,19 @@ export const MODELS = {
   paris: ParisAccord,
   hywind: FloatingTurbine,
   sylva: SylvaRobot,
+  // Hall 04 — Medical
+  crispr: CrisprScissors,
+  mrna: MrnaVaccine,
+  malaria: MalariaVaccine,
+  asclepios: AsclepiosAssistant,
+  // Hall 05 — Robotics
+  kiva: KivaRobot,
+  atlas: AtlasRobot,
+  waymo: WaymoCar,
+  swarm: DroneSwarm,
+  // Hall 06 — Future Civilization
+  phone: SmartPhone,
+  antenna: Antenna5G,
+  starlink: StarlinkSatellite,
+  helios: HeliosCity,
 }
